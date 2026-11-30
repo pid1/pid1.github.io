@@ -108,6 +108,12 @@ Sits on hold so you don't. Brief it from Claude and an AI voice agent makes the 
 
 github.com/pid1/onhold
 
+### [asl-tts-ng](https://github.com/pid1/asl-tts-ng)
+
+Gives your AllStarLink node a voice people want to hear. A drop-in for ASL3's asl-tts that speaks weather alerts and announcements with ElevenLabs, remembers every phrase it has said, and falls back to the stock Piper voice the moment the API, the network or the quota fails, so a tornado warning never goes out silent. It can re-record the hourly time and weather in the same voice.
+
+github.com/pid1/asl-tts-ng
+
 ### [pineapple](https://github.com/pid1/pineapple)
 
 A sweet and tart resume generator. Write your resume in Markdown and get a clean single-column PDF that ATS and AI screeners parse properly, with an optional video intro card and a writing guide your AI assistant can follow to draft it.
