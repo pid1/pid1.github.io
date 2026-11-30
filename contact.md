@@ -12,7 +12,7 @@ I am licensed as [KA1PID](https://www.qrz.com/db/KA1PID) (amateur) and WSOD974 (
 
 - [W5NGU](https://dcara.net/repeaters/) 146.920 MHz repeater, Denton, Texas.
 
-- AllStarLink node [46308](https://stats.allstarlink.org/stats/46308/), callsign KA1PID.
+- AllStarLink node [463080](https://stats.allstarlink.org/stats/463080/), callsign KA1PID.
 
 - EchoLink node [41337](https://www.repeaterbook.com/repeaters/echolink/node_status.php?type=search&node=41337).
 
