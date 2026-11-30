@@ -14,6 +14,8 @@ I am licensed as [KA1PID](https://www.qrz.com/db/KA1PID) (amateur) and WSOD974 (
 
 - AllStarLink node [463080](https://stats.allstarlink.org/stats/463080/), callsign KA1PID.
 
+- AllStarLink node [463081](https://stats.allstarlink.org/stats/463081/), an experimental node running [Asterism](https://github.com/pid1/asterism). It may be offline.
+
 - EchoLink node [41337](https://www.repeaterbook.com/repeaters/echolink/node_status.php?type=search&node=41337).
 
 [KA1PID@PID1.SPACE](mailto:KA1PID@pid1.space) reaches me directly. Hackers welcome. For business, recruiting, or sales, see below.

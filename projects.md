@@ -122,6 +122,12 @@ github.com/pid1/pineapple
 
 ## Hardware
 
+### [Asterism](https://github.com/pid1/asterism)
+
+An AllStarLink node with no Asterisk and no Linux. Open-source (BSD-3-Clause), clean-room Rust firmware for small boards. Today it runs on a Heltec Vision Master E290 (ESP32-S3) as a node without a radio: it registers with AllStarLink, takes connections from apps and IAX clients, and links with other nodes. A conformance harness checks it against a real ASL3 reference peer. Early and experimental, and independent: not part of, or endorsed by, AllStarLink, Inc.
+
+github.com/pid1/asterism
+
 ### [loam](https://github.com/pid1/loam)
 
 A plant that pings your phone when it's thirsty. CircuitPython on an Adafruit QT Py ESP32-S3 with a capacitive soil sensor, no soldering: it wakes once a day, sends a Pushover alert only if the soil is dry, and goes back to deep sleep for months on one battery.
