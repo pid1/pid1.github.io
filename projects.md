@@ -98,10 +98,6 @@ github.com/pid1/tattoo
 
 ## Applications and tools
 
-### leverage
-
-Exploits Kalshi mispricing for profit. The math is sound. The vibes are immaculate.
-
 ### [onhold](https://github.com/pid1/onhold)
 
 Sits on hold so you don't. Brief it from Claude and an AI voice agent makes the call for you: it says up front that it's an AI calling on your behalf, asks your questions, and writes down the answers. Nothing dials until you approve the exact call, and the report waits for Claude when it hangs up. Runs on Cloudflare's free tier with ElevenLabs and Twilio.
@@ -257,3 +253,7 @@ github.com/pid1/bonk
 Cytracom's April Fools 2026 Playdate game.
 
 killcomplexity.com
+
+### leverage
+
+Exploits Kalshi mispricing for profit. The math is sound. The vibes are immaculate.
