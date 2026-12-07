@@ -115,6 +115,7 @@ html {
 body {
   margin: 0;
   min-height: 100vh;
+  min-height: 100svh;
   display: flex;
   flex-direction: column;
   background: var(--stone);
@@ -193,20 +194,23 @@ main li {
   margin-bottom: 2rem;
 }
 
+/* The link colour sits close to the ink in luminance, so the underline is
+   what marks a link: drawn in the signal colour at half strength, full
+   strength and heavier on hover. */
 a {
   color: var(--verdigris-deep);
   text-decoration-line: underline;
   text-decoration-thickness: 1px;
   text-decoration-color: var(--rule);
+  text-decoration-color: color-mix(in srgb, var(--verdigris-deep) 50%, transparent);
   text-underline-offset: 0.2em;
+  /* Underline only: a colour transition would lag the Appearance switch. */
+  transition: text-decoration-color 180ms var(--ease);
 }
 
 a:hover {
   text-decoration-color: var(--verdigris);
   text-decoration-thickness: 2px;
-  transition:
-    text-decoration-color 180ms var(--ease),
-    color 180ms var(--ease);
 }
 
 ul {
@@ -454,7 +458,9 @@ main > h2 {
 }
 
 .leet-node:hover::before,
-.leet-node:hover::after {
+.leet-node:hover::after,
+.leet-node:focus-visible::before,
+.leet-node:focus-visible::after {
   opacity: 1;
   visibility: visible;
   transition:
@@ -590,9 +596,12 @@ main > h2 {
   cursor: pointer;
 }
 
+/* 44px tall: a comfortable touch target beside the 56px support button. */
 .appearance-options span {
-  display: block;
-  padding: 0.4rem 0.75rem;
+  display: flex;
+  align-items: center;
+  min-height: 2.75rem;
+  padding: 0 0.9rem;
   font-family: var(--font-display);
   font-weight: 600;
   font-size: 0.8rem;
