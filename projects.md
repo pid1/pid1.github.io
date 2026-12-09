@@ -110,15 +110,9 @@ Gives your AllStarLink node a voice people want to hear. A drop-in for ASL3's as
 
 github.com/pid1/asl-tts-ng
 
-### [pineapple](https://github.com/pid1/pineapple)
-
-A sweet and tart resume generator. Write your resume in Markdown and get a clean single-column PDF that ATS and AI screeners parse properly, with an optional video intro card and a writing guide your AI assistant can follow to draft it.
-
-github.com/pid1/pineapple
-
 ## Hardware
 
-### [Asterism](https://github.com/pid1/asterism)
+### [asterism](https://github.com/pid1/asterism)
 
 An AllStarLink node with no Asterisk and no Linux. Open-source (BSD-3-Clause), clean-room Rust firmware for small boards. Today it runs on a Heltec Vision Master E290 (ESP32-S3) as a node without a radio: it registers with AllStarLink, takes connections from apps and IAX clients, and links with other nodes. A conformance harness checks it against a real ASL3 reference peer. Early and experimental, and independent: not part of, or endorsed by, AllStarLink, Inc.
 
@@ -257,3 +251,9 @@ killcomplexity.com
 ### leverage
 
 Exploits Kalshi mispricing for profit. The math is sound. The vibes are immaculate.
+
+### [pineapple](https://github.com/pid1/pineapple)
+
+A sweet and tart resume generator. Write your resume in Markdown and get a clean single-column PDF that ATS and AI screeners parse properly, with an optional video intro card and a writing guide your AI assistant can follow to draft it.
+
+github.com/pid1/pineapple
