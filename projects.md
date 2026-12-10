@@ -22,15 +22,9 @@ A simple, private baby log made for the middle of the night. Feeds, sleep, diape
 
 smallhours.cygnusstrategy.com
 
-### [Ground Truth](https://groundtruth.cygnusstrategy.com)
-
-Is it your Wi-Fi, your router or your provider? Ground Truth finds out, room by room and over days, before you buy a router you may not need, and when the problem is your provider, it helps you prove it.
-
-groundtruth.cygnusstrategy.com
-
 ### [Callboard](https://callboard.club)
 
-One place to find, run and grow nets, however people join: repeater, simplex, HF, GMRS, AllStarLink, EchoLink or DMR. Net control logs check-ins from a keyboard-first console, and anyone can open a net's live page to see if they're logged, no account needed.
+A free ham radio contest logger that runs in your browser. It covers ARRL VHF, Field Day, Winter Field Day, CQ WW VHF, Sweepstakes, RTTY Roundup, NAQP and more: it checks dupes, tracks multipliers, keeps score and writes the Cabrillo log file. No account and no ads, it works with no signal after your first visit, and the contest rules are [open source](https://github.com/Cygnus-Strategy/contest-rules), so anyone can fix or add a contest.
 
 callboard.club
 
