@@ -108,7 +108,7 @@ github.com/pid1/asl-tts-ng
 
 ### [asterism](https://github.com/pid1/asterism)
 
-An AllStarLink node with no Asterisk and no Linux. Open-source (BSD-3-Clause), clean-room Rust firmware for small boards. Today it runs on a Heltec Vision Master E290 (ESP32-S3) as a node without a radio: it registers with AllStarLink, takes connections from apps and IAX clients, and links with other nodes. A conformance harness checks it against a real ASL3 reference peer. Early and experimental, and independent: not part of, or endorsed by, AllStarLink, Inc.
+An AllStarLink node on a cheap microcontroller board, with no Asterisk and no Linux. Nodes usually run on a Raspberry Pi or a PC, and those have become expensive, so the goal is the cheapest hardware possible: an ESP32 board that costs a fraction of a Raspberry Pi, or a gadget you already own. Open-source Rust firmware that registers with AllStarLink, takes connections from apps and IAX clients, and links with other nodes. It runs on a Heltec Vision Master E290, any ESP32-S3 with enough memory, an Adafruit MagTag, and even a Nanit baby night light. Early development, and independent: not part of, or endorsed by, AllStarLink, Inc.
 
 github.com/pid1/asterism
 
