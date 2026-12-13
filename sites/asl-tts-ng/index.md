@@ -104,5 +104,6 @@ Yes. Each fallback is logged with its reason and never with the key.
 ## Links
 
 - [Source](https://github.com/pid1/asl-tts-ng)
+- [Support my work](https://ko-fi.com/pid1)
 - Made by [Jonathan Roemer](https://pid1.space/). Open source, BSD 3-Clause.
 - asl-tts-ng is an independent project. It is not part of, or endorsed by, AllStarLink, Inc.

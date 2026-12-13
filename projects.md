@@ -128,7 +128,7 @@ github.com/pid1/kunnandi
 
 ### [recipes](https://recipes.pid1.space/)
 
-A family cookbook in version control, so every pecan pie has a commit history. Forty-four recipes in one Markdown file, typeset into a PDF with pandoc and LaTeX and published as a new release on every push.
+A family cookbook in version control, so every pecan pie has a commit history. Forty-four recipes to browse, search by ingredient and cook from, with no life stories in the way, and a printable PDF that is republished whenever one changes.
 
 recipes.pid1.space
 

@@ -26,3 +26,14 @@ test("project sites, Markdown and pid1.space", async () => {
   assert.deepEqual((await get("https://pid1.space/tsundoku", BROWSER)).slice(0, 2), [302, "https://tsundoku-app.pid1.space/"]);
   assert.deepEqual((await get("https://pid1.space/sites/rally/", BROWSER)).slice(0, 2), [301, "https://rally.pid1.space/"]);
 });
+test("recipes has pages of its own", async () => {
+  const assets = async (r) => { const p = new URL(r.url).pathname;
+    if (p === "/sites/recipes/waffles") return new Response(null, { status: 307, headers: { Location: "/sites/recipes/waffles/" } });
+    if (p.includes("nope")) return new Response("no", { status: 404 });
+    return new Response("asset " + p, { headers: { "Content-Type": "text/html" } }); };
+  const ask = async (path, headers = BROWSER, method = "GET") => worker.fetch(new Request("https://recipes.pid1.space" + path, { headers, method }), { ASSETS: { fetch: assets } });
+  assert.equal(await (await ask("/waffles/")).text(), "asset /sites/recipes/waffles/");
+  const r = await ask("/waffles?x=1"); assert.equal(r.status, 301); assert.equal(r.headers.get("Location"), "https://recipes.pid1.space/waffles/?x=1");
+  const m = await ask("/waffles/", { Accept: "text/markdown, */*" }); assert.equal(await m.text(), "asset /sites/recipes/waffles/index.md"); assert.match(m.headers.get("Content-Type"), /markdown/);
+  assert.equal((await ask("/nope/")).status, 404); assert.equal((await ask("/waffles/", BROWSER, "POST")).status, 405);
+});

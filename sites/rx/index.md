@@ -118,4 +118,5 @@ The script is free and open source. You buy the uConsole, the AIO v2 board and, 
 ## Links
 
 - [Source](https://github.com/pid1/rx)
+- [Support my work](https://ko-fi.com/pid1)
 - Made by [Jonathan Roemer](https://pid1.space/). Open source, BSD 3-Clause.

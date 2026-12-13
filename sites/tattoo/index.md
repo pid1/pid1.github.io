@@ -115,4 +115,5 @@ Tattoo is the evening bugle call, the end-of-day counterpart to reveille.
 ## Links
 
 - [Source](https://github.com/pid1/tattoo)
+- [Support my work](https://ko-fi.com/pid1)
 - Made by [Jonathan Roemer](https://pid1.space/). Open source, BSD 3-Clause.

@@ -116,4 +116,5 @@ No. It serves the files you upload, as they are.
 ## Links
 
 - [Source](https://github.com/pid1/tsundoku)
+- [Support my work](https://ko-fi.com/pid1)
 - Made by [Jonathan Roemer](https://pid1.space/). Open source, BSD 3-Clause.
