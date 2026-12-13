@@ -22,11 +22,11 @@ A simple, private baby log made for the middle of the night. Feeds, sleep, diape
 
 smallhours.cygnusstrategy.com
 
-### [Callboard](https://callboard.club)
+### [Callboard](https://callboard.cygnusstrategy.com)
 
 A free ham radio contest logger that runs in your browser. It covers ARRL VHF, Field Day, Winter Field Day, CQ WW VHF, Sweepstakes, RTTY Roundup, NAQP and more: it checks dupes, tracks multipliers, keeps score and writes the Cabrillo log file. No account and no ads, it works with no signal after your first visit, and the contest rules are [open source](https://github.com/Cygnus-Strategy/contest-rules), so anyone can fix or add a contest.
 
-callboard.club
+callboard.cygnusstrategy.com
 
 ### [Sadr](https://sadr.cygnusstrategy.com)
 
@@ -66,11 +66,11 @@ Cloudflare has no hard spending limit. This is the missing kill switch: it price
 
 scram.pid1.space
 
-### [rx](https://github.com/pid1/rx)
+### [rx](https://rx.pid1.space/)
 
 Comms for when the infrastructure isn't. One idempotent script turns a ClockworkPi uConsole into a field station: rxd as its receiver, a Meshtastic node with offline maps, and GPS-disciplined time that holds without a network.
 
-github.com/pid1/rx
+rx.pid1.space
 
 ### [rxd](https://rxd.pid1.space/)
 

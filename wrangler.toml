@@ -65,5 +65,38 @@ zone_name = "pid1.space"
 pattern = "reveille.pid1.space/*"
 zone_name = "pid1.space"
 
+# rx is piped into a root shell, so only the landing page's own paths come here.
+[[routes]]
+pattern = "rx.pid1.space/"
+zone_name = "pid1.space"
+
+[[routes]]
+pattern = "rx.pid1.space/index.md"
+zone_name = "pid1.space"
+
+[[routes]]
+pattern = "rx.pid1.space/llms.txt"
+zone_name = "pid1.space"
+
+[[routes]]
+pattern = "rx.pid1.space/robots.txt"
+zone_name = "pid1.space"
+
+[[routes]]
+pattern = "rx.pid1.space/sitemap.xml"
+zone_name = "pid1.space"
+
+[[routes]]
+pattern = "rx.pid1.space/share.png"
+zone_name = "pid1.space"
+
+[[routes]]
+pattern = "rx.pid1.space/apple-touch-icon.png"
+zone_name = "pid1.space"
+
+[[routes]]
+pattern = "rx.pid1.space/assets/*"
+zone_name = "pid1.space"
+
 # onhold's landing page is built, but Cloudflare Access covers the whole hostname. Once Access lets
 # the landing paths through, add the same eight routes for onhold.pid1.space.
