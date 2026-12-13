@@ -14,7 +14,7 @@
     "license_url": "https://opensource.org/license/bsd-3-clause",
     "cost": "Free to read, cook from and print."
   },
-  "updated": "2026-12-12",
+  "updated": "2026-12-13",
   "facts": [
     {
       "icon": "utensils",
@@ -130,6 +130,33 @@
       "icon": "git-fork",
       "section": "book",
       "size": "detail",
+      "status": "shipped"
+    },
+    {
+      "id": "browse",
+      "title": "A page for every recipe",
+      "line": "Browse by course and open a recipe to see its ingredients and steps on one page.",
+      "icon": "book-open",
+      "section": "book",
+      "size": "feature",
+      "status": "shipped"
+    },
+    {
+      "id": "search",
+      "title": "Search by ingredient",
+      "line": "Type what's in the fridge and see the recipes that use it.",
+      "icon": "search",
+      "section": "book",
+      "size": "feature",
+      "status": "shipped"
+    },
+    {
+      "id": "cook-mode",
+      "title": "Made for the counter",
+      "line": "Tick off ingredients, keep the screen awake, and print a single recipe.",
+      "icon": "sun",
+      "section": "book",
+      "size": "feature",
       "status": "shipped"
     }
   ],

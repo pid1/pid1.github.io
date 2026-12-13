@@ -117,5 +117,6 @@ No. Asterism is independent. It is not part of, or endorsed by, AllStarLink, Inc
 ## Links
 
 - [Source](https://github.com/pid1/asterism)
+- [Support my work](https://ko-fi.com/pid1)
 - Made by [Jonathan Roemer](https://pid1.space/). Open source, BSD 3-Clause.
 - Asterism is an independent project. It is not part of, or endorsed by, AllStarLink, Inc.

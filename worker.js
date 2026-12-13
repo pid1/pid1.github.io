@@ -12,6 +12,9 @@ const IN_FRONT_OF_APP = new Set(["tsundoku", "scram", "reveille", "rx", "onhold"
 // Short links on pid1.space to the running apps. (/rx and /reveille are redirect rules on the zone.)
 const SHORT_LINKS = { "/tsundoku": "https://tsundoku-app.pid1.space/", "/scram": "https://scram-app.pid1.space/" };
 
+// Project sites with pages of their own (recipes.pid1.space/waffles/), not only a landing page.
+const MANY_PAGES = new Set(["recipes"]);
+
 const LANDING_FILES = new Set(["/index.md", "/llms.txt", "/robots.txt", "/sitemap.xml", "/share.png", "/apple-touch-icon.png"]);
 const CONTENT_SIGNAL = "search=yes, ai-input=yes, ai-train=yes"; // keep in step with robots.txt
 const CRAWLER = /bot\b|crawler|spider|slurp|facebookexternalhit|preview/i;
@@ -67,6 +70,36 @@ async function landing(slug, request, env, url) {
   return new Response(response.body, { status: response.status, headers });
 }
 
+// Any page or file of a site with many pages: its Markdown copy for agents that prefer it, and
+// clean URLs (the asset server's redirects point inside /sites/<slug>/, so map them back).
+async function page(slug, request, env, url) {
+  if (request.method !== "GET" && request.method !== "HEAD") return new Response("Method not allowed\n", { status: 405, headers: { Allow: "GET, HEAD" } });
+  const prefix = `/sites/${slug}`;
+  const asset = (path) => env.ASSETS.fetch(new Request(new URL(prefix + path, "https://pid1.space"), request));
+  const isPage = url.pathname.endsWith("/");
+  const markdown = isPage && wantsMarkdown(request.headers.get("Accept") || "");
+  const response = await asset(markdown ? `${url.pathname}index.md` : url.pathname);
+  const location = response.headers.get("Location");
+  if (location) {
+    const path = new URL(location, "https://pid1.space").pathname;
+    return Response.redirect(url.origin + (path.startsWith(`${prefix}/`) ? path.slice(prefix.length) : path) + url.search, 301);
+  }
+  if (response.status === 404) {
+    return new Response(`There's no page here. Every recipe is at ${url.origin}/\n`, { status: 404, headers: { "Content-Type": "text/plain; charset=utf-8" } });
+  }
+  if (!isPage && !url.pathname.endsWith(".md")) return response;
+  const headers = new Headers(response.headers);
+  if (isPage) headers.set("Vary", "Accept");
+  if (markdown || url.pathname.endsWith(".md")) {
+    headers.set("Content-Type", "text/markdown; charset=utf-8");
+    headers.set("Content-Signal", CONTENT_SIGNAL);
+    headers.set("Link", `<${url.origin}${url.pathname.replace(/index\.md$/, "")}>; rel="canonical"`);
+  } else {
+    headers.set("Link", `<${url.pathname}index.md>; rel="alternate"; type="text/markdown"`);
+  }
+  return new Response(response.body, { status: response.status, headers });
+}
+
 export default {
   async fetch(request, env) {
     const url = new URL(request.url);
@@ -75,6 +108,7 @@ export default {
     if (PROJECTS.has(slug)) {
       if (isLanding(slug, request, url)) return landing(slug, request, env, url);
       if (IN_FRONT_OF_APP.has(slug)) return fetch(request);
+      if (MANY_PAGES.has(slug)) return page(slug, request, env, url);
       if (url.pathname === "/index.html") return Response.redirect(`${url.origin}/`, 301);
       return new Response("Not found. The page is at " + url.origin + "/\n", { status: 404, headers: { "Content-Type": "text/plain; charset=utf-8" } });
     }

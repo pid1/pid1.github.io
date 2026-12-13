@@ -117,4 +117,5 @@ It's a web page built for phones first. Add it to your home screen. Notification
 ## Links
 
 - [Source](https://github.com/pid1/rally)
+- [Support my work](https://ko-fi.com/pid1)
 - Made by [Jonathan Roemer](https://pid1.space/). Open source, BSD 3-Clause.

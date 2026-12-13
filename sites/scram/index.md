@@ -112,5 +112,6 @@ If your traffic fits, yes. The Workers Free plan has no usage billing at all, wh
 ## Links
 
 - [Source](https://github.com/pid1/scram)
+- [Support my work](https://ko-fi.com/pid1)
 - Made by [Jonathan Roemer](https://pid1.space/). Open source, BSD 3-Clause.
 - scram is an independent project, not affiliated with Cloudflare.
