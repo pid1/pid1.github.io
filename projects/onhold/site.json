@@ -9,7 +9,7 @@
     "programmingLanguage": "Python",
     "runtimePlatform": "Cloudflare Workers"
   },
-  "host_note": "The running connector is at /mcp on this host, behind Cloudflare Access.",
+  "host_note": "The running connector is at /mcp on this host, behind Cloudflare Access. Only the landing paths are public (Access, Public path overrides).",
   "seo": {
     "title": "onhold: An AI Agent That Makes Phone Calls for You",
     "description": "Open source AI phone agent for Claude. It calls the office, waits on hold, asks your questions and reports back. You approve every call. Runs on Cloudflare.",
