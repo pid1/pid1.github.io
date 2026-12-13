@@ -11,9 +11,9 @@
   },
   "seo": {
     "title": "rxd: Headless RTL-SDR Receiver with JS8 and WSPR Decoding",
-    "description": "Open source RTL-SDR receiver daemon for Raspberry Pi. Decodes JS8 and WSPR, picks the band, maps stations offline and streams audio to your phone's browser.",
+    "description": "Open source RTL-SDR receiver for Raspberry Pi. Decodes JS8 and WSPR, maps stations offline, streams audio to your phone and helps you find a transmitter.",
     "h1": "A receive station that runs itself",
-    "definition": "rxd is an open source receiver daemon for an RTL-SDR. It decodes JS8 and WSPR, picks the band, maps the stations it hears on offline tiles and streams audio to a browser, on a Raspberry Pi.",
+    "definition": "rxd is an open source receiver daemon for an RTL-SDR. It decodes JS8 and WSPR, picks the band, maps the stations it hears on offline tiles, streams audio to a browser and helps find a transmitter, on a Raspberry Pi.",
     "queries": [
       "RTL-SDR Raspberry Pi receiver",
       "headless JS8 decoder",
@@ -21,7 +21,9 @@
       "RTL-SDR web interface",
       "SDR server Raspberry Pi",
       "JS8Call without a computer",
-      "offline ham radio map"
+      "offline ham radio map",
+      "find a radio transmitter with RTL-SDR",
+      "fox hunting with RTL-SDR"
     ]
   },
   "pillars": [
@@ -45,6 +47,7 @@
   "rows_lede": "One dongle, one antenna, and a page you can open from the couch.",
   "headline_order": [
     "js8",
+    "find",
     "autoband",
     "phone"
   ],
@@ -67,6 +70,10 @@
     {
       "q": "Does it work without internet?",
       "a": "Yes. The map, the callsign lookup and the decoders are all local. The band plan scans bands by itself, and unsent WSPR spots wait."
+    },
+    {
+      "q": "Can it find where a signal is coming from?",
+      "a": "Yes, for a transmitter that stays put. It needs a GPS. Start a search, then walk or drive, and rxd draws where the transmitter probably is from how the signal strength changes. It needs some distance: the area starts out very wide. It can't follow one that moves, and so far it has been tested in simulation only."
     },
     {
       "q": "Can I use it from my phone?",
@@ -161,6 +168,22 @@
     "night": {
       "show": "skip",
       "why": "Cosmetic. Confirm it's still offered: the README now lists Light and Dark."
+    },
+    "find": {
+      "show": "headline",
+      "why": "New in 0.7.0, and something people buy separate gear for."
+    },
+    "find-maps": {
+      "show": "grid",
+      "why": "Searches happen where there's no signal."
+    },
+    "find-handsfree": {
+      "show": "grid",
+      "why": "What makes it usable on a hike or a drive."
+    },
+    "find-export": {
+      "show": "list",
+      "why": "Useful extra for mappers."
     }
   }
 }

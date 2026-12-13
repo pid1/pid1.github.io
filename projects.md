@@ -74,7 +74,7 @@ rx.pid1.space
 
 ### [rxd](https://rxd.pid1.space/)
 
-A whole receive station in a fifth of a Raspberry Pi core. One RTL-SDR behind an HTTP API, with its own JS8 decoder and WSPR via wsprd: it picks the band from conditions and the hour, reports WSPR spots, sets its own gain, and maps every station it hears on offline tiles. Receive only. A phone-sized web UI and a terminal UI come with it, or bring your own client.
+A whole receive station in a fifth of a Raspberry Pi core. One RTL-SDR behind an HTTP API, with its own JS8 decoder and WSPR via wsprd: it picks the band from conditions and the hour, reports WSPR spots, sets its own gain, and maps every station it hears on offline tiles. Newest: walk or drive with it, and it maps where a transmitter probably is. Receive only. A phone-sized web UI and a terminal UI come with it, or bring your own client.
 
 rxd.pid1.space
 
