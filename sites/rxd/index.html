@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>rxd: Headless RTL-SDR Receiver with JS8 and WSPR Decoding</title>
+<meta name="description" content="Open source RTL-SDR receiver daemon for Raspberry Pi. Decodes JS8 and WSPR, picks the band, maps stations offline and streams audio to your phone&#x27;s browser.">
+<link rel="canonical" href="https://rxd.pid1.space/">
+<link rel="alternate" type="text/markdown" href="index.md">
+<link rel="icon" href="assets/mark.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta property="og:type" content="website"><meta property="og:site_name" content="rxd">
+<meta property="og:title" content="rxd: Headless RTL-SDR Receiver with JS8 and WSPR Decoding"><meta property="og:description" content="Open source RTL-SDR receiver daemon for Raspberry Pi. Decodes JS8 and WSPR, picks the band, maps stations offline and streams audio to your phone&#x27;s browser.">
+<meta property="og:url" content="https://rxd.pid1.space/"><meta property="og:image" content="https://rxd.pid1.space/share.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="rxd: A whole receive station on one RTL-SDR and a Raspberry Pi">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="color-scheme" content="light dark"><meta name="theme-color" content="#041531">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..800&amp;family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&amp;family=Atkinson+Hyperlegible+Mono:wght@400;600&amp;display=swap">
+<style>:root{--day-background:#F1F7FB;--day-surface:#FFFFFF;--day-surface-raised:#E1ECF6;--day-hairline:#CAD6E0;--day-text-primary:#0B1014;--day-text-secondary:#4A5762;--dark-background:#090C11;--dark-surface:#12161D;--dark-surface-raised:#191E26;--dark-hairline:#2E3642;--dark-text-primary:#EEF2F6;--dark-text-secondary:#A1ADB6;--sig:#7CC6FF;--sig-deep:#041531;--sig-on-light:#01669D;--term-bg:color-mix(in srgb, #041531 92%, #000);--radius:6px;--radius-lg:12px;--display:'Archivo', system-ui, sans-serif;--wdth:112%}
+/* Project sites. The same bones as the app sites (homepage scripts/app_page.py page_css): deep hero
+   band, pillars, alternating rows, grouped grid, FAQ, closing band. project_sites.py puts the
+   palette and the style's variables in front of this file. Keep the two in step. */
+:root {
+  --page: 1120px;
+  --gutter: clamp(1rem, 5vw, 3rem);
+  --bg: var(--day-background); --surface: var(--day-surface); --raised: var(--day-surface-raised);
+  --rule: var(--day-hairline); --text: var(--day-text-primary); --text-2: var(--day-text-secondary);
+  --accent: var(--sig-on-light);
+  --tint: color-mix(in srgb, var(--sig-on-light) 8%, var(--surface));
+  color-scheme: light dark;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: var(--dark-background); --surface: var(--dark-surface); --raised: var(--dark-surface-raised);
+    --rule: var(--dark-hairline); --text: var(--dark-text-primary); --text-2: var(--dark-text-secondary);
+    --accent: var(--sig);
+    --tint: color-mix(in srgb, var(--sig) 10%, var(--surface));
+  }
+}
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; scroll-padding-top: 2rem; }
+body { margin: 0; background: var(--bg); color: var(--text); font: 1.0625rem/1.6 'Atkinson Hyperlegible', system-ui, sans-serif; overflow-x: clip; }
+::selection { background: var(--sig); color: var(--sig-deep); }
+:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; border-radius: 4px; }
+.top :focus-visible, .hero :focus-visible, .final :focus-visible, footer :focus-visible { outline-color: var(--sig); }
+img, svg { max-width: 100%; }
+img { height: auto; display: block; }
+a { color: var(--accent); text-underline-offset: .18em; }
+p { margin: 0 0 1em; }
+h1, h2, h3, h4 { font-family: var(--display); font-stretch: var(--wdth); font-weight: 750; line-height: 1.12; letter-spacing: -.01em; margin: 0; text-wrap: balance; }
+h2 { font-size: clamp(1.8rem, 3.6vw, 2.6rem); margin-bottom: .75rem; }
+section { padding-block: clamp(3.5rem, 9vw, 6rem); }
+code, pre { font-family: 'Atkinson Hyperlegible Mono', ui-monospace, Menlo, monospace; }
+.wrap { max-width: var(--page); margin-inline: auto; padding-inline: var(--gutter); }
+.skip { position: absolute; left: -999px; }
+.skip:focus { left: 1rem; top: 1rem; background: var(--surface); padding: .75rem 1rem; z-index: 10; }
+.ic { width: 1.25em; height: 1.25em; flex: none; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.lede { color: var(--text-2); font-size: 1.15rem; max-width: 40rem; margin-bottom: 2.5rem; }
+.alt { background: var(--raised); }
+
+/* Top bar and hero sit on the deep color in both schemes. */
+.top { background: var(--sig-deep); color: var(--dark-text-primary); position: relative; z-index: 2; }
+.top .wrap { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding-block: .6rem; }
+.brand { display: flex; align-items: center; gap: .65rem; color: inherit; text-decoration: none; min-height: 44px; }
+.brand img { width: 34px; height: 34px; border-radius: 22%; }
+.wordmark { white-space: nowrap; font-family: 'Archivo', sans-serif; font-stretch: 125%; font-weight: 800; letter-spacing: .05em; font-size: .95rem; text-transform: uppercase; }
+.top nav { display: flex; align-items: center; gap: clamp(.5rem, 2.4vw, 1.5rem); font-size: .95rem; }
+.top nav a { display: inline-flex; align-items: center; min-height: 44px; color: var(--dark-text-secondary); text-decoration: none; white-space: nowrap; }
+.top nav a:hover { color: var(--sig); }
+.top nav a.nav-cta { min-height: 40px; color: var(--dark-text-primary); border: 1px solid color-mix(in srgb, var(--dark-text-primary) 35%, transparent); padding: 0 .9rem; border-radius: var(--radius); }
+.top nav a.nav-cta:hover { border-color: var(--sig); }
+@media (max-width: 640px) { .top nav a:not(.nav-cta) { display: none; } }
+
+.hero { position: relative; background: var(--sig-deep); color: var(--dark-text-primary); overflow: hidden; padding: 0; }
+.hero-art { position: absolute; inset: 0; pointer-events: none; }
+.hero-art img { width: 100%; height: 100%; object-fit: cover; object-position: right center; }
+.hero-art::after { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, var(--sig-deep) 8%, color-mix(in srgb, var(--sig-deep) 72%, transparent) 46%, transparent 80%); }
+@media (max-width: 899px) { .hero-art::after { background: color-mix(in srgb, var(--sig-deep) 66%, transparent); } }
+.hero .wrap { position: relative; display: grid; gap: clamp(2.5rem, 5vw, 4rem); align-items: center; padding-block: clamp(3.25rem, 8vw, 6rem); }
+.hero .wrap > * { min-width: 0; }
+@media (min-width: 900px) { .hero .wrap { grid-template-columns: 1fr 1fr; min-height: 600px; } .hero.portrait .wrap { grid-template-columns: 1.25fr .75fr; } }
+.hero h1 { font-size: clamp(2.2rem, 4.7vw, 3.5rem); margin-bottom: 1.1rem; }
+.hero .intro { font-size: clamp(1.08rem, 1.5vw, 1.22rem); color: var(--dark-text-secondary); max-width: 34rem; }
+.ctas { display: flex; flex-wrap: wrap; gap: .75rem; margin-top: 1.5rem; }
+.cta { display: inline-flex; align-items: center; gap: .55rem; min-height: 50px; padding: .6rem 1.3rem; border-radius: var(--radius); background: var(--sig); color: var(--sig-deep); font-weight: 700; text-decoration: none; }
+.cta:hover { filter: brightness(1.07); }
+.cta.quiet { background: color-mix(in srgb, var(--sig-deep) 70%, transparent); color: var(--dark-text-primary); border: 1px solid color-mix(in srgb, var(--dark-text-primary) 38%, transparent); }
+.facts { display: flex; flex-wrap: wrap; gap: .5rem 1.25rem; margin: 1.6rem 0 0; padding: 0; list-style: none; font-size: .95rem; color: var(--dark-text-secondary); }
+.facts li { display: inline-flex; align-items: center; gap: .45rem; }
+.facts .ic { color: var(--sig); }
+.status-note { margin: 1.25rem 0 0; font-size: .95rem; color: var(--dark-text-primary); max-width: 34rem; display: flex; gap: .55rem; }
+.status-note .ic { color: var(--sig); margin-top: .18em; }
+.hero-figure { justify-self: center; width: 100%; max-width: 560px; }
+.portrait .hero-figure { max-width: 330px; }
+
+/* Exhibits: real captures, real output, real text. */
+figure { margin: 0; }
+.shot { border-radius: var(--radius-lg); border: 1px solid var(--rule); overflow: hidden; background: var(--surface); }
+.shot img { width: 100%; }
+.shot.clip { max-height: 600px; }
+.hero-figure .shot, .hero-figure .term, .hero-figure .talk, .hero-figure .paper { border-color: color-mix(in srgb, var(--dark-text-primary) 18%, transparent); box-shadow: 0 30px 70px rgb(0 0 0 / .42); }
+.hero-figure .shot { max-height: 560px; }
+figcaption { margin-top: .7rem; font-size: .88rem; color: var(--text-2); }
+.hero-figure figcaption { width: fit-content; padding: .2rem .65rem; border-radius: var(--radius); background: color-mix(in srgb, var(--sig-deep) 88%, transparent); color: var(--dark-text-primary); }
+.term { border-radius: var(--radius-lg); border: 1px solid var(--rule); background: var(--term-bg); color: var(--dark-text-primary); overflow: hidden; }
+.term-title, .talk-title { display: flex; align-items: center; gap: .55rem; padding: .7rem 1.1rem; border-bottom: 1px solid color-mix(in srgb, var(--dark-text-primary) 14%, transparent); font: 600 .9rem/1.4 'Archivo', sans-serif; color: var(--dark-text-secondary); }
+.term-title .ic, .talk-title .ic { color: var(--sig); }
+.term pre { margin: 0; padding: 1.1rem; overflow-x: auto; font-size: .86rem; line-height: 1.65; tab-size: 2; }
+.term .in { color: var(--sig); }
+.term .dim { color: var(--dark-text-secondary); }
+.talk { border-radius: var(--radius-lg); border: 1px solid var(--rule); background: var(--surface); overflow: hidden; }
+.talk-title { border-color: var(--rule); color: var(--text-2); }
+.talk-title .ic { color: var(--accent); }
+.talk ol { margin: 0; padding: 1.1rem; list-style: none; display: grid; gap: .9rem; color: var(--text); }
+.talk li { max-width: 92%; }
+.talk .who { display: block; font: 700 .82rem/1.4 'Archivo', sans-serif; color: var(--text-2); margin-bottom: .15rem; }
+.talk .say { display: block; padding: .6rem .9rem; border-radius: var(--radius); background: var(--raised); font-size: .98rem; line-height: 1.5; }
+.talk .me { justify-self: end; }
+.talk .me .say { background: var(--tint); border: 1px solid color-mix(in srgb, var(--accent) 30%, transparent); }
+.paper { border-radius: var(--radius-lg); border: 1px solid var(--rule); background: var(--surface); color: var(--text); padding: clamp(1.4rem, 3vw, 2.2rem); }
+.paper .ptitle { font-family: var(--display); font-stretch: var(--wdth); font-weight: 750; font-size: 1.45rem; line-height: 1.15; margin: 0 0 1rem; }
+.paper p.sub { font-weight: 700; margin: 1rem 0 .35rem; }
+.paper ul, .paper ol { margin: 0 0 .5rem; padding-left: 1.25rem; }
+.paper li { padding: .16rem 0; }
+.paper li::marker { color: var(--accent); }
+.paper p { margin: 0 0 .8rem; }
+.paper > :last-child { margin-bottom: 0; }
+
+/* Pillars */
+.pillars { padding-block: clamp(1.75rem, 4vw, 2.75rem); border-bottom: 1px solid var(--rule); }
+.pillars ul { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 215px), 1fr)); gap: 1.5rem 2rem; margin: 0; padding: 0; list-style: none; }
+.pillars h2 { font-size: 1.1rem; margin: .55rem 0 .3rem; }
+.pillars p { margin: 0; color: var(--text-2); font-size: .98rem; }
+.pillars .ic { color: var(--accent); width: 1.5rem; height: 1.5rem; }
+
+/* Headline rows */
+.rows { display: grid; gap: clamp(3.5rem, 8vw, 6rem); }
+.row { display: grid; gap: 1.75rem; align-items: center; }
+.row > * { min-width: 0; }
+@media (min-width: 820px) {
+  .row { grid-template-columns: 1.25fr 1fr; gap: clamp(2rem, 5vw, 4rem); }
+  .row:nth-child(even) { grid-template-columns: 1fr 1.25fr; }
+  .row:nth-child(even) .row-ex { order: 2; }
+}
+.row.tall .row-ex { justify-self: center; width: 100%; max-width: 400px; }
+.row .ic-lg { width: 2.1rem; height: 2.1rem; color: var(--accent); margin-bottom: .9rem; }
+.row h3 { font-size: clamp(1.55rem, 2.7vw, 2.1rem); margin-bottom: .75rem; }
+.row p { font-size: 1.13rem; color: var(--text-2); max-width: 30rem; margin: 0; }
+@media (max-width: 819px) { .row-text { order: -1; } }
+
+/* Steps: only for a real sequence, so numbers carry information. */
+.steps { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 200px), 1fr)); gap: 2rem 1.75rem; margin: 2.25rem 0 0; padding: 0; list-style: none; counter-reset: s; }
+@media (min-width: 1000px) { .steps { grid-template-columns: repeat(var(--n), minmax(0, 1fr)); } }
+.steps li { counter-increment: s; border-top: 2px solid var(--accent); padding-top: 1rem; }
+.steps li::before { content: counter(s); font: 750 1.6rem/1 var(--display); font-stretch: var(--wdth); color: var(--accent); font-variant-numeric: tabular-nums; }
+.steps h3 { font-size: 1.15rem; margin: .6rem 0 .35rem; }
+.steps p { margin: 0; color: var(--text-2); font-size: 1rem; }
+
+/* Feature grid */
+.group { padding-top: 2.25rem; }
+.group + .group { margin-top: 2.5rem; border-top: 1px solid var(--rule); }
+.group > h3 { font-size: clamp(1.35rem, 2.4vw, 1.75rem); margin-bottom: 1.1rem; }
+.cards { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 12px; margin: 0; padding: 0; list-style: none; }
+.card { grid-column: span 2; background: var(--surface); border: 1px solid var(--rule); border-radius: var(--radius-lg); padding: 1.35rem; }
+.cards.two .card, .cards.four .card { grid-column: span 3; }
+.cards.one .card { grid-column: span 6; }
+.cards.five .card:nth-child(-n+2) { grid-column: span 3; }
+.card .ic { width: 1.6rem; height: 1.6rem; color: var(--accent); margin-bottom: .7rem; }
+.card h4 { font-size: 1.13rem; margin-bottom: .4rem; }
+.card p { margin: 0; color: var(--text-2); font-size: 1rem; line-height: 1.55; }
+@media (max-width: 900px) { .cards .card, .cards.five .card:nth-child(-n+2) { grid-column: span 3; } }
+@media (max-width: 600px) { .cards { grid-template-columns: minmax(0, 1fr); } .cards .card, .cards.one .card, .cards.two .card, .cards.four .card, .cards.five .card:nth-child(-n+2) { grid-column: auto; } }
+.details { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr)); gap: 0 2rem; margin: 0; }
+.details div { padding: .9rem 0; border-bottom: 1px solid var(--rule); }
+.details dt { font-weight: 700; }
+.details dd { margin: .1rem 0 0; color: var(--text-2); font-size: .98rem; }
+
+/* Limits: what it doesn't do, said plainly, on the deep band. */
+.band { background: var(--sig-deep); color: var(--dark-text-primary); }
+.band h2 { color: inherit; }
+.band .lede { color: var(--dark-text-secondary); }
+.limits { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 270px), 1fr)); gap: 1.75rem 2.5rem; margin: 0; padding: 0; list-style: none; }
+@media (min-width: 640px) { .limits.four { grid-template-columns: 1fr 1fr; } }
+.limits li { border-top: 1px solid color-mix(in srgb, var(--dark-text-primary) 28%, transparent); padding-top: 1rem; }
+.limits h3 { font-size: 1.13rem; margin-bottom: .35rem; }
+.limits p { margin: 0; color: var(--dark-text-secondary); }
+
+/* Install */
+.install { display: grid; gap: 2rem clamp(2rem, 5vw, 4rem); }
+.install > * { min-width: 0; }
+@media (min-width: 900px) { .install { grid-template-columns: .85fr 1.15fr; align-items: start; } }
+.needs { margin: 0; padding: 0; list-style: none; }
+.needs li { display: flex; gap: .6rem; padding: .6rem 0; border-top: 1px solid var(--rule); }
+.needs li:last-child { border-bottom: 1px solid var(--rule); }
+.needs .ic { color: var(--accent); margin-top: .17em; }
+.install h3 { font-size: 1.15rem; margin: 0 0 .6rem; }
+.cost { margin: 1.5rem 0 0; }
+.cmds { display: grid; gap: 1rem; }
+.cmd { position: relative; }
+.cmd .term-title { justify-content: space-between; padding-block: .3rem; min-height: 46px; }
+.copy { min-height: 36px; padding: 0 .85rem; border: 1px solid color-mix(in srgb, var(--dark-text-primary) 30%, transparent); border-radius: var(--radius); background: none; color: var(--dark-text-primary); font: 600 .88rem 'Archivo', sans-serif; cursor: pointer; }
+.copy:hover { border-color: var(--sig); color: var(--sig); }
+.after { margin: 0; color: var(--text-2); }
+
+/* FAQ */
+.faq { max-width: 48rem; }
+.faq details { border-bottom: 1px solid var(--rule); }
+.faq summary { cursor: pointer; font-weight: 700; font-size: 1.08rem; list-style: none; display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding: .95rem 0; min-height: 44px; }
+.faq summary::-webkit-details-marker { display: none; }
+.faq summary .ic { color: var(--accent); transition: transform .18s; }
+.faq details[open] summary .ic { transform: rotate(180deg); }
+.faq details p { margin: 0 0 1.1rem; color: var(--text-2); max-width: 42rem; }
+
+/* Works with */
+.kin { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr)); gap: 12px; margin: 1.75rem 0 0; padding: 0; list-style: none; }
+.kin a { display: flex; gap: 1rem; align-items: center; height: 100%; padding: 1.1rem 1.25rem; background: var(--surface); border: 1px solid var(--rule); border-radius: var(--radius-lg); color: var(--text); text-decoration: none; }
+.kin a:hover { border-color: var(--accent); }
+.kin img { width: 48px; height: 48px; border-radius: 22%; flex: none; }
+.kin b { display: block; font-family: var(--display); font-stretch: var(--wdth); }
+.kin span span { color: var(--text-2); font-size: .98rem; line-height: 1.45; display: block; }
+
+.final { background: var(--sig-deep); color: var(--dark-text-primary); text-align: center; }
+.final img { width: 76px; height: 76px; border-radius: 22%; margin: 0 auto 1.25rem; }
+.final h2 { color: inherit; }
+.final p { color: var(--dark-text-secondary); max-width: 34rem; margin-inline: auto; }
+.final .ctas { justify-content: center; }
+footer { background: var(--sig-deep); color: var(--dark-text-secondary); padding-block: 1.75rem; font-size: .95rem; border-top: 1px solid color-mix(in srgb, var(--dark-text-primary) 14%, transparent); }
+footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .75rem 2rem; }
+footer p { margin: 0; max-width: 44rem; }
+footer p + p { margin-top: .5rem; }
+footer a { color: var(--dark-text-primary); }
+footer ul { display: flex; flex-wrap: wrap; gap: 0 1.25rem; margin: 0; padding: 0; list-style: none; }
+footer li a { display: inline-flex; align-items: center; min-height: 44px; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } * { transition: none !important; } }
+</style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Person", "@id": "https://pid1.space/#me", "name": "Jonathan Roemer", "url": "https://pid1.space/"}, {"@type": "WebSite", "@id": "https://rxd.pid1.space/#site", "url": "https://rxd.pid1.space/", "name": "rxd", "publisher": {"@id": "https://pid1.space/#me"}}, {"@type": "WebPage", "@id": "https://rxd.pid1.space/#webpage", "url": "https://rxd.pid1.space/", "name": "rxd: Headless RTL-SDR Receiver with JS8 and WSPR Decoding", "description": "Open source RTL-SDR receiver daemon for Raspberry Pi. Decodes JS8 and WSPR, picks the band, maps stations offline and streams audio to your phone's browser.", "inLanguage": "en-US", "isPartOf": {"@id": "https://rxd.pid1.space/#site"}, "about": {"@id": "https://rxd.pid1.space/#software"}}, {"@id": "https://rxd.pid1.space/#software", "name": "rxd", "description": "rxd is an open source receiver daemon for an RTL-SDR. It decodes JS8 and WSPR, picks the band, maps the stations it hears on offline tiles and streams audio to a browser, on a Raspberry Pi.", "url": "https://rxd.pid1.space/", "@type": "SoftwareSourceCode", "programmingLanguage": "Python", "runtimePlatform": "Linux, Raspberry Pi", "author": {"@id": "https://pid1.space/#me"}, "codeRepository": "https://github.com/pid1/rxd", "license": "https://opensource.org/license/bsd-3-clause", "isAccessibleForFree": true}, {"@type": "FAQPage", "@id": "https://rxd.pid1.space/#faq", "mainEntity": [{"@type": "Question", "name": "What hardware do I need?", "acceptedAnswer": {"@type": "Answer", "text": "An RTL-SDR dongle, an antenna and a small Linux computer. It was written on a ClockworkPi uConsole with a Raspberry Pi CM4. For HF you also need an upconverter or a dongle that tunes HF."}}, {"@type": "Question", "name": "Can it transmit?", "acceptedAnswer": {"@type": "Answer", "text": "No. Nothing in rxd transmits. Reporting WSPR spots uses your callsign and grid."}}, {"@type": "Question", "name": "Do I need JS8Call installed?", "acceptedAnswer": {"@type": "Answer", "text": "No. rxd has its own JS8 decoder, written from the protocol. WSPR decoding uses wsprd, from WSJT-X."}}, {"@type": "Question", "name": "Does it work without internet?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. The map, the callsign lookup and the decoders are all local. The band plan scans bands by itself, and unsent WSPR spots wait."}}, {"@type": "Question", "name": "Can I use it from my phone?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Open the web page rxd serves and press Listen on this device. Set it to accept your network first, and keep it behind a firewall because it has no password."}}, {"@type": "Question", "name": "Can it listen to more than one frequency at once?", "acceptedAnswer": {"@type": "Answer", "text": "No. It receives one channel from one RTL-SDR at a time."}}]}]}</script>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><symbol id="i-arrow-right" viewBox="0 0 24 24"><path d="M5 12h14" /> <path d="m12 5 7 7-7 7" /></symbol><symbol id="i-audio-lines" viewBox="0 0 24 24"><path d="M2 10v3" /> <path d="M6 6v11" /> <path d="M10 3v18" /> <path d="M14 8v7" /> <path d="M18 5v13" /> <path d="M22 10v3" /></symbol><symbol id="i-braces" viewBox="0 0 24 24"><path d="M8 3H7a2 2 0 0 0-2 2v5a2 2 0 0 1-2 2 2 2 0 0 1 2 2v5c0 1.1.9 2 2 2h1" /> <path d="M16 21h1a2 2 0 0 0 2-2v-5c0-1.1.9-2 2-2a2 2 0 0 1-2-2V5a2 2 0 0 0-2-2h-1" /></symbol><symbol id="i-check" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5" /></symbol><symbol id="i-chevron-down" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6" /></symbol><symbol id="i-cpu" viewBox="0 0 24 24"><path d="M12 20v2" /> <path d="M12 2v2" /> <path d="M17 20v2" /> <path d="M17 2v2" /> <path d="M2 12h2" /> <path d="M2 17h2" /> <path d="M2 7h2" /> <path d="M20 12h2" /> <path d="M20 17h2" /> <path d="M20 7h2" /> <path d="M7 20v2" /> <path d="M7 2v2" /> <rect x="4" y="4" width="16" height="16" rx="2" /> <rect x="8" y="8" width="8" height="8" rx="1" /></symbol><symbol id="i-ear" viewBox="0 0 24 24"><path d="M6 8.5a6.5 6.5 0 1 1 13 0c0 6-6 6-6 10a3.5 3.5 0 1 1-7 0" /> <path d="M15 8.5a2.5 2.5 0 0 0-5 0v1a2 2 0 1 1 0 4" /></symbol><symbol id="i-gauge" viewBox="0 0 24 24"><path d="m12 14 4-4" /> <path d="M3.34 19a10 10 0 1 1 17.32 0" /></symbol><symbol id="i-lock-keyhole" viewBox="0 0 24 24"><circle cx="12" cy="16" r="1" /> <rect x="3" y="10" width="18" height="12" rx="2" /> <path d="M7 10V7a5 5 0 0 1 10 0v3" /></symbol><symbol id="i-map" viewBox="0 0 24 24"><path d="M14.106 5.553a2 2 0 0 0 1.788 0l3.659-1.83A1 1 0 0 1 21 4.619v12.764a1 1 0 0 1-.553.894l-4.553 2.277a2 2 0 0 1-1.788 0l-4.212-2.106a2 2 0 0 0-1.788 0l-3.659 1.83A1 1 0 0 1 3 19.381V6.618a1 1 0 0 1 .553-.894l4.553-2.277a2 2 0 0 1 1.788 0z" /> <path d="M15 5.764v15" /> <path d="M9 3.236v15" /></symbol><symbol id="i-message-square-text" viewBox="0 0 24 24"><path d="M22 17a2 2 0 0 1-2 2H6.828a2 2 0 0 0-1.414.586l-2.202 2.202A.71.71 0 0 1 2 21.286V5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2z" /> <path d="M7 11h10" /> <path d="M7 15h6" /> <path d="M7 7h8" /></symbol><symbol id="i-radio-tower" viewBox="0 0 24 24"><path d="M4.9 16.1C1 12.2 1 5.8 4.9 1.9" /> <path d="M7.8 4.7a6.14 6.14 0 0 0-.8 7.5" /> <circle cx="12" cy="9" r="2" /> <path d="M16.2 4.8c2 2 2.26 5.11.8 7.47" /> <path d="M19.1 1.9a9.96 9.96 0 0 1 0 14.1" /> <path d="M9.5 18h5" /> <path d="m8 22 4-11 4 11" /></symbol><symbol id="i-repeat" viewBox="0 0 24 24"><path d="m17 2 4 4-4 4" /> <path d="M3 11v-1a4 4 0 0 1 4-4h14" /> <path d="m7 22-4-4 4-4" /> <path d="M21 13v1a4 4 0 0 1-4 4H3" /></symbol><symbol id="i-route" viewBox="0 0 24 24"><path d="M9 5h8.5a1 1 0 010 7h-11a1 1 0 000 7H15" /> <circle cx="18" cy="19" r="3" /> <circle cx="6" cy="5" r="3" /></symbol><symbol id="i-scale" viewBox="0 0 24 24"><path d="M12 3v18" /> <path d="m19 8 3 8a5 5 0 0 1-6 0zV7" /> <path d="M3 7h1a17 17 0 0 0 8-2 17 17 0 0 0 8 2h1" /> <path d="m5 8 3 8a5 5 0 0 1-6 0zV7" /> <path d="M7 21h10" /></symbol><symbol id="i-sliders-horizontal" viewBox="0 0 24 24"><path d="M10 5H3" /> <path d="M12 19H3" /> <path d="M14 3v4" /> <path d="M16 17v4" /> <path d="M21 12h-9" /> <path d="M21 19h-5" /> <path d="M21 5h-7" /> <path d="M8 10v4" /> <path d="M8 12H3" /></symbol><symbol id="i-smartphone" viewBox="0 0 24 24"><rect x="6" y="2" width="12" height="20" rx="2" ry="2" /> <path d="M12 18h.01" /></symbol><symbol id="i-terminal" viewBox="0 0 24 24"><path d="M12 19h8" /> <path d="m4 17 6-6-6-6" /></symbol><symbol id="i-wifi-off" viewBox="0 0 24 24"><path d="M12 20h.01" /> <path d="M8.5 16.429a5 5 0 0 1 7 0" /> <path d="M5 12.859a10 10 0 0 1 5.17-2.69" /> <path d="M19 12.859a10 10 0 0 0-2.007-1.523" /> <path d="M2 8.82a15 15 0 0 1 4.177-2.643" /> <path d="M22 8.82a15 15 0 0 0-11.288-3.764" /> <path d="m2 2 20 20" /></symbol></defs></svg>
+<a class="skip" href="#main">Skip to content</a>
+<div class="top"><div class="wrap"><a class="brand" href="#main"><img src="assets/mark.svg" alt="" width="34" height="34"><span class="wordmark">rxd</span></a>
+<nav aria-label="Main"><a href="#features">What it does</a><a href="#how">How it works</a><a href="#install">Install</a><a href="#faq">Questions</a><a class="nav-cta" href="https://github.com/pid1/rxd">GitHub</a></nav></div></div>
+<main id="main">
+<header class="hero">
+<div class="hero-art"><img src="assets/hero.svg" alt=""></div>
+<div class="wrap"><div>
+<h1>A receive station that runs itself</h1>
+<p class="intro">Plug an RTL-SDR into a small Linux computer. rxd tunes it, decodes JS8 and WSPR all day, maps every station it hears on offline tiles, and plays the audio on your phone. It is receive only.</p>
+<div class="ctas"><a class="cta" href="https://github.com/pid1/rxd">Get it on GitHub<svg class="ic" aria-hidden="true" focusable="false"><use href="#i-arrow-right"/></svg></a><a class="cta quiet" href="#install">Install rxd</a></div>
+<ul class="facts"><li><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-scale"/></svg>Open source</li><li><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-cpu"/></svg>Runs on a Raspberry Pi</li><li><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-ear"/></svg>Receive only</li></ul>
+</div><div class="hero-figure"><figure><div class="shot"><img src="assets/map.jpg" alt="rxd&#x27;s station map: stations across the United States and Ontario joined to the receiver by great-circle paths" width="1060" height="884"></div><figcaption>A demo station. The calls are fictional.</figcaption></figure></div></div>
+</header>
+
+<section class="pillars" aria-label="Why it exists"><div class="wrap"><ul><li><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-repeat"/></svg><h2>Leave it running</h2><p>It chooses the band, sets the gain and keeps decoding.</p></li><li><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-wifi-off"/></svg><h2>Works offline</h2><p>Map tiles and the callsign database are on disk.</p></li><li><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-lock-keyhole"/></svg><h2>Private by default</h2><p>The API listens only on the machine itself until you open it.</p></li></ul></div></section>
+<section id="features"><div class="wrap"><h2>What it hears, and where</h2><p class="lede">One dongle, one antenna, and a page you can open from the couch.</p><div class="rows"><article class="row"><div class="row-ex"><figure><div class="shot"><img src="assets/js8.png" alt="A list of JS8 decodes: heartbeats, CQs and directed messages, newest first" width="1060" height="1026" loading="lazy"></div></figure></div><div class="row-text"><svg class="ic ic-lg" aria-hidden="true" focusable="false"><use href="#i-message-square-text"/></svg><h3>Its own JS8 decoder</h3><p>Heartbeats, CQs and messages in all four speeds, decoded by rxd itself. On the same 17 minutes of 40 meters it decoded 92% of the messages JS8Call did.</p></div></article><article class="row"><div class="row-ex"><figure><div class="shot"><img src="assets/wspr.png" alt="The Digital view on WSPR, with the band plan on Auto holding 20 meters as best by conditions" width="1084" height="1060" loading="lazy"></div></figure></div><div class="row-text"><svg class="ic ic-lg" aria-hidden="true" focusable="false"><use href="#i-route"/></svg><h3>It picks the band</h3><p>On Auto, rxd weighs band conditions, the sun at your grid and what it has heard at this hour, then moves when another band is clearly better.</p></div></article><article class="row"><div class="row-ex"><figure><div class="shot"><img src="assets/listen.png" alt="The Listen view on the 2 meter calling frequency, with the Listen on this device button and automatic gain" width="1084" height="1160" loading="lazy"></div></figure></div><div class="row-text"><svg class="ic ic-lg" aria-hidden="true" focusable="false"><use href="#i-smartphone"/></svg><h3>Listen on your phone</h3><p>Open the web page on any device on your network and the audio plays there. Weather radio, GMRS and CB channels are built in.</p></div></article></div></div></section>
+<section class="alt" id="how"><div class="wrap"><h2>An afternoon with rxd</h2><ol class="steps" style="--n:4"><li><h3>Start it on WSPR</h3><p>Set the band plan to Auto. rxd checks conditions and picks a band.</p></li><li><h3>It decodes</h3><p>Every two minutes it records a slot, decodes it and reports the spots.</p></li><li><h3>It looks again</h3><p>Every half hour it scores the bands, and moves if another is clearly better.</p></li><li><h3>You tune in</h3><p>Open the page on your phone, choose a station and listen.</p></li></ol></div></section>
+<section id="more"><div class="wrap"><h2>Inside the station</h2><div class="group"><h3>Decoding</h3><ul class="cards two"><li class="card"><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-map"/></svg><h4>Every station on a map</h4><p>Stations you hear on JS8 and WSPR appear with great-circle paths, on tiles stored on disk. No internet needed.</p></li><li class="card"><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-radio-tower"/></svg><h4>WSPR spots, reported</h4><p>Decodes WSPR with wsprd and reports the spots to WSPRnet under your call and grid. Unsent spots wait until you're back online.</p></li></ul></div><div class="group"><h3>Listening</h3><ul class="cards two"><li class="card"><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-sliders-horizontal"/></svg><h4>Sets its own gain</h4><p>rxd adjusts the RF gain from the raw signal, and cleans up the audio you hear. The decoders always get it untouched.</p></li><li class="card"><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-audio-lines"/></svg><h4>HD Radio on FM</h4><p>With nrsc5 installed, FM broadcast stations switch to HD once it's clean, with the station name and what's playing.</p></li></ul></div><div class="group"><h3>Running it</h3><ul class="cards "><li class="card"><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-braces"/></svg><h4>An HTTP API first</h4><p>The web page and the terminal client both use the same documented, versioned API. Build your own client on it.</p></li><li class="card"><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-gauge"/></svg><h4>Light on a Pi</h4><p>Live on 40 meters, an earlier build used 17% of one CM4 core for the receiver and 25% for its JS8 decoder.</p></li><li class="card"><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-terminal"/></svg><h4>A terminal client</h4><p>rxd-tui has the same three views and can play the audio on its own machine.</p></li></ul></div><div class="group"><h3>And the details</h3><dl class="details"><div><dt>One command to switch</dt><dd><code>radio NAME</code> brings a profile up, tuned and ready, where you left it.</dd></div><div><dt>Grid from a GPS</dt><dd>Takes your grid through gpsd and keeps only six characters, never the precise position.</dd></div><div><dt>Warns about the clock</dt><dd>JS8 and WSPR fail silently when the time is off by about two seconds, so rxd shows what chrony says.</dd></div></dl></div></div></section>
+<section class="band" id="limits"><div class="wrap"><h2>Good to know first</h2><p class="lede">Honest limits of one small receiver.</p><ul class="limits"><li><h3>One channel at a time</h3><p>One dongle hears one slice of spectrum. Auto moves it between bands.</p></li><li><h3>No password on the page</h3><p>Anyone who can reach it can tune the radio, so keep it on your own network.</p></li><li><h3>The clock must be right</h3><p>JS8 and WSPR need time within about two seconds. Use chrony or a GPS.</p></li></ul></div></section>
+<section class="alt" id="install"><div class="wrap"><h2>Install rxd</h2><p class="lede">On Raspberry Pi OS or Debian. Releases come with a checksum, and the installer is safe to run again.</p><div class="install"><div><h3>What you need</h3><ul class="needs"><li><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-check"/></svg><span>An RTL-SDR receiver. HF needs an upconverter, or a dongle that tunes HF</span></li><li><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-check"/></svg><span>A Raspberry Pi CM4 or similar, on Linux with systemd and PipeWire or PulseAudio</span></li><li><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-check"/></svg><span>Python 3.11 or later, with numpy and scipy</span></li></ul><div class="cost"><h3>What it costs</h3><p>Nothing for the software. You supply the RTL-SDR, the computer and an antenna.</p></div></div><div class="cmds"><div class="cmd term"><div class="term-title"><span>Packages</span></div><pre tabindex="0">sudo apt install python3-numpy python3-scipy \
+  librtlsdr0 libpulse0 wsjtx chrony</pre></div><div class="cmd term"><div class="term-title"><span>A release, checked</span></div><pre tabindex="0">v=0.5.0
+curl -fLO https://github.com/pid1/rxd/releases/download/v$v/rxd-$v.tar.gz
+curl -fLO https://github.com/pid1/rxd/releases/download/v$v/rxd-$v.tar.gz.sha256
+sha256sum -c rxd-$v.tar.gz.sha256 &amp;&amp; tar xzf rxd-$v.tar.gz
+sudo python3 rxd-$v/install.py --prefix /usr/local --user "$USER"</pre></div><p class="after">Then write your station file and run <code>radio js8</code>. <a href="https://github.com/pid1/rxd/blob/main/docs/install.md">Installation guide</a>.</p></div></div></div></section>
+<section id="faq"><div class="wrap"><h2>Questions people ask</h2><div class="faq"><details open><summary>What hardware do I need?<svg class="ic" aria-hidden="true" focusable="false"><use href="#i-chevron-down"/></svg></summary><p>An RTL-SDR dongle, an antenna and a small Linux computer. It was written on a ClockworkPi uConsole with a Raspberry Pi CM4. For HF you also need an upconverter or a dongle that tunes HF.</p></details><details><summary>Can it transmit?<svg class="ic" aria-hidden="true" focusable="false"><use href="#i-chevron-down"/></svg></summary><p>No. Nothing in rxd transmits. Reporting WSPR spots uses your callsign and grid.</p></details><details><summary>Do I need JS8Call installed?<svg class="ic" aria-hidden="true" focusable="false"><use href="#i-chevron-down"/></svg></summary><p>No. rxd has its own JS8 decoder, written from the protocol. WSPR decoding uses wsprd, from WSJT-X.</p></details><details><summary>Does it work without internet?<svg class="ic" aria-hidden="true" focusable="false"><use href="#i-chevron-down"/></svg></summary><p>Yes. The map, the callsign lookup and the decoders are all local. The band plan scans bands by itself, and unsent WSPR spots wait.</p></details><details><summary>Can I use it from my phone?<svg class="ic" aria-hidden="true" focusable="false"><use href="#i-chevron-down"/></svg></summary><p>Yes. Open the web page rxd serves and press Listen on this device. Set it to accept your network first, and keep it behind a firewall because it has no password.</p></details><details><summary>Can it listen to more than one frequency at once?<svg class="ic" aria-hidden="true" focusable="false"><use href="#i-chevron-down"/></svg></summary><p>No. It receives one channel from one RTL-SDR at a time.</p></details></div></div></section>
+<section class="alt" id="related"><div class="wrap"><h2>Works well with</h2><ul class="kin"><li><a href="https://rx.pid1.space/"><img src="assets/kin-rx.svg" alt="" width="48" height="48"><span><b>rx</b><span>Turns a uConsole into a field station, with rxd as its receiver.</span></span></a></li><li><a href="https://albireo.cygnusstrategy.com/"><img src="assets/kin-albireo.svg" alt="" width="48" height="48"><span><b>Albireo</b><span>The band conditions behind Auto.</span></span></a></li></ul></div></section>
+<section class="final"><div class="wrap"><img src="assets/mark.svg" alt="" width="76" height="76">
+<h2>Put that dongle in the drawer to work</h2><p>Install a release, give it your call and grid, and see who it hears by tonight.</p><div class="ctas"><a class="cta" href="https://github.com/pid1/rxd">Get it on GitHub<svg class="ic" aria-hidden="true" focusable="false"><use href="#i-arrow-right"/></svg></a></div></div></section>
+</main>
+<footer><div class="wrap"><div><p>rxd is made by <a href="https://pid1.space/">Jonathan Roemer</a>. Open source, BSD 3-Clause.</p></div>
+<ul><li><a href="https://github.com/pid1/rxd">Source</a></li><li><a href="https://github.com/pid1/rxd/blob/main/docs/API.md">HTTP API</a></li><li><a href="https://github.com/pid1/rxd/blob/main/docs/reference.md">Reference</a></li><li><a href="https://pid1.space/projects">More projects</a></li></ul></div></footer>
+<script>document.querySelectorAll('.cmd').forEach(c=>{const b=document.createElement('button');b.className='copy';b.type='button';b.textContent='Copy';b.onclick=async()=>{try{await navigator.clipboard.writeText(c.querySelector('pre').textContent);b.textContent='Copied'}catch{b.textContent='Select and copy'}setTimeout(()=>b.textContent='Copy',1800)};c.querySelector('.term-title').append(b)});</script>
+</body>
+</html>

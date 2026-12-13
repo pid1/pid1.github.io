@@ -6,9 +6,14 @@
 
 name = "pid1-site"
 compatibility_date = "2026-09-11"
+# Serves pid1.space and the project sites (see worker.js and projects/README.md).
+main = "worker.js"
 
 [assets]
 directory = "./dist"
+binding = "ASSETS"
+# The script routes by hostname, so it must see every request.
+run_worker_first = true
 # Individual files answer without a trailing slash, folder indexes with one,
 # which is how the site's own links are written.
 html_handling = "auto-trailing-slash"
@@ -20,3 +25,45 @@ custom_domain = true
 [[routes]]
 pattern = "www.pid1.space"
 custom_domain = true
+
+# Project sites. A custom domain creates the DNS record and certificate.
+[[routes]]
+pattern = "rally.pid1.space"
+custom_domain = true
+
+[[routes]]
+pattern = "rxd.pid1.space"
+custom_domain = true
+
+[[routes]]
+pattern = "tattoo.pid1.space"
+custom_domain = true
+
+[[routes]]
+pattern = "asl-tts-ng.pid1.space"
+custom_domain = true
+
+[[routes]]
+pattern = "asterism.pid1.space"
+custom_domain = true
+
+[[routes]]
+pattern = "recipes.pid1.space"
+custom_domain = true
+
+# These hostnames already run an app on their own custom domain. A route runs ahead of it: worker.js
+# answers the landing page and passes everything else to the app. Deleting the route undoes it.
+[[routes]]
+pattern = "tsundoku.pid1.space/*"
+zone_name = "pid1.space"
+
+[[routes]]
+pattern = "scram.pid1.space/*"
+zone_name = "pid1.space"
+
+[[routes]]
+pattern = "reveille.pid1.space/*"
+zone_name = "pid1.space"
+
+# onhold's landing page is built, but Cloudflare Access covers the whole hostname. Once Access lets
+# the landing paths through, add the same eight routes for onhold.pid1.space.

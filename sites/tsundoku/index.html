@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>tsundoku: Self-Hosted Ebook Library with KOReader Sync</title>
+<meta name="description" content="Open source ebook library for Cloudflare&#x27;s free tier. OPDS 2.0 catalog, KOReader progress sync and a browser reader that opens at the same paragraph.">
+<link rel="canonical" href="https://tsundoku.pid1.space/">
+<link rel="alternate" type="text/markdown" href="index.md">
+<link rel="icon" href="assets/mark.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta property="og:type" content="website"><meta property="og:site_name" content="tsundoku">
+<meta property="og:title" content="tsundoku: Self-Hosted Ebook Library with KOReader Sync"><meta property="og:description" content="Open source ebook library for Cloudflare&#x27;s free tier. OPDS 2.0 catalog, KOReader progress sync and a browser reader that opens at the same paragraph.">
+<meta property="og:url" content="https://tsundoku.pid1.space/"><meta property="og:image" content="https://tsundoku.pid1.space/share.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="tsundoku: A home for the ebooks you keep meaning to read">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="color-scheme" content="light dark"><meta name="theme-color" content="#211206">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@600..900&amp;family=Archivo:wdth,wght@100..125,500..800&amp;family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&amp;family=Atkinson+Hyperlegible+Mono:wght@400;600&amp;display=swap">
+<style>:root{--day-background:#F9F5F2;--day-surface:#FFFFFF;--day-surface-raised:#F1E9E2;--day-hairline:#DBD2CC;--day-text-primary:#120F0C;--day-text-secondary:#5D534C;--dark-background:#0F0B09;--dark-surface:#1A1512;--dark-surface-raised:#231D19;--dark-hairline:#3C332D;--dark-text-primary:#F4F1EE;--dark-text-secondary:#B2A9A3;--sig:#E8B187;--sig-deep:#211206;--sig-on-light:#87562F;--term-bg:color-mix(in srgb, #211206 92%, #000);--radius:14px;--radius-lg:24px;--display:'Nunito', 'Archivo', system-ui, sans-serif;--wdth:100%}
+/* Project sites. The same bones as the app sites (homepage scripts/app_page.py page_css): deep hero
+   band, pillars, alternating rows, grouped grid, FAQ, closing band. project_sites.py puts the
+   palette and the style's variables in front of this file. Keep the two in step. */
+:root {
+  --page: 1120px;
+  --gutter: clamp(1rem, 5vw, 3rem);
+  --bg: var(--day-background); --surface: var(--day-surface); --raised: var(--day-surface-raised);
+  --rule: var(--day-hairline); --text: var(--day-text-primary); --text-2: var(--day-text-secondary);
+  --accent: var(--sig-on-light);
+  --tint: color-mix(in srgb, var(--sig-on-light) 8%, var(--surface));
+  color-scheme: light dark;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: var(--dark-background); --surface: var(--dark-surface); --raised: var(--dark-surface-raised);
+    --rule: var(--dark-hairline); --text: var(--dark-text-primary); --text-2: var(--dark-text-secondary);
+    --accent: var(--sig);
+    --tint: color-mix(in srgb, var(--sig) 10%, var(--surface));
+  }
+}
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; scroll-padding-top: 2rem; }
+body { margin: 0; background: var(--bg); color: var(--text); font: 1.0625rem/1.6 'Atkinson Hyperlegible', system-ui, sans-serif; overflow-x: clip; }
+::selection { background: var(--sig); color: var(--sig-deep); }
+:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; border-radius: 4px; }
+.top :focus-visible, .hero :focus-visible, .final :focus-visible, footer :focus-visible { outline-color: var(--sig); }
+img, svg { max-width: 100%; }
+img { height: auto; display: block; }
+a { color: var(--accent); text-underline-offset: .18em; }
+p { margin: 0 0 1em; }
+h1, h2, h3, h4 { font-family: var(--display); font-stretch: var(--wdth); font-weight: 750; line-height: 1.12; letter-spacing: -.01em; margin: 0; text-wrap: balance; }
+h2 { font-size: clamp(1.8rem, 3.6vw, 2.6rem); margin-bottom: .75rem; }
+section { padding-block: clamp(3.5rem, 9vw, 6rem); }
+code, pre { font-family: 'Atkinson Hyperlegible Mono', ui-monospace, Menlo, monospace; }
+.wrap { max-width: var(--page); margin-inline: auto; padding-inline: var(--gutter); }
+.skip { position: absolute; left: -999px; }
+.skip:focus { left: 1rem; top: 1rem; background: var(--surface); padding: .75rem 1rem; z-index: 10; }
+.ic { width: 1.25em; height: 1.25em; flex: none; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.lede { color: var(--text-2); font-size: 1.15rem; max-width: 40rem; margin-bottom: 2.5rem; }
+.alt { background: var(--raised); }
+
+/* Top bar and hero sit on the deep color in both schemes. */
+.top { background: var(--sig-deep); color: var(--dark-text-primary); position: relative; z-index: 2; }
+.top .wrap { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding-block: .6rem; }
+.brand { display: flex; align-items: center; gap: .65rem; color: inherit; text-decoration: none; min-height: 44px; }
+.brand img { width: 34px; height: 34px; border-radius: 22%; }
+.wordmark { white-space: nowrap; font-family: 'Archivo', sans-serif; font-stretch: 125%; font-weight: 800; letter-spacing: .05em; font-size: .95rem; text-transform: uppercase; }
+.top nav { display: flex; align-items: center; gap: clamp(.5rem, 2.4vw, 1.5rem); font-size: .95rem; }
+.top nav a { display: inline-flex; align-items: center; min-height: 44px; color: var(--dark-text-secondary); text-decoration: none; white-space: nowrap; }
+.top nav a:hover { color: var(--sig); }
+.top nav a.nav-cta { min-height: 40px; color: var(--dark-text-primary); border: 1px solid color-mix(in srgb, var(--dark-text-primary) 35%, transparent); padding: 0 .9rem; border-radius: var(--radius); }
+.top nav a.nav-cta:hover { border-color: var(--sig); }
+@media (max-width: 640px) { .top nav a:not(.nav-cta) { display: none; } }
+
+.hero { position: relative; background: var(--sig-deep); color: var(--dark-text-primary); overflow: hidden; padding: 0; }
+.hero-art { position: absolute; inset: 0; pointer-events: none; }
+.hero-art img { width: 100%; height: 100%; object-fit: cover; object-position: right center; }
+.hero-art::after { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, var(--sig-deep) 8%, color-mix(in srgb, var(--sig-deep) 72%, transparent) 46%, transparent 80%); }
+@media (max-width: 899px) { .hero-art::after { background: color-mix(in srgb, var(--sig-deep) 66%, transparent); } }
+.hero .wrap { position: relative; display: grid; gap: clamp(2.5rem, 5vw, 4rem); align-items: center; padding-block: clamp(3.25rem, 8vw, 6rem); }
+.hero .wrap > * { min-width: 0; }
+@media (min-width: 900px) { .hero .wrap { grid-template-columns: 1fr 1fr; min-height: 600px; } .hero.portrait .wrap { grid-template-columns: 1.25fr .75fr; } }
+.hero h1 { font-size: clamp(2.2rem, 4.7vw, 3.5rem); margin-bottom: 1.1rem; }
+.hero .intro { font-size: clamp(1.08rem, 1.5vw, 1.22rem); color: var(--dark-text-secondary); max-width: 34rem; }
+.ctas { display: flex; flex-wrap: wrap; gap: .75rem; margin-top: 1.5rem; }
+.cta { display: inline-flex; align-items: center; gap: .55rem; min-height: 50px; padding: .6rem 1.3rem; border-radius: var(--radius); background: var(--sig); color: var(--sig-deep); font-weight: 700; text-decoration: none; }
+.cta:hover { filter: brightness(1.07); }
+.cta.quiet { background: color-mix(in srgb, var(--sig-deep) 70%, transparent); color: var(--dark-text-primary); border: 1px solid color-mix(in srgb, var(--dark-text-primary) 38%, transparent); }
+.facts { display: flex; flex-wrap: wrap; gap: .5rem 1.25rem; margin: 1.6rem 0 0; padding: 0; list-style: none; font-size: .95rem; color: var(--dark-text-secondary); }
+.facts li { display: inline-flex; align-items: center; gap: .45rem; }
+.facts .ic { color: var(--sig); }
+.status-note { margin: 1.25rem 0 0; font-size: .95rem; color: var(--dark-text-primary); max-width: 34rem; display: flex; gap: .55rem; }
+.status-note .ic { color: var(--sig); margin-top: .18em; }
+.hero-figure { justify-self: center; width: 100%; max-width: 560px; }
+.portrait .hero-figure { max-width: 330px; }
+
+/* Exhibits: real captures, real output, real text. */
+figure { margin: 0; }
+.shot { border-radius: var(--radius-lg); border: 1px solid var(--rule); overflow: hidden; background: var(--surface); }
+.shot img { width: 100%; }
+.shot.clip { max-height: 600px; }
+.hero-figure .shot, .hero-figure .term, .hero-figure .talk, .hero-figure .paper { border-color: color-mix(in srgb, var(--dark-text-primary) 18%, transparent); box-shadow: 0 30px 70px rgb(0 0 0 / .42); }
+.hero-figure .shot { max-height: 560px; }
+figcaption { margin-top: .7rem; font-size: .88rem; color: var(--text-2); }
+.hero-figure figcaption { width: fit-content; padding: .2rem .65rem; border-radius: var(--radius); background: color-mix(in srgb, var(--sig-deep) 88%, transparent); color: var(--dark-text-primary); }
+.term { border-radius: var(--radius-lg); border: 1px solid var(--rule); background: var(--term-bg); color: var(--dark-text-primary); overflow: hidden; }
+.term-title, .talk-title { display: flex; align-items: center; gap: .55rem; padding: .7rem 1.1rem; border-bottom: 1px solid color-mix(in srgb, var(--dark-text-primary) 14%, transparent); font: 600 .9rem/1.4 'Archivo', sans-serif; color: var(--dark-text-secondary); }
+.term-title .ic, .talk-title .ic { color: var(--sig); }
+.term pre { margin: 0; padding: 1.1rem; overflow-x: auto; font-size: .86rem; line-height: 1.65; tab-size: 2; }
+.term .in { color: var(--sig); }
+.term .dim { color: var(--dark-text-secondary); }
+.talk { border-radius: var(--radius-lg); border: 1px solid var(--rule); background: var(--surface); overflow: hidden; }
+.talk-title { border-color: var(--rule); color: var(--text-2); }
+.talk-title .ic { color: var(--accent); }
+.talk ol { margin: 0; padding: 1.1rem; list-style: none; display: grid; gap: .9rem; color: var(--text); }
+.talk li { max-width: 92%; }
+.talk .who { display: block; font: 700 .82rem/1.4 'Archivo', sans-serif; color: var(--text-2); margin-bottom: .15rem; }
+.talk .say { display: block; padding: .6rem .9rem; border-radius: var(--radius); background: var(--raised); font-size: .98rem; line-height: 1.5; }
+.talk .me { justify-self: end; }
+.talk .me .say { background: var(--tint); border: 1px solid color-mix(in srgb, var(--accent) 30%, transparent); }
+.paper { border-radius: var(--radius-lg); border: 1px solid var(--rule); background: var(--surface); color: var(--text); padding: clamp(1.4rem, 3vw, 2.2rem); }
+.paper .ptitle { font-family: var(--display); font-stretch: var(--wdth); font-weight: 750; font-size: 1.45rem; line-height: 1.15; margin: 0 0 1rem; }
+.paper p.sub { font-weight: 700; margin: 1rem 0 .35rem; }
+.paper ul, .paper ol { margin: 0 0 .5rem; padding-left: 1.25rem; }
+.paper li { padding: .16rem 0; }
+.paper li::marker { color: var(--accent); }
+.paper p { margin: 0 0 .8rem; }
+.paper > :last-child { margin-bottom: 0; }
+
+/* Pillars */
+.pillars { padding-block: clamp(1.75rem, 4vw, 2.75rem); border-bottom: 1px solid var(--rule); }
+.pillars ul { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 215px), 1fr)); gap: 1.5rem 2rem; margin: 0; padding: 0; list-style: none; }
+.pillars h2 { font-size: 1.1rem; margin: .55rem 0 .3rem; }
+.pillars p { margin: 0; color: var(--text-2); font-size: .98rem; }
+.pillars .ic { color: var(--accent); width: 1.5rem; height: 1.5rem; }
+
+/* Headline rows */
+.rows { display: grid; gap: clamp(3.5rem, 8vw, 6rem); }
+.row { display: grid; gap: 1.75rem; align-items: center; }
+.row > * { min-width: 0; }
+@media (min-width: 820px) {
+  .row { grid-template-columns: 1.25fr 1fr; gap: clamp(2rem, 5vw, 4rem); }
+  .row:nth-child(even) { grid-template-columns: 1fr 1.25fr; }
+  .row:nth-child(even) .row-ex { order: 2; }
+}
+.row.tall .row-ex { justify-self: center; width: 100%; max-width: 400px; }
+.row .ic-lg { width: 2.1rem; height: 2.1rem; color: var(--accent); margin-bottom: .9rem; }
+.row h3 { font-size: clamp(1.55rem, 2.7vw, 2.1rem); margin-bottom: .75rem; }
+.row p { font-size: 1.13rem; color: var(--text-2); max-width: 30rem; margin: 0; }
+@media (max-width: 819px) { .row-text { order: -1; } }
+
+/* Steps: only for a real sequence, so numbers carry information. */
+.steps { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 200px), 1fr)); gap: 2rem 1.75rem; margin: 2.25rem 0 0; padding: 0; list-style: none; counter-reset: s; }
+@media (min-width: 1000px) { .steps { grid-template-columns: repeat(var(--n), minmax(0, 1fr)); } }
+.steps li { counter-increment: s; border-top: 2px solid var(--accent); padding-top: 1rem; }
+.steps li::before { content: counter(s); font: 750 1.6rem/1 var(--display); font-stretch: var(--wdth); color: var(--accent); font-variant-numeric: tabular-nums; }
+.steps h3 { font-size: 1.15rem; margin: .6rem 0 .35rem; }
+.steps p { margin: 0; color: var(--text-2); font-size: 1rem; }
+
+/* Feature grid */
+.group { padding-top: 2.25rem; }
+.group + .group { margin-top: 2.5rem; border-top: 1px solid var(--rule); }
+.group > h3 { font-size: clamp(1.35rem, 2.4vw, 1.75rem); margin-bottom: 1.1rem; }
+.cards { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 12px; margin: 0; padding: 0; list-style: none; }
+.card { grid-column: span 2; background: var(--surface); border: 1px solid var(--rule); border-radius: var(--radius-lg); padding: 1.35rem; }
+.cards.two .card, .cards.four .card { grid-column: span 3; }
+.cards.one .card { grid-column: span 6; }
+.cards.five .card:nth-child(-n+2) { grid-column: span 3; }
+.card .ic { width: 1.6rem; height: 1.6rem; color: var(--accent); margin-bottom: .7rem; }
+.card h4 { font-size: 1.13rem; margin-bottom: .4rem; }
+.card p { margin: 0; color: var(--text-2); font-size: 1rem; line-height: 1.55; }
+@media (max-width: 900px) { .cards .card, .cards.five .card:nth-child(-n+2) { grid-column: span 3; } }
+@media (max-width: 600px) { .cards { grid-template-columns: minmax(0, 1fr); } .cards .card, .cards.one .card, .cards.two .card, .cards.four .card, .cards.five .card:nth-child(-n+2) { grid-column: auto; } }
+.details { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr)); gap: 0 2rem; margin: 0; }
+.details div { padding: .9rem 0; border-bottom: 1px solid var(--rule); }
+.details dt { font-weight: 700; }
+.details dd { margin: .1rem 0 0; color: var(--text-2); font-size: .98rem; }
+
+/* Limits: what it doesn't do, said plainly, on the deep band. */
+.band { background: var(--sig-deep); color: var(--dark-text-primary); }
+.band h2 { color: inherit; }
+.band .lede { color: var(--dark-text-secondary); }
+.limits { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 270px), 1fr)); gap: 1.75rem 2.5rem; margin: 0; padding: 0; list-style: none; }
+@media (min-width: 640px) { .limits.four { grid-template-columns: 1fr 1fr; } }
+.limits li { border-top: 1px solid color-mix(in srgb, var(--dark-text-primary) 28%, transparent); padding-top: 1rem; }
+.limits h3 { font-size: 1.13rem; margin-bottom: .35rem; }
+.limits p { margin: 0; color: var(--dark-text-secondary); }
+
+/* Install */
+.install { display: grid; gap: 2rem clamp(2rem, 5vw, 4rem); }
+.install > * { min-width: 0; }
+@media (min-width: 900px) { .install { grid-template-columns: .85fr 1.15fr; align-items: start; } }
+.needs { margin: 0; padding: 0; list-style: none; }
+.needs li { display: flex; gap: .6rem; padding: .6rem 0; border-top: 1px solid var(--rule); }
+.needs li:last-child { border-bottom: 1px solid var(--rule); }
+.needs .ic { color: var(--accent); margin-top: .17em; }
+.install h3 { font-size: 1.15rem; margin: 0 0 .6rem; }
+.cost { margin: 1.5rem 0 0; }
+.cmds { display: grid; gap: 1rem; }
+.cmd { position: relative; }
+.cmd .term-title { justify-content: space-between; padding-block: .3rem; min-height: 46px; }
+.copy { min-height: 36px; padding: 0 .85rem; border: 1px solid color-mix(in srgb, var(--dark-text-primary) 30%, transparent); border-radius: var(--radius); background: none; color: var(--dark-text-primary); font: 600 .88rem 'Archivo', sans-serif; cursor: pointer; }
+.copy:hover { border-color: var(--sig); color: var(--sig); }
+.after { margin: 0; color: var(--text-2); }
+
+/* FAQ */
+.faq { max-width: 48rem; }
+.faq details { border-bottom: 1px solid var(--rule); }
+.faq summary { cursor: pointer; font-weight: 700; font-size: 1.08rem; list-style: none; display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding: .95rem 0; min-height: 44px; }
+.faq summary::-webkit-details-marker { display: none; }
+.faq summary .ic { color: var(--accent); transition: transform .18s; }
+.faq details[open] summary .ic { transform: rotate(180deg); }
+.faq details p { margin: 0 0 1.1rem; color: var(--text-2); max-width: 42rem; }
+
+/* Works with */
+.kin { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr)); gap: 12px; margin: 1.75rem 0 0; padding: 0; list-style: none; }
+.kin a { display: flex; gap: 1rem; align-items: center; height: 100%; padding: 1.1rem 1.25rem; background: var(--surface); border: 1px solid var(--rule); border-radius: var(--radius-lg); color: var(--text); text-decoration: none; }
+.kin a:hover { border-color: var(--accent); }
+.kin img { width: 48px; height: 48px; border-radius: 22%; flex: none; }
+.kin b { display: block; font-family: var(--display); font-stretch: var(--wdth); }
+.kin span span { color: var(--text-2); font-size: .98rem; line-height: 1.45; display: block; }
+
+.final { background: var(--sig-deep); color: var(--dark-text-primary); text-align: center; }
+.final img { width: 76px; height: 76px; border-radius: 22%; margin: 0 auto 1.25rem; }
+.final h2 { color: inherit; }
+.final p { color: var(--dark-text-secondary); max-width: 34rem; margin-inline: auto; }
+.final .ctas { justify-content: center; }
+footer { background: var(--sig-deep); color: var(--dark-text-secondary); padding-block: 1.75rem; font-size: .95rem; border-top: 1px solid color-mix(in srgb, var(--dark-text-primary) 14%, transparent); }
+footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .75rem 2rem; }
+footer p { margin: 0; max-width: 44rem; }
+footer p + p { margin-top: .5rem; }
+footer a { color: var(--dark-text-primary); }
+footer ul { display: flex; flex-wrap: wrap; gap: 0 1.25rem; margin: 0; padding: 0; list-style: none; }
+footer li a { display: inline-flex; align-items: center; min-height: 44px; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } * { transition: none !important; } }
+</style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Person", "@id": "https://pid1.space/#me", "name": "Jonathan Roemer", "url": "https://pid1.space/"}, {"@type": "WebSite", "@id": "https://tsundoku.pid1.space/#site", "url": "https://tsundoku.pid1.space/", "name": "tsundoku", "publisher": {"@id": "https://pid1.space/#me"}}, {"@type": "WebPage", "@id": "https://tsundoku.pid1.space/#webpage", "url": "https://tsundoku.pid1.space/", "name": "tsundoku: Self-Hosted Ebook Library with KOReader Sync", "description": "Open source ebook library for Cloudflare's free tier. OPDS 2.0 catalog, KOReader progress sync and a browser reader that opens at the same paragraph.", "inLanguage": "en-US", "isPartOf": {"@id": "https://tsundoku.pid1.space/#site"}, "about": {"@id": "https://tsundoku.pid1.space/#software"}}, {"@id": "https://tsundoku.pid1.space/#software", "name": "tsundoku", "description": "tsundoku is an open source, self-hosted ebook library that runs on Cloudflare's free tier. It serves an OPDS 2.0 catalog, syncs reading positions with KOReader and has a reader in the browser.", "url": "https://tsundoku.pid1.space/", "@type": "SoftwareSourceCode", "programmingLanguage": "TypeScript", "runtimePlatform": "Cloudflare Workers", "author": {"@id": "https://pid1.space/#me"}, "codeRepository": "https://github.com/pid1/tsundoku", "license": "https://opensource.org/license/bsd-3-clause", "isAccessibleForFree": true}, {"@type": "FAQPage", "@id": "https://tsundoku.pid1.space/#faq", "mainEntity": [{"@type": "Question", "name": "What does the name mean?", "acceptedAnswer": {"@type": "Answer", "text": "Tsundoku (積ん読, tsoon-doh-koo) is the Japanese word for buying books and letting them pile up unread."}}, {"@type": "Question", "name": "Which e-readers work?", "acceptedAnswer": {"@type": "Answer", "text": "Anything that speaks OPDS 2.0, including KOReader, CrossPoint and Thorium. Readers limited to the older OPDS 1.2 can't use the catalog."}}, {"@type": "Question", "name": "Does it sync with KOReader?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Set tsundoku as KOReader's custom sync server. The browser reader saves to the same place."}}, {"@type": "Question", "name": "Is it really free?", "acceptedAnswer": {"@type": "Answer", "text": "The software is open source, and a household library fits Cloudflare's free tier, up to roughly 2,000 to 5,000 EPUBs."}}, {"@type": "Question", "name": "How is it different from Calibre?", "acceptedAnswer": {"@type": "Answer", "text": "Calibre manages and converts books on your computer. tsundoku is a small online shelf: upload, read and sync. It doesn't convert files."}}, {"@type": "Question", "name": "Can I share my library publicly?", "acceptedAnswer": {"@type": "Answer", "text": "No. Every page but the sign-in needs an account, and an administrator creates the accounts."}}, {"@type": "Question", "name": "Does it handle DRM?", "acceptedAnswer": {"@type": "Answer", "text": "No. It serves the files you upload, as they are."}}]}]}</script>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><symbol id="i-arrow-right" viewBox="0 0 24 24"><path d="M5 12h14" /> <path d="m12 5 7 7-7 7" /></symbol><symbol id="i-book-open" viewBox="0 0 24 24"><path d="M12 5v16" /> <path d="M20.001 19A2 2 0 0022 17V5a2 2 0 00-1.999-2L16 3.002A5 5 0 0012 5a5 5 0 00-4-2H4a2 2 0 00-2 2v12a2 2 0 001.999 2H8a5 5 0 014 2 5 5 0 014-2z" /></symbol><symbol id="i-check" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5" /></symbol><symbol id="i-chevron-down" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6" /></symbol><symbol id="i-cloud" viewBox="0 0 24 24"><path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z" /></symbol><symbol id="i-library" viewBox="0 0 24 24"><path d="m16 6 4 14" /> <path d="M12 6v14" /> <path d="M8 8v12" /> <path d="M4 4v16" /></symbol><symbol id="i-lock-keyhole" viewBox="0 0 24 24"><circle cx="12" cy="16" r="1" /> <rect x="3" y="10" width="18" height="12" rx="2" /> <path d="M7 10V7a5 5 0 0 1 10 0v3" /></symbol><symbol id="i-piggy-bank" viewBox="0 0 24 24"><path d="M11 17h3v2a1 1 0 0 0 1 1h2a1 1 0 0 0 1-1v-3a3.16 3.16 0 0 0 2-2h1a1 1 0 0 0 1-1v-2a1 1 0 0 0-1-1h-1a5 5 0 0 0-2-4V3a4 4 0 0 0-3.2 1.6l-.3.4H11a6 6 0 0 0-6 6v1a5 5 0 0 0 2 4v3a1 1 0 0 0 1 1h2a1 1 0 0 0 1-1z" /> <path d="M16 10h.01" /> <path d="M2 8v1a2 2 0 0 0 2 2h1" /></symbol><symbol id="i-play" viewBox="0 0 24 24"><path d="M5 5a2 2 0 0 1 3.008-1.728l11.997 6.998a2 2 0 0 1 .003 3.458l-12 7A2 2 0 0 1 5 19z" /></symbol><symbol id="i-plug" viewBox="0 0 24 24"><path d="M12 22v-5" /> <path d="M15 8V2" /> <path d="M17 8a1 1 0 0 1 1 1v4a4 4 0 0 1-4 4h-4a4 4 0 0 1-4-4V9a1 1 0 0 1 1-1z" /> <path d="M9 8V2" /></symbol><symbol id="i-refresh-cw" viewBox="0 0 24 24"><path d="M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8" /> <path d="M21 3v5h-5" /> <path d="M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16" /> <path d="M8 16H3v5" /></symbol><symbol id="i-rss" viewBox="0 0 24 24"><path d="M4 11a9 9 0 0 1 9 9" /> <path d="M4 4a16 16 0 0 1 16 16" /> <circle cx="5" cy="19" r="1" /></symbol><symbol id="i-scale" viewBox="0 0 24 24"><path d="M12 3v18" /> <path d="m19 8 3 8a5 5 0 0 1-6 0zV7" /> <path d="M3 7h1a17 17 0 0 0 8-2 17 17 0 0 0 8 2h1" /> <path d="m5 8 3 8a5 5 0 0 1-6 0zV7" /> <path d="M7 21h10" /></symbol><symbol id="i-shield-check" viewBox="0 0 24 24"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z" /> <path d="m9 12 2 2 4-4" /></symbol><symbol id="i-type" viewBox="0 0 24 24"><path d="M12 4v16" /> <path d="M4 7V5a1 1 0 0 1 1-1h14a1 1 0 0 1 1 1v2" /> <path d="M9 20h6" /></symbol><symbol id="i-users" viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" /> <path d="M16 3.128a4 4 0 0 1 0 7.744" /> <path d="M22 21v-2a4 4 0 0 0-3-3.87" /> <circle cx="9" cy="7" r="4" /></symbol></defs></svg>
+<a class="skip" href="#main">Skip to content</a>
+<div class="top"><div class="wrap"><a class="brand" href="#main"><img src="assets/mark.svg" alt="" width="34" height="34"><span class="wordmark">tsundoku</span></a>
+<nav aria-label="Main"><a href="#features">What it does</a><a href="#how">How it works</a><a href="#install">Set up</a><a href="#faq">Questions</a><a class="nav-cta" href="https://github.com/pid1/tsundoku">GitHub</a></nav></div></div>
+<main id="main">
+<header class="hero">
+<div class="hero-art"><img src="assets/hero.svg" alt=""></div>
+<div class="wrap"><div>
+<h1>A home for the books you keep meaning to read</h1>
+<p class="intro">Upload your ebooks once and read them anywhere. tsundoku serves your library to e-readers, keeps your place in step with KOReader, and opens the same book in your browser at the same paragraph. It runs on Cloudflare's free tier.</p>
+<div class="ctas"><a class="cta" href="https://github.com/pid1/tsundoku">Get it on GitHub<svg class="ic" aria-hidden="true" focusable="false"><use href="#i-arrow-right"/></svg></a><a class="cta quiet" href="#install">Set it up</a></div>
+<ul class="facts"><li><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-scale"/></svg>Open source</li><li><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-cloud"/></svg>Fits a free tier</li><li><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-users"/></svg>For a household</li></ul>
+</div><div class="hero-figure"><figure><div class="shot"><img src="assets/library.jpg" alt="The tsundoku library: a grid of public domain book covers with search and sorting" width="1400" height="875"></div><figcaption>A demo library of public domain books.</figcaption></figure></div></div>
+</header>
+
+<section class="pillars" aria-label="Why it exists"><div class="wrap"><ul><li><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-cloud"/></svg><h2>Nothing to keep running</h2><p>It lives on Cloudflare, so there's no server at home to look after.</p></li><li><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-plug"/></svg><h2>Uses what you have</h2><p>Standard protocols, so your reader works without a plugin.</p></li><li><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-lock-keyhole"/></svg><h2>Closed by default</h2><p>No public catalog. Every book is behind a sign-in.</p></li></ul></div></section>
+<section id="features"><div class="wrap"><h2>Start on the e-reader, finish on the couch</h2><p class="lede">The same library and the same place, whichever screen is closest.</p><div class="rows"><article class="row"><div class="row-ex"><figure><div class="shot"><img src="assets/sync.jpg" alt="The reading sync page, showing how far each device has read in two books" width="1400" height="875" loading="lazy"></div></figure></div><div class="row-text"><svg class="ic ic-lg" aria-hidden="true" focusable="false"><use href="#i-refresh-cw"/></svg><h3>Every device knows your place</h3><p>KOReader saves your position as you read, using its own sync protocol. Open the book on your phone and you're at the same paragraph.</p></div></article><article class="row"><div class="row-ex"><figure><div class="shot"><img src="assets/reader.jpg" alt="Pride and Prejudice open in the browser in two columns" width="1400" height="875" loading="lazy"></div></figure></div><div class="row-text"><svg class="ic ic-lg" aria-hidden="true" focusable="false"><use href="#i-book-open"/></svg><h3>Read in the browser</h3><p>EPUB, CBZ, MOBI, AZW3 and FB2 open in any browser, with your choice of type, spacing, margins and columns.</p></div></article></div></div></section>
+<section class="alt" id="how"><div class="wrap"><h2>From upload to reading</h2><ol class="steps" style="--n:4"><li><h3>Upload</h3><p>Drag a book onto the page. The title, authors and cover come from the file.</p></li><li><h3>Find it on your e-reader</h3><p>It's in the catalog, ready to download.</p></li><li><h3>Read</h3><p>KOReader saves your place as you go.</p></li><li><h3>Carry on anywhere</h3><p>Open it in a browser at the same paragraph.</p></li></ol></div></section>
+<section id="more"><div class="wrap"><h2>What&#x27;s on the shelf</h2><div class="group"><h3>Your library</h3><ul class="cards two"><li class="card"><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-library"/></svg><h4>Drop in a book, get a shelf</h4><p>Drag a file in and tsundoku reads the title, authors and cover out of it. Search, sort and page through the lot.</p></li><li class="card"><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-rss"/></svg><h4>Works with your e-reader</h4><p>Serves an OPDS 2.0 catalog to KOReader, CrossPoint, Thorium and other readers that speak it.</p></li></ul></div><div class="group"><h3>Reading</h3><ul class="cards two"><li class="card"><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-play"/></svg><h4>Pick up in one tap</h4><p>The home page resumes the last book on this device and lists what you're reading on the others.</p></li><li class="card"><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-type"/></svg><h4>Type you can read</h4><p>Set books in the publisher's fonts or Atkinson Hyperlegible Next, with light or dark per device.</p></li></ul></div><div class="group"><h3>Yours alone</h3><ul class="cards "><li class="card"><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-users"/></svg><h4>An account for each reader</h4><p>Places are kept per person. An administrator makes the accounts, and nobody can sign themselves up.</p></li><li class="card"><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-shield-check"/></svg><h4>Books can&#x27;t run code</h4><p>Scripts inside a book never run, so a file from anywhere can't act as you.</p></li><li class="card"><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-piggy-bank"/></svg><h4>Free to run</h4><p>One Worker, one storage bucket and one database, with the free-tier math written down.</p></li></ul></div><div class="group"><h3>And the details</h3><dl class="details"><div><dt>See where devices disagree</dt><dd>Administrators can see every device's position in every book, and which are out of step.</dd></div><div><dt>Opening never loses your place</dt><dd>Only turning a page saves a new position.</dd></div><div><dt>An agent can set it up</dt><dd>Paste the prompt in the README into a coding agent to deploy it for you.</dd></div></dl></div></div></section>
+<section class="band" id="limits"><div class="wrap"><h2>Good to know first</h2><p class="lede">It does one job for one household.</p><ul class="limits"><li><h3>OPDS 2.0 only</h3><p>Readers that only speak the older OPDS 1.2 can't browse the catalog.</p></li><li><h3>Household size</h3><p>It's built for a family's books. A very large library outgrows the free tier.</p></li><li><h3>No conversion and no DRM</h3><p>Files are stored and served as you uploaded them.</p></li></ul></div></section>
+<section class="alt" id="install"><div class="wrap"><h2>Set it up</h2><p class="lede">The setup script creates everything on Cloudflare and is safe to run again.</p><div class="install"><div><h3>What you need</h3><ul class="needs"><li><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-check"/></svg><span>A Cloudflare account, on the free plan</span></li><li><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-check"/></svg><span>Node 26 with npm 11.10 or later, for setup</span></li><li><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-check"/></svg><span>A domain is recommended, since some e-readers dislike workers.dev addresses</span></li></ul><div class="cost"><h3>What it costs</h3><p>Nothing for a household library. Roughly 2,000 to 5,000 EPUBs fit in Cloudflare's free tier.</p></div></div><div class="cmds"><div class="cmd term"><div class="term-title"><span>Deploy to Cloudflare</span></div><pre tabindex="0">git clone https://github.com/pid1/tsundoku &amp;&amp; cd tsundoku
+npm install
+npx wrangler login
+./scripts/setup.sh
+npm run deploy</pre></div><div class="cmd term"><div class="term-title"><span>In KOReader</span></div><pre tabindex="0">Catalog    https://YOUR-DOMAIN/opds/2.0
+Sync       https://YOUR-DOMAIN</pre></div><p class="after">Save the admin password the script prints: it's shown once. <a href="https://github.com/pid1/tsundoku#install">Setup guide</a>.</p></div></div></div></section>
+<section id="faq"><div class="wrap"><h2>Questions people ask</h2><div class="faq"><details open><summary>What does the name mean?<svg class="ic" aria-hidden="true" focusable="false"><use href="#i-chevron-down"/></svg></summary><p>Tsundoku (積ん読, tsoon-doh-koo) is the Japanese word for buying books and letting them pile up unread.</p></details><details><summary>Which e-readers work?<svg class="ic" aria-hidden="true" focusable="false"><use href="#i-chevron-down"/></svg></summary><p>Anything that speaks OPDS 2.0, including KOReader, CrossPoint and Thorium. Readers limited to the older OPDS 1.2 can't use the catalog.</p></details><details><summary>Does it sync with KOReader?<svg class="ic" aria-hidden="true" focusable="false"><use href="#i-chevron-down"/></svg></summary><p>Yes. Set tsundoku as KOReader's custom sync server. The browser reader saves to the same place.</p></details><details><summary>Is it really free?<svg class="ic" aria-hidden="true" focusable="false"><use href="#i-chevron-down"/></svg></summary><p>The software is open source, and a household library fits Cloudflare's free tier, up to roughly 2,000 to 5,000 EPUBs.</p></details><details><summary>How is it different from Calibre?<svg class="ic" aria-hidden="true" focusable="false"><use href="#i-chevron-down"/></svg></summary><p>Calibre manages and converts books on your computer. tsundoku is a small online shelf: upload, read and sync. It doesn't convert files.</p></details><details><summary>Can I share my library publicly?<svg class="ic" aria-hidden="true" focusable="false"><use href="#i-chevron-down"/></svg></summary><p>No. Every page but the sign-in needs an account, and an administrator creates the accounts.</p></details><details><summary>Does it handle DRM?<svg class="ic" aria-hidden="true" focusable="false"><use href="#i-chevron-down"/></svg></summary><p>No. It serves the files you upload, as they are.</p></details></div></div></section>
+<section class="alt" id="related"><div class="wrap"><h2>Works well with</h2><ul class="kin"><li><a href="https://scram.pid1.space/"><img src="assets/kin-scram.svg" alt="" width="48" height="48"><span><b>scram</b><span>A spending limit for the Cloudflare account it runs on.</span></span></a></li><li><a href="https://github.com/pid1/kosync-conformance"><span><b>kosync-conformance</b><span>The written spec for KOReader&#x27;s sync protocol, with a verifier.</span></span></a></li></ul></div></section>
+<section class="final"><div class="wrap"><img src="assets/mark.svg" alt="" width="76" height="76">
+<h2>Give the pile somewhere to live</h2><p>Set it up once, then drag in the first book.</p><div class="ctas"><a class="cta" href="https://github.com/pid1/tsundoku">Get it on GitHub<svg class="ic" aria-hidden="true" focusable="false"><use href="#i-arrow-right"/></svg></a></div></div></section>
+</main>
+<footer><div class="wrap"><div><p>tsundoku is made by <a href="https://pid1.space/">Jonathan Roemer</a>. Open source, BSD 3-Clause.</p></div>
+<ul><li><a href="https://github.com/pid1/tsundoku">Source</a></li><li><a href="https://github.com/pid1/tsundoku/blob/main/USAGE.md">Usage</a></li><li><a href="https://github.com/pid1/tsundoku/blob/main/docs/security.md">Security</a></li><li><a href="https://pid1.space/projects">More projects</a></li></ul></div></footer>
+<script>document.querySelectorAll('.cmd').forEach(c=>{const b=document.createElement('button');b.className='copy';b.type='button';b.textContent='Copy';b.onclick=async()=>{try{await navigator.clipboard.writeText(c.querySelector('pre').textContent);b.textContent='Copied'}catch{b.textContent='Select and copy'}setTimeout(()=>b.textContent='Copy',1800)};c.querySelector('.term-title').append(b)});</script>
+</body>
+</html>

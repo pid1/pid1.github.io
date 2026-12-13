@@ -1,0 +1,166 @@
+{
+  "slug": "rxd",
+  "host": "rxd.pid1.space",
+  "hero": {
+    "exhibit": "map"
+  },
+  "schema": {
+    "@type": "SoftwareSourceCode",
+    "programmingLanguage": "Python",
+    "runtimePlatform": "Linux, Raspberry Pi"
+  },
+  "seo": {
+    "title": "rxd: Headless RTL-SDR Receiver with JS8 and WSPR Decoding",
+    "description": "Open source RTL-SDR receiver daemon for Raspberry Pi. Decodes JS8 and WSPR, picks the band, maps stations offline and streams audio to your phone's browser.",
+    "h1": "A receive station that runs itself",
+    "definition": "rxd is an open source receiver daemon for an RTL-SDR. It decodes JS8 and WSPR, picks the band, maps the stations it hears on offline tiles and streams audio to a browser, on a Raspberry Pi.",
+    "queries": [
+      "RTL-SDR Raspberry Pi receiver",
+      "headless JS8 decoder",
+      "WSPR receiver Raspberry Pi",
+      "RTL-SDR web interface",
+      "SDR server Raspberry Pi",
+      "JS8Call without a computer",
+      "offline ham radio map"
+    ]
+  },
+  "pillars": [
+    {
+      "icon": "repeat",
+      "title": "Leave it running",
+      "line": "It chooses the band, sets the gain and keeps decoding."
+    },
+    {
+      "icon": "wifi-off",
+      "title": "Works offline",
+      "line": "Map tiles and the callsign database are on disk."
+    },
+    {
+      "icon": "lock-keyhole",
+      "title": "Private by default",
+      "line": "The API listens only on the machine itself until you open it."
+    }
+  ],
+  "rows_heading": "What it hears, and where",
+  "rows_lede": "One dongle, one antenna, and a page you can open from the couch.",
+  "headline_order": [
+    "js8",
+    "autoband",
+    "phone"
+  ],
+  "grid_heading": "Inside the station",
+  "steps_heading": "An afternoon with rxd",
+  "limits_lede": "Honest limits of one small receiver.",
+  "faq": [
+    {
+      "q": "What hardware do I need?",
+      "a": "An RTL-SDR dongle, an antenna and a small Linux computer. It was written on a ClockworkPi uConsole with a Raspberry Pi CM4. For HF you also need an upconverter or a dongle that tunes HF."
+    },
+    {
+      "q": "Can it transmit?",
+      "a": "No. Nothing in rxd transmits. Reporting WSPR spots uses your callsign and grid."
+    },
+    {
+      "q": "Do I need JS8Call installed?",
+      "a": "No. rxd has its own JS8 decoder, written from the protocol. WSPR decoding uses wsprd, from WSJT-X."
+    },
+    {
+      "q": "Does it work without internet?",
+      "a": "Yes. The map, the callsign lookup and the decoders are all local. The band plan scans bands by itself, and unsent WSPR spots wait."
+    },
+    {
+      "q": "Can I use it from my phone?",
+      "a": "Yes. Open the web page rxd serves and press Listen on this device. Set it to accept your network first, and keep it behind a firewall because it has no password."
+    },
+    {
+      "q": "Can it listen to more than one frequency at once?",
+      "a": "No. It receives one channel from one RTL-SDR at a time."
+    }
+  ],
+  "related": [
+    {
+      "slug": "rx",
+      "name": "rx",
+      "line": "Turns a uConsole into a field station, with rxd as its receiver.",
+      "url": "https://rx.pid1.space/"
+    },
+    {
+      "slug": "albireo",
+      "name": "Albireo",
+      "line": "The band conditions behind Auto.",
+      "url": "https://albireo.cygnusstrategy.com/"
+    }
+  ],
+  "footer_links": [
+    {
+      "label": "HTTP API",
+      "url": "https://github.com/pid1/rxd/blob/main/docs/API.md"
+    },
+    {
+      "label": "Reference",
+      "url": "https://github.com/pid1/rxd/blob/main/docs/reference.md"
+    }
+  ],
+  "closing": {
+    "heading": "Put that dongle in the drawer to work",
+    "line": "Install a release, give it your call and grid, and see who it hears by tonight."
+  },
+  "decisions": {
+    "map": {
+      "show": "headline",
+      "why": "The picture that makes people want it."
+    },
+    "js8": {
+      "show": "headline",
+      "why": "The decoder is the part people can't get elsewhere in this shape."
+    },
+    "autoband": {
+      "show": "headline",
+      "why": "Turns a receiver into a station that runs itself."
+    },
+    "phone": {
+      "show": "headline",
+      "why": "The everyday use."
+    },
+    "wspr": {
+      "show": "grid",
+      "why": "A main reason people run a receiver."
+    },
+    "gain": {
+      "show": "grid",
+      "why": "Removes the fiddliest part of SDR."
+    },
+    "hdradio": {
+      "show": "grid",
+      "why": "Surprising and useful."
+    },
+    "api": {
+      "show": "grid",
+      "why": "Developers ask."
+    },
+    "light": {
+      "show": "grid",
+      "why": "The headline number on the projects page, with its context."
+    },
+    "tui": {
+      "show": "grid",
+      "why": "Matters to the uConsole crowd."
+    },
+    "profiles": {
+      "show": "list",
+      "why": "Nice daily detail."
+    },
+    "gps": {
+      "show": "list",
+      "why": "Privacy detail."
+    },
+    "clock": {
+      "show": "list",
+      "why": "Saves an evening of confusion."
+    },
+    "night": {
+      "show": "skip",
+      "why": "Cosmetic. Confirm it's still offered: the README now lists Light and Dark."
+    }
+  }
+}

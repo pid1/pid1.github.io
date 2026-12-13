@@ -1,0 +1,146 @@
+{
+  "slug": "reveille",
+  "host": "reveille.pid1.space",
+  "hero": {
+    "exhibit": "storm"
+  },
+  "schema": {
+    "@type": "SoftwareSourceCode",
+    "programmingLanguage": "Python",
+    "runtimePlatform": "Cloudflare Workers"
+  },
+  "host_note": "The live briefing is at reveille-app.pid1.space, marked noindex.",
+  "seo": {
+    "title": "reveille: A Plain Text Morning Briefing for Emergencies",
+    "description": "An open source daily briefing in under 20 KB: weather alerts, grid status, local incidents and HF bands, with an AI summary. No JavaScript. Loads on 2G.",
+    "h1": "A morning briefing for when the network is on fire",
+    "definition": "reveille is an open source daily briefing page under 20 KB, with no JavaScript. It gathers weather alerts, grid status, local incidents and HF band conditions, with a short AI summary on top.",
+    "queries": [
+      "plain text weather page",
+      "low bandwidth weather",
+      "emergency preparedness dashboard",
+      "daily situation report template",
+      "lightweight morning briefing",
+      "self-hosted daily briefing"
+    ]
+  },
+  "pillars": [
+    {
+      "icon": "signal",
+      "title": "Opens anywhere",
+      "line": "Small enough for a congested tower on a bad day."
+    },
+    {
+      "icon": "timer",
+      "title": "Read in ten seconds",
+      "line": "The summary comes first and stays short."
+    },
+    {
+      "icon": "unplug",
+      "title": "Depends on little",
+      "line": "Nothing loads from anyone else when you open it."
+    }
+  ],
+  "rows_heading": "Everything you need, nothing to load",
+  "rows_lede": "Bandwidth fails during the emergencies a page like this is for. So the page is tiny.",
+  "headline_order": [
+    "summary"
+  ],
+  "grid_heading": "What goes into it",
+  "steps_heading": "Before you wake up",
+  "limits_lede": "It's a morning read. It doesn't replace an alert system.",
+  "faq": [
+    {
+      "q": "Can I use it for my town?",
+      "a": "Yes, with some work. Weather follows your coordinates. The city feeds, the county and the Texas grid source are fixed in the code, so you'd fork it and replace those."
+    },
+    {
+      "q": "Is it an emergency alert system?",
+      "a": "No. It's rebuilt each morning. Sign up for your local alert system for anything urgent."
+    },
+    {
+      "q": "Why no styling?",
+      "a": "Every byte costs something on a bad connection. Plain text also still works years from now."
+    },
+    {
+      "q": "Does it need AI?",
+      "a": "No. The summary is optional. If the AI service is down or you skip the key, the page shows the data without it."
+    },
+    {
+      "q": "What does NSTR mean?",
+      "a": "Nothing significant to report. It tells you the data was checked and nothing needs your attention."
+    },
+    {
+      "q": "What does the name mean?",
+      "a": "Reveille is the bugle call that starts the day. Its evening counterpart is tattoo."
+    }
+  ],
+  "related": [
+    {
+      "slug": "tattoo",
+      "name": "tattoo",
+      "line": "The evening counterpart: your feeds, read and filtered.",
+      "url": "https://tattoo.pid1.space/"
+    },
+    {
+      "slug": "rx",
+      "name": "rx",
+      "line": "A radio field station for when the network is gone.",
+      "url": "https://rx.pid1.space/"
+    }
+  ],
+  "closing": {
+    "heading": "Read it before your coffee",
+    "line": "Fork it, point it at your town, and wake up to one honest page."
+  },
+  "decisions": {
+    "tiny": {
+      "show": "headline",
+      "why": "The design idea that makes it different."
+    },
+    "summary": {
+      "show": "headline",
+      "why": "Why you'd read it every morning."
+    },
+    "push": {
+      "show": "grid",
+      "why": "Respectful alerting."
+    },
+    "weather": {
+      "show": "grid",
+      "why": "Core content."
+    },
+    "grid": {
+      "show": "grid",
+      "why": "Regional, but the pattern transfers."
+    },
+    "incidents": {
+      "show": "grid",
+      "why": "Local awareness."
+    },
+    "hf": {
+      "show": "grid",
+      "why": "Audience overlap with ham radio."
+    },
+    "local": {
+      "show": "grid",
+      "why": "The local part."
+    },
+    "failures": {
+      "show": "grid",
+      "why": "Trust."
+    },
+    "last-good": {
+      "show": "list",
+      "why": "Resilience detail."
+    },
+    "backup-build": {
+      "show": "list",
+      "why": "Resilience detail."
+    },
+    "full": {
+      "show": "list",
+      "why": "For when you have the bandwidth."
+    }
+  }
+}

@@ -1,0 +1,13 @@
+# tattoo
+
+> tattoo is an open source nightly digest you host yourself. It reads the full articles and YouTube transcripts behind your feeds, keeps what matches your interests and links every point to its source.
+
+## Pages
+
+- [tattoo: AI RSS and YouTube Digest You Host Yourself](https://tattoo.pid1.space/index.md): Your feeds, read for you every evening
+
+## Project
+
+- [Source](https://github.com/pid1/tattoo): Open source, BSD 3-Clause
+- [Documentation](https://github.com/pid1/tattoo#readme): how to set it up
+- [More projects](https://pid1.space/projects)

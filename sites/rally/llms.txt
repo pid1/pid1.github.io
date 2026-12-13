@@ -1,0 +1,13 @@
+# Rally
+
+> Rally is an open source family command center you host yourself: a shared calendar, to-dos, shopping, dinner plans, packing lists and an emergency kit, with an AI-written briefing every morning.
+
+## Pages
+
+- [Rally: Self-Hosted Family Calendar and Command Center](https://rally.pid1.space/index.md): The family command center you host yourself
+
+## Project
+
+- [Source](https://github.com/pid1/rally): Open source, BSD 3-Clause
+- [Documentation](https://github.com/pid1/rally/blob/main/docs/installation.md): how to set it up
+- [More projects](https://pid1.space/projects)

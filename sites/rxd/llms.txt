@@ -1,0 +1,13 @@
+# rxd
+
+> rxd is an open source receiver daemon for an RTL-SDR. It decodes JS8 and WSPR, picks the band, maps the stations it hears on offline tiles and streams audio to a browser, on a Raspberry Pi.
+
+## Pages
+
+- [rxd: Headless RTL-SDR Receiver with JS8 and WSPR Decoding](https://rxd.pid1.space/index.md): A whole receive station on one RTL-SDR and a Raspberry Pi
+
+## Project
+
+- [Source](https://github.com/pid1/rxd): Open source, BSD 3-Clause
+- [Documentation](https://github.com/pid1/rxd/blob/main/docs/install.md): how to set it up
+- [More projects](https://pid1.space/projects)

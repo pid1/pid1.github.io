@@ -1,0 +1,161 @@
+{
+  "slug": "tsundoku",
+  "host": "tsundoku.pid1.space",
+  "hero": {
+    "exhibit": "library"
+  },
+  "schema": {
+    "@type": "SoftwareSourceCode",
+    "programmingLanguage": "TypeScript",
+    "runtimePlatform": "Cloudflare Workers"
+  },
+  "host_note": "The running library is at tsundoku-app.pid1.space. Every path but the landing page still reaches it here too.",
+  "seo": {
+    "title": "tsundoku: Self-Hosted Ebook Library with KOReader Sync",
+    "description": "Open source ebook library for Cloudflare's free tier. OPDS 2.0 catalog, KOReader progress sync and a browser reader that opens at the same paragraph.",
+    "h1": "A home for the books you keep meaning to read",
+    "definition": "tsundoku is an open source, self-hosted ebook library that runs on Cloudflare's free tier. It serves an OPDS 2.0 catalog, syncs reading positions with KOReader and has a reader in the browser.",
+    "queries": [
+      "self-hosted ebook library",
+      "KOReader sync server",
+      "OPDS server",
+      "Calibre-Web alternative",
+      "kosync server self-hosted",
+      "OPDS 2.0 server",
+      "read EPUB in browser self-hosted"
+    ]
+  },
+  "pillars": [
+    {
+      "icon": "cloud",
+      "title": "Nothing to keep running",
+      "line": "It lives on Cloudflare, so there's no server at home to look after."
+    },
+    {
+      "icon": "plug",
+      "title": "Uses what you have",
+      "line": "Standard protocols, so your reader works without a plugin."
+    },
+    {
+      "icon": "lock-keyhole",
+      "title": "Closed by default",
+      "line": "No public catalog. Every book is behind a sign-in."
+    }
+  ],
+  "rows_heading": "Start on the e-reader, finish on the couch",
+  "rows_lede": "The same library and the same place, whichever screen is closest.",
+  "headline_order": [
+    "sync",
+    "reader"
+  ],
+  "grid_heading": "What's on the shelf",
+  "steps_heading": "From upload to reading",
+  "limits_lede": "It does one job for one household.",
+  "faq": [
+    {
+      "q": "What does the name mean?",
+      "a": "Tsundoku (積ん読, tsoon-doh-koo) is the Japanese word for buying books and letting them pile up unread."
+    },
+    {
+      "q": "Which e-readers work?",
+      "a": "Anything that speaks OPDS 2.0, including KOReader, CrossPoint and Thorium. Readers limited to the older OPDS 1.2 can't use the catalog."
+    },
+    {
+      "q": "Does it sync with KOReader?",
+      "a": "Yes. Set tsundoku as KOReader's custom sync server. The browser reader saves to the same place."
+    },
+    {
+      "q": "Is it really free?",
+      "a": "The software is open source, and a household library fits Cloudflare's free tier, up to roughly 2,000 to 5,000 EPUBs."
+    },
+    {
+      "q": "How is it different from Calibre?",
+      "a": "Calibre manages and converts books on your computer. tsundoku is a small online shelf: upload, read and sync. It doesn't convert files."
+    },
+    {
+      "q": "Can I share my library publicly?",
+      "a": "No. Every page but the sign-in needs an account, and an administrator creates the accounts."
+    },
+    {
+      "q": "Does it handle DRM?",
+      "a": "No. It serves the files you upload, as they are."
+    }
+  ],
+  "related": [
+    {
+      "slug": "scram",
+      "name": "scram",
+      "line": "A spending limit for the Cloudflare account it runs on.",
+      "url": "https://scram.pid1.space/"
+    },
+    {
+      "name": "kosync-conformance",
+      "line": "The written spec for KOReader's sync protocol, with a verifier.",
+      "url": "https://github.com/pid1/kosync-conformance"
+    }
+  ],
+  "footer_links": [
+    {
+      "label": "Usage",
+      "url": "https://github.com/pid1/tsundoku/blob/main/USAGE.md"
+    },
+    {
+      "label": "Security",
+      "url": "https://github.com/pid1/tsundoku/blob/main/docs/security.md"
+    }
+  ],
+  "closing": {
+    "heading": "Give the pile somewhere to live",
+    "line": "Set it up once, then drag in the first book."
+  },
+  "decisions": {
+    "sync": {
+      "show": "headline",
+      "why": "The reason to choose it over a folder of files."
+    },
+    "reader": {
+      "show": "headline",
+      "why": "Works without an e-reader at all."
+    },
+    "library": {
+      "show": "headline",
+      "why": "First impression and daily screen."
+    },
+    "opds": {
+      "show": "grid",
+      "why": "Compatibility question."
+    },
+    "resume": {
+      "show": "grid",
+      "why": "Daily convenience."
+    },
+    "themes": {
+      "show": "grid",
+      "why": "Accessibility matters to readers."
+    },
+    "accounts": {
+      "show": "grid",
+      "why": "Household question."
+    },
+    "safe": {
+      "show": "grid",
+      "why": "A real risk, handled."
+    },
+    "free-tier": {
+      "show": "grid",
+      "why": "Cost question."
+    },
+    "compare": {
+      "show": "list",
+      "why": "Troubleshooting help."
+    },
+    "no-overwrite": {
+      "show": "list",
+      "why": "Fear of losing your spot."
+    },
+    "agent": {
+      "show": "list",
+      "why": "Lowers the barrier."
+    }
+  }
+}

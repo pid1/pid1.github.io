@@ -1,0 +1,13 @@
+# rx
+
+> rx is one open source script that turns a ClockworkPi uConsole into a field radio receiver, with JS8 and WSPR decoding, a LoRa mesh node, offline maps and GPS time.
+
+## Pages
+
+- [rx: Turn a uConsole into an Off-Grid Ham Radio Station](https://rx.pid1.space/index.md): Turn a uConsole into a radio field station with one script
+
+## Project
+
+- [Source](https://github.com/pid1/rx): Open source, BSD 3-Clause
+- [Documentation](https://github.com/pid1/rx/blob/main/docs/install.md): how to set it up
+- [More projects](https://pid1.space/projects)

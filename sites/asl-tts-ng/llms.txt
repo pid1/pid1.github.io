@@ -1,0 +1,13 @@
+# asl-tts-ng
+
+> asl-tts-ng is an open source drop-in replacement for AllStarLink 3's asl-tts. It speaks with ElevenLabs voices, caches every phrase and falls back to the stock Piper voice on any failure.
+
+## Pages
+
+- [asl-tts-ng: ElevenLabs Text to Speech for AllStarLink](https://asl-tts-ng.pid1.space/index.md): ElevenLabs voices for your AllStarLink node
+
+## Project
+
+- [Source](https://github.com/pid1/asl-tts-ng): Open source, BSD 3-Clause
+- [Documentation](https://github.com/pid1/asl-tts-ng/blob/main/docs/installation.md): how to set it up
+- [More projects](https://pid1.space/projects)

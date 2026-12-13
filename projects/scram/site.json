@@ -1,0 +1,149 @@
+{
+  "slug": "scram",
+  "host": "scram.pid1.space",
+  "hero": {
+    "exhibit": "tripped"
+  },
+  "schema": {
+    "@type": "SoftwareSourceCode",
+    "programmingLanguage": "TypeScript",
+    "runtimePlatform": "Cloudflare Workers"
+  },
+  "host_note": "The running status page is at scram-app.pid1.space.",
+  "seo": {
+    "title": "scram: A Hard Spending Limit for Cloudflare Workers",
+    "description": "Cloudflare budget alerts don't cap your bill. scram does: it prices usage every 15 minutes and takes your Workers offline at the limit you set. Open source.",
+    "h1": "The spending limit Cloudflare doesn't have",
+    "definition": "scram is an open source kill switch for Cloudflare spending. It prices your account's usage every 15 minutes and, past a limit you set, takes every Worker offline without deleting code or data.",
+    "queries": [
+      "Cloudflare Workers spending limit",
+      "Cloudflare billing cap",
+      "stop Cloudflare Workers bill",
+      "Cloudflare budget alert hard limit",
+      "Cloudflare Workers cost control",
+      "prevent surprise Cloudflare bill"
+    ]
+  },
+  "pillars": [
+    {
+      "icon": "timer",
+      "title": "Minutes, not tomorrow",
+      "line": "A runaway loop shows up the same hour it starts."
+    },
+    {
+      "icon": "power",
+      "title": "Off means off",
+      "line": "Every public route and schedule, across the account."
+    },
+    {
+      "icon": "archive",
+      "title": "Nothing is lost",
+      "line": "Code and data stay exactly where they are."
+    }
+  ],
+  "rows_heading": "An alert tells you. This stops it.",
+  "rows_lede": "For anyone on a paid plan with usage billing and a nagging worry.",
+  "headline_order": [
+    "watch",
+    "preview"
+  ],
+  "grid_heading": "How it behaves",
+  "steps_heading": "From install to armed",
+  "limits_heading": "What it can't promise",
+  "limits_lede": "A kill switch should be clear about its limits.",
+  "faq": [
+    {
+      "q": "Doesn't Cloudflare have budget alerts?",
+      "a": "It does, and they only notify you. Cloudflare says they don't cap usage, and they're computed once a day from the day before."
+    },
+    {
+      "q": "Will it delete my Workers?",
+      "a": "No. It removes the ways traffic and schedules reach them. The code, bindings and stored data are untouched, and restore puts the routes back."
+    },
+    {
+      "q": "What does a visitor see after a trip?",
+      "a": "Your Workers stop answering on their routes and domains until you restore them. That's the trade: an outage in place of a bill."
+    },
+    {
+      "q": "How accurate is the estimate?",
+      "a": "It follows Cloudflare's published prices, and the tests check it against Cloudflare's own billing examples. It's still an estimate, so compare it with your dashboard for a few days before arming it."
+    },
+    {
+      "q": "Can it go wrong and shut me down?",
+      "a": "It ships disarmed. Watch what it would have done first, and name any Workers it must never touch."
+    },
+    {
+      "q": "Should I use the free plan instead?",
+      "a": "If your traffic fits, yes. The Workers Free plan has no usage billing at all, which is a stronger guarantee than any tool."
+    }
+  ],
+  "related": [
+    {
+      "slug": "tsundoku",
+      "name": "tsundoku",
+      "line": "An ebook library on the same free tier.",
+      "url": "https://tsundoku.pid1.space/"
+    },
+    {
+      "slug": "sadr",
+      "name": "Sadr",
+      "line": "Keeps scram's own dependencies current, overnight.",
+      "url": "https://sadr.cygnusstrategy.com/"
+    }
+  ],
+  "related_heading": "From the same workshop",
+  "closing": {
+    "heading": "Set the line before you need it",
+    "line": "Install it disarmed today. Arm it when you believe the number."
+  },
+  "decisions": {
+    "watch": {
+      "show": "headline",
+      "why": "The gap it fills."
+    },
+    "trip": {
+      "show": "headline",
+      "why": "The whole point."
+    },
+    "preview": {
+      "show": "headline",
+      "why": "How people get comfortable arming it."
+    },
+    "restore": {
+      "show": "grid",
+      "why": "The first fear: can I undo it?"
+    },
+    "no-delete": {
+      "show": "grid",
+      "why": "The second fear."
+    },
+    "disarmed": {
+      "show": "grid",
+      "why": "Safe adoption path."
+    },
+    "discover": {
+      "show": "grid",
+      "why": "No upkeep."
+    },
+    "protect": {
+      "show": "grid",
+      "why": "Production users need it."
+    },
+    "blind": {
+      "show": "grid",
+      "why": "Trust in the number."
+    },
+    "warn": {
+      "show": "list",
+      "why": "Expected."
+    },
+    "priced": {
+      "show": "list",
+      "why": "Coverage detail."
+    },
+    "manual": {
+      "show": "list",
+      "why": "Useful in an incident."
+    }
+  }
+}

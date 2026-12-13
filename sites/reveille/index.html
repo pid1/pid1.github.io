@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>reveille: A Plain Text Morning Briefing for Emergencies</title>
+<meta name="description" content="An open source daily briefing in under 20 KB: weather alerts, grid status, local incidents and HF bands, with an AI summary. No JavaScript. Loads on 2G.">
+<link rel="canonical" href="https://reveille.pid1.space/">
+<link rel="alternate" type="text/markdown" href="index.md">
+<link rel="icon" href="assets/mark.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta property="og:type" content="website"><meta property="og:site_name" content="reveille">
+<meta property="og:title" content="reveille: A Plain Text Morning Briefing for Emergencies"><meta property="og:description" content="An open source daily briefing in under 20 KB: weather alerts, grid status, local incidents and HF bands, with an AI summary. No JavaScript. Loads on 2G.">
+<meta property="og:url" content="https://reveille.pid1.space/"><meta property="og:image" content="https://reveille.pid1.space/share.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="reveille: A morning briefing that loads when nothing else does">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="color-scheme" content="light dark"><meta name="theme-color" content="#181439">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..800&amp;family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&amp;family=Atkinson+Hyperlegible+Mono:wght@400;600&amp;display=swap">
+<style>:root{--day-background:#FBF4F1;--day-surface:#FFFFFF;--day-surface-raised:#F5E7E0;--day-hairline:#DFD1C9;--day-text-primary:#140E0B;--day-text-secondary:#61524A;--dark-background:#0C0C11;--dark-surface:#15151C;--dark-surface-raised:#1D1D26;--dark-hairline:#343441;--dark-text-primary:#F6F0EE;--dark-text-secondary:#B5A8A0;--sig:#FFA571;--sig-deep:#181439;--sig-on-light:#A04A02;--term-bg:color-mix(in srgb, #181439 92%, #000);--radius:6px;--radius-lg:12px;--display:'Archivo', system-ui, sans-serif;--wdth:112%}
+/* Project sites. The same bones as the app sites (homepage scripts/app_page.py page_css): deep hero
+   band, pillars, alternating rows, grouped grid, FAQ, closing band. project_sites.py puts the
+   palette and the style's variables in front of this file. Keep the two in step. */
+:root {
+  --page: 1120px;
+  --gutter: clamp(1rem, 5vw, 3rem);
+  --bg: var(--day-background); --surface: var(--day-surface); --raised: var(--day-surface-raised);
+  --rule: var(--day-hairline); --text: var(--day-text-primary); --text-2: var(--day-text-secondary);
+  --accent: var(--sig-on-light);
+  --tint: color-mix(in srgb, var(--sig-on-light) 8%, var(--surface));
+  color-scheme: light dark;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: var(--dark-background); --surface: var(--dark-surface); --raised: var(--dark-surface-raised);
+    --rule: var(--dark-hairline); --text: var(--dark-text-primary); --text-2: var(--dark-text-secondary);
+    --accent: var(--sig);
+    --tint: color-mix(in srgb, var(--sig) 10%, var(--surface));
+  }
+}
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; scroll-padding-top: 2rem; }
+body { margin: 0; background: var(--bg); color: var(--text); font: 1.0625rem/1.6 'Atkinson Hyperlegible', system-ui, sans-serif; overflow-x: clip; }
+::selection { background: var(--sig); color: var(--sig-deep); }
+:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; border-radius: 4px; }
+.top :focus-visible, .hero :focus-visible, .final :focus-visible, footer :focus-visible { outline-color: var(--sig); }
+img, svg { max-width: 100%; }
+img { height: auto; display: block; }
+a { color: var(--accent); text-underline-offset: .18em; }
+p { margin: 0 0 1em; }
+h1, h2, h3, h4 { font-family: var(--display); font-stretch: var(--wdth); font-weight: 750; line-height: 1.12; letter-spacing: -.01em; margin: 0; text-wrap: balance; }
+h2 { font-size: clamp(1.8rem, 3.6vw, 2.6rem); margin-bottom: .75rem; }
+section { padding-block: clamp(3.5rem, 9vw, 6rem); }
+code, pre { font-family: 'Atkinson Hyperlegible Mono', ui-monospace, Menlo, monospace; }
+.wrap { max-width: var(--page); margin-inline: auto; padding-inline: var(--gutter); }
+.skip { position: absolute; left: -999px; }
+.skip:focus { left: 1rem; top: 1rem; background: var(--surface); padding: .75rem 1rem; z-index: 10; }
+.ic { width: 1.25em; height: 1.25em; flex: none; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.lede { color: var(--text-2); font-size: 1.15rem; max-width: 40rem; margin-bottom: 2.5rem; }
+.alt { background: var(--raised); }
+
+/* Top bar and hero sit on the deep color in both schemes. */
+.top { background: var(--sig-deep); color: var(--dark-text-primary); position: relative; z-index: 2; }
+.top .wrap { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding-block: .6rem; }
+.brand { display: flex; align-items: center; gap: .65rem; color: inherit; text-decoration: none; min-height: 44px; }
+.brand img { width: 34px; height: 34px; border-radius: 22%; }
+.wordmark { white-space: nowrap; font-family: 'Archivo', sans-serif; font-stretch: 125%; font-weight: 800; letter-spacing: .05em; font-size: .95rem; text-transform: uppercase; }
+.top nav { display: flex; align-items: center; gap: clamp(.5rem, 2.4vw, 1.5rem); font-size: .95rem; }
+.top nav a { display: inline-flex; align-items: center; min-height: 44px; color: var(--dark-text-secondary); text-decoration: none; white-space: nowrap; }
+.top nav a:hover { color: var(--sig); }
+.top nav a.nav-cta { min-height: 40px; color: var(--dark-text-primary); border: 1px solid color-mix(in srgb, var(--dark-text-primary) 35%, transparent); padding: 0 .9rem; border-radius: var(--radius); }
+.top nav a.nav-cta:hover { border-color: var(--sig); }
+@media (max-width: 640px) { .top nav a:not(.nav-cta) { display: none; } }
+
+.hero { position: relative; background: var(--sig-deep); color: var(--dark-text-primary); overflow: hidden; padding: 0; }
+.hero-art { position: absolute; inset: 0; pointer-events: none; }
+.hero-art img { width: 100%; height: 100%; object-fit: cover; object-position: right center; }
+.hero-art::after { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, var(--sig-deep) 8%, color-mix(in srgb, var(--sig-deep) 72%, transparent) 46%, transparent 80%); }
+@media (max-width: 899px) { .hero-art::after { background: color-mix(in srgb, var(--sig-deep) 66%, transparent); } }
+.hero .wrap { position: relative; display: grid; gap: clamp(2.5rem, 5vw, 4rem); align-items: center; padding-block: clamp(3.25rem, 8vw, 6rem); }
+.hero .wrap > * { min-width: 0; }
+@media (min-width: 900px) { .hero .wrap { grid-template-columns: 1fr 1fr; min-height: 600px; } .hero.portrait .wrap { grid-template-columns: 1.25fr .75fr; } }
+.hero h1 { font-size: clamp(2.2rem, 4.7vw, 3.5rem); margin-bottom: 1.1rem; }
+.hero .intro { font-size: clamp(1.08rem, 1.5vw, 1.22rem); color: var(--dark-text-secondary); max-width: 34rem; }
+.ctas { display: flex; flex-wrap: wrap; gap: .75rem; margin-top: 1.5rem; }
+.cta { display: inline-flex; align-items: center; gap: .55rem; min-height: 50px; padding: .6rem 1.3rem; border-radius: var(--radius); background: var(--sig); color: var(--sig-deep); font-weight: 700; text-decoration: none; }
+.cta:hover { filter: brightness(1.07); }
+.cta.quiet { background: color-mix(in srgb, var(--sig-deep) 70%, transparent); color: var(--dark-text-primary); border: 1px solid color-mix(in srgb, var(--dark-text-primary) 38%, transparent); }
+.facts { display: flex; flex-wrap: wrap; gap: .5rem 1.25rem; margin: 1.6rem 0 0; padding: 0; list-style: none; font-size: .95rem; color: var(--dark-text-secondary); }
+.facts li { display: inline-flex; align-items: center; gap: .45rem; }
+.facts .ic { color: var(--sig); }
+.status-note { margin: 1.25rem 0 0; font-size: .95rem; color: var(--dark-text-primary); max-width: 34rem; display: flex; gap: .55rem; }
+.status-note .ic { color: var(--sig); margin-top: .18em; }
+.hero-figure { justify-self: center; width: 100%; max-width: 560px; }
+.portrait .hero-figure { max-width: 330px; }
+
+/* Exhibits: real captures, real output, real text. */
+figure { margin: 0; }
+.shot { border-radius: var(--radius-lg); border: 1px solid var(--rule); overflow: hidden; background: var(--surface); }
+.shot img { width: 100%; }
+.shot.clip { max-height: 600px; }
+.hero-figure .shot, .hero-figure .term, .hero-figure .talk, .hero-figure .paper { border-color: color-mix(in srgb, var(--dark-text-primary) 18%, transparent); box-shadow: 0 30px 70px rgb(0 0 0 / .42); }
+.hero-figure .shot { max-height: 560px; }
+figcaption { margin-top: .7rem; font-size: .88rem; color: var(--text-2); }
+.hero-figure figcaption { width: fit-content; padding: .2rem .65rem; border-radius: var(--radius); background: color-mix(in srgb, var(--sig-deep) 88%, transparent); color: var(--dark-text-primary); }
+.term { border-radius: var(--radius-lg); border: 1px solid var(--rule); background: var(--term-bg); color: var(--dark-text-primary); overflow: hidden; }
+.term-title, .talk-title { display: flex; align-items: center; gap: .55rem; padding: .7rem 1.1rem; border-bottom: 1px solid color-mix(in srgb, var(--dark-text-primary) 14%, transparent); font: 600 .9rem/1.4 'Archivo', sans-serif; color: var(--dark-text-secondary); }
+.term-title .ic, .talk-title .ic { color: var(--sig); }
+.term pre { margin: 0; padding: 1.1rem; overflow-x: auto; font-size: .86rem; line-height: 1.65; tab-size: 2; }
+.term .in { color: var(--sig); }
+.term .dim { color: var(--dark-text-secondary); }
+.talk { border-radius: var(--radius-lg); border: 1px solid var(--rule); background: var(--surface); overflow: hidden; }
+.talk-title { border-color: var(--rule); color: var(--text-2); }
+.talk-title .ic { color: var(--accent); }
+.talk ol { margin: 0; padding: 1.1rem; list-style: none; display: grid; gap: .9rem; color: var(--text); }
+.talk li { max-width: 92%; }
+.talk .who { display: block; font: 700 .82rem/1.4 'Archivo', sans-serif; color: var(--text-2); margin-bottom: .15rem; }
+.talk .say { display: block; padding: .6rem .9rem; border-radius: var(--radius); background: var(--raised); font-size: .98rem; line-height: 1.5; }
+.talk .me { justify-self: end; }
+.talk .me .say { background: var(--tint); border: 1px solid color-mix(in srgb, var(--accent) 30%, transparent); }
+.paper { border-radius: var(--radius-lg); border: 1px solid var(--rule); background: var(--surface); color: var(--text); padding: clamp(1.4rem, 3vw, 2.2rem); }
+.paper .ptitle { font-family: var(--display); font-stretch: var(--wdth); font-weight: 750; font-size: 1.45rem; line-height: 1.15; margin: 0 0 1rem; }
+.paper p.sub { font-weight: 700; margin: 1rem 0 .35rem; }
+.paper ul, .paper ol { margin: 0 0 .5rem; padding-left: 1.25rem; }
+.paper li { padding: .16rem 0; }
+.paper li::marker { color: var(--accent); }
+.paper p { margin: 0 0 .8rem; }
+.paper > :last-child { margin-bottom: 0; }
+
+/* Pillars */
+.pillars { padding-block: clamp(1.75rem, 4vw, 2.75rem); border-bottom: 1px solid var(--rule); }
+.pillars ul { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 215px), 1fr)); gap: 1.5rem 2rem; margin: 0; padding: 0; list-style: none; }
+.pillars h2 { font-size: 1.1rem; margin: .55rem 0 .3rem; }
+.pillars p { margin: 0; color: var(--text-2); font-size: .98rem; }
+.pillars .ic { color: var(--accent); width: 1.5rem; height: 1.5rem; }
+
+/* Headline rows */
+.rows { display: grid; gap: clamp(3.5rem, 8vw, 6rem); }
+.row { display: grid; gap: 1.75rem; align-items: center; }
+.row > * { min-width: 0; }
+@media (min-width: 820px) {
+  .row { grid-template-columns: 1.25fr 1fr; gap: clamp(2rem, 5vw, 4rem); }
+  .row:nth-child(even) { grid-template-columns: 1fr 1.25fr; }
+  .row:nth-child(even) .row-ex { order: 2; }
+}
+.row.tall .row-ex { justify-self: center; width: 100%; max-width: 400px; }
+.row .ic-lg { width: 2.1rem; height: 2.1rem; color: var(--accent); margin-bottom: .9rem; }
+.row h3 { font-size: clamp(1.55rem, 2.7vw, 2.1rem); margin-bottom: .75rem; }
+.row p { font-size: 1.13rem; color: var(--text-2); max-width: 30rem; margin: 0; }
+@media (max-width: 819px) { .row-text { order: -1; } }
+
+/* Steps: only for a real sequence, so numbers carry information. */
+.steps { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 200px), 1fr)); gap: 2rem 1.75rem; margin: 2.25rem 0 0; padding: 0; list-style: none; counter-reset: s; }
+@media (min-width: 1000px) { .steps { grid-template-columns: repeat(var(--n), minmax(0, 1fr)); } }
+.steps li { counter-increment: s; border-top: 2px solid var(--accent); padding-top: 1rem; }
+.steps li::before { content: counter(s); font: 750 1.6rem/1 var(--display); font-stretch: var(--wdth); color: var(--accent); font-variant-numeric: tabular-nums; }
+.steps h3 { font-size: 1.15rem; margin: .6rem 0 .35rem; }
+.steps p { margin: 0; color: var(--text-2); font-size: 1rem; }
+
+/* Feature grid */
+.group { padding-top: 2.25rem; }
+.group + .group { margin-top: 2.5rem; border-top: 1px solid var(--rule); }
+.group > h3 { font-size: clamp(1.35rem, 2.4vw, 1.75rem); margin-bottom: 1.1rem; }
+.cards { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 12px; margin: 0; padding: 0; list-style: none; }
+.card { grid-column: span 2; background: var(--surface); border: 1px solid var(--rule); border-radius: var(--radius-lg); padding: 1.35rem; }
+.cards.two .card, .cards.four .card { grid-column: span 3; }
+.cards.one .card { grid-column: span 6; }
+.cards.five .card:nth-child(-n+2) { grid-column: span 3; }
+.card .ic { width: 1.6rem; height: 1.6rem; color: var(--accent); margin-bottom: .7rem; }
+.card h4 { font-size: 1.13rem; margin-bottom: .4rem; }
+.card p { margin: 0; color: var(--text-2); font-size: 1rem; line-height: 1.55; }
+@media (max-width: 900px) { .cards .card, .cards.five .card:nth-child(-n+2) { grid-column: span 3; } }
+@media (max-width: 600px) { .cards { grid-template-columns: minmax(0, 1fr); } .cards .card, .cards.one .card, .cards.two .card, .cards.four .card, .cards.five .card:nth-child(-n+2) { grid-column: auto; } }
+.details { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr)); gap: 0 2rem; margin: 0; }
+.details div { padding: .9rem 0; border-bottom: 1px solid var(--rule); }
+.details dt { font-weight: 700; }
+.details dd { margin: .1rem 0 0; color: var(--text-2); font-size: .98rem; }
+
+/* Limits: what it doesn't do, said plainly, on the deep band. */
+.band { background: var(--sig-deep); color: var(--dark-text-primary); }
+.band h2 { color: inherit; }
+.band .lede { color: var(--dark-text-secondary); }
+.limits { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 270px), 1fr)); gap: 1.75rem 2.5rem; margin: 0; padding: 0; list-style: none; }
+@media (min-width: 640px) { .limits.four { grid-template-columns: 1fr 1fr; } }
+.limits li { border-top: 1px solid color-mix(in srgb, var(--dark-text-primary) 28%, transparent); padding-top: 1rem; }
+.limits h3 { font-size: 1.13rem; margin-bottom: .35rem; }
+.limits p { margin: 0; color: var(--dark-text-secondary); }
+
+/* Install */
+.install { display: grid; gap: 2rem clamp(2rem, 5vw, 4rem); }
+.install > * { min-width: 0; }
+@media (min-width: 900px) { .install { grid-template-columns: .85fr 1.15fr; align-items: start; } }
+.needs { margin: 0; padding: 0; list-style: none; }
+.needs li { display: flex; gap: .6rem; padding: .6rem 0; border-top: 1px solid var(--rule); }
+.needs li:last-child { border-bottom: 1px solid var(--rule); }
+.needs .ic { color: var(--accent); margin-top: .17em; }
+.install h3 { font-size: 1.15rem; margin: 0 0 .6rem; }
+.cost { margin: 1.5rem 0 0; }
+.cmds { display: grid; gap: 1rem; }
+.cmd { position: relative; }
+.cmd .term-title { justify-content: space-between; padding-block: .3rem; min-height: 46px; }
+.copy { min-height: 36px; padding: 0 .85rem; border: 1px solid color-mix(in srgb, var(--dark-text-primary) 30%, transparent); border-radius: var(--radius); background: none; color: var(--dark-text-primary); font: 600 .88rem 'Archivo', sans-serif; cursor: pointer; }
+.copy:hover { border-color: var(--sig); color: var(--sig); }
+.after { margin: 0; color: var(--text-2); }
+
+/* FAQ */
+.faq { max-width: 48rem; }
+.faq details { border-bottom: 1px solid var(--rule); }
+.faq summary { cursor: pointer; font-weight: 700; font-size: 1.08rem; list-style: none; display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding: .95rem 0; min-height: 44px; }
+.faq summary::-webkit-details-marker { display: none; }
+.faq summary .ic { color: var(--accent); transition: transform .18s; }
+.faq details[open] summary .ic { transform: rotate(180deg); }
+.faq details p { margin: 0 0 1.1rem; color: var(--text-2); max-width: 42rem; }
+
+/* Works with */
+.kin { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr)); gap: 12px; margin: 1.75rem 0 0; padding: 0; list-style: none; }
+.kin a { display: flex; gap: 1rem; align-items: center; height: 100%; padding: 1.1rem 1.25rem; background: var(--surface); border: 1px solid var(--rule); border-radius: var(--radius-lg); color: var(--text); text-decoration: none; }
+.kin a:hover { border-color: var(--accent); }
+.kin img { width: 48px; height: 48px; border-radius: 22%; flex: none; }
+.kin b { display: block; font-family: var(--display); font-stretch: var(--wdth); }
+.kin span span { color: var(--text-2); font-size: .98rem; line-height: 1.45; display: block; }
+
+.final { background: var(--sig-deep); color: var(--dark-text-primary); text-align: center; }
+.final img { width: 76px; height: 76px; border-radius: 22%; margin: 0 auto 1.25rem; }
+.final h2 { color: inherit; }
+.final p { color: var(--dark-text-secondary); max-width: 34rem; margin-inline: auto; }
+.final .ctas { justify-content: center; }
+footer { background: var(--sig-deep); color: var(--dark-text-secondary); padding-block: 1.75rem; font-size: .95rem; border-top: 1px solid color-mix(in srgb, var(--dark-text-primary) 14%, transparent); }
+footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .75rem 2rem; }
+footer p { margin: 0; max-width: 44rem; }
+footer p + p { margin-top: .5rem; }
+footer a { color: var(--dark-text-primary); }
+footer ul { display: flex; flex-wrap: wrap; gap: 0 1.25rem; margin: 0; padding: 0; list-style: none; }
+footer li a { display: inline-flex; align-items: center; min-height: 44px; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } * { transition: none !important; } }
+</style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Person", "@id": "https://pid1.space/#me", "name": "Jonathan Roemer", "url": "https://pid1.space/"}, {"@type": "WebSite", "@id": "https://reveille.pid1.space/#site", "url": "https://reveille.pid1.space/", "name": "reveille", "publisher": {"@id": "https://pid1.space/#me"}}, {"@type": "WebPage", "@id": "https://reveille.pid1.space/#webpage", "url": "https://reveille.pid1.space/", "name": "reveille: A Plain Text Morning Briefing for Emergencies", "description": "An open source daily briefing in under 20 KB: weather alerts, grid status, local incidents and HF bands, with an AI summary. No JavaScript. Loads on 2G.", "inLanguage": "en-US", "isPartOf": {"@id": "https://reveille.pid1.space/#site"}, "about": {"@id": "https://reveille.pid1.space/#software"}}, {"@id": "https://reveille.pid1.space/#software", "name": "reveille", "description": "reveille is an open source daily briefing page under 20 KB, with no JavaScript. It gathers weather alerts, grid status, local incidents and HF band conditions, with a short AI summary on top.", "url": "https://reveille.pid1.space/", "@type": "SoftwareSourceCode", "programmingLanguage": "Python", "runtimePlatform": "Cloudflare Workers", "author": {"@id": "https://pid1.space/#me"}, "codeRepository": "https://github.com/pid1/reveille", "license": "https://opensource.org/license/bsd-3-clause", "isAccessibleForFree": true}, {"@type": "FAQPage", "@id": "https://reveille.pid1.space/#faq", "mainEntity": [{"@type": "Question", "name": "Can I use it for my town?", "acceptedAnswer": {"@type": "Answer", "text": "Yes, with some work. Weather follows your coordinates. The city feeds, the county and the Texas grid source are fixed in the code, so you'd fork it and replace those."}}, {"@type": "Question", "name": "Is it an emergency alert system?", "acceptedAnswer": {"@type": "Answer", "text": "No. It's rebuilt each morning. Sign up for your local alert system for anything urgent."}}, {"@type": "Question", "name": "Why no styling?", "acceptedAnswer": {"@type": "Answer", "text": "Every byte costs something on a bad connection. Plain text also still works years from now."}}, {"@type": "Question", "name": "Does it need AI?", "acceptedAnswer": {"@type": "Answer", "text": "No. The summary is optional. If the AI service is down or you skip the key, the page shows the data without it."}}, {"@type": "Question", "name": "What does NSTR mean?", "acceptedAnswer": {"@type": "Answer", "text": "Nothing significant to report. It tells you the data was checked and nothing needs your attention."}}, {"@type": "Question", "name": "What does the name mean?", "acceptedAnswer": {"@type": "Answer", "text": "Reveille is the bugle call that starts the day. Its evening counterpart is tattoo."}}]}]}</script>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><symbol id="i-arrow-right" viewBox="0 0 24 24"><path d="M5 12h14" /> <path d="m12 5 7 7-7 7" /></symbol><symbol id="i-bell" viewBox="0 0 24 24"><path d="M10.268 21a2 2 0 0 0 3.464 0" /> <path d="M3.262 15.326A1 1 0 0 0 4 17h16a1 1 0 0 0 .74-1.673C19.41 13.956 18 12.499 18 8A6 6 0 0 0 6 8c0 4.499-1.411 5.956-2.738 7.326" /></symbol><symbol id="i-check" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5" /></symbol><symbol id="i-chevron-down" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6" /></symbol><symbol id="i-cloud-lightning" viewBox="0 0 24 24"><path d="M6 16.326A7 7 0 1 1 15.71 8h1.79a4.5 4.5 0 0 1 .5 8.973" /> <path d="m13 12-3 5h4l-3 5" /></symbol><symbol id="i-feather" viewBox="0 0 24 24"><path d="M14.086 18.412A2 2 0 0112.67 19H5v-7.672a2 2 0 01.586-1.414L11.75 3.75a6 6 0 118.49 8.49z" /> <path d="M16 8 2 22" /> <path d="M17.488 15H9" /></symbol><symbol id="i-file-code" viewBox="0 0 24 24"><path d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z" /> <path d="M14 2v5a1 1 0 0 0 1 1h5" /> <path d="M10 12.5 8 15l2 2.5" /> <path d="m14 12.5 2 2.5-2 2.5" /></symbol><symbol id="i-flask-conical" viewBox="0 0 24 24"><path d="M14 2v6a2 2 0 0 0 .245.96l5.51 10.08A2 2 0 0 1 18 22H6a2 2 0 0 1-1.755-2.96l5.51-10.08A2 2 0 0 0 10 8V2" /> <path d="M6.453 15h11.094" /> <path d="M8.5 2h7" /></symbol><symbol id="i-map-pin" viewBox="0 0 24 24"><path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0" /> <circle cx="12" cy="10" r="3" /></symbol><symbol id="i-megaphone" viewBox="0 0 24 24"><path d="M11 6a13 13 0 0 0 8.4-2.8A1 1 0 0 1 21 4v12a1 1 0 0 1-1.6.8A13 13 0 0 0 11 14H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2z" /> <path d="M6 14a12 12 0 0 0 2.4 7.2 2 2 0 0 0 3.2-2.4A8 8 0 0 1 10 14" /> <path d="M8 6v8" /></symbol><symbol id="i-plug-zap" viewBox="0 0 24 24"><path d="M6.3 20.3a2.4 2.4 0 0 0 3.4 0L12 18l-6-6-2.3 2.3a2.4 2.4 0 0 0 0 3.4Z" /> <path d="m2 22 3-3" /> <path d="M7.5 13.5 10 11" /> <path d="M10.5 16.5 13 14" /> <path d="m18 3-4 4h6l-4 4" /></symbol><symbol id="i-radio" viewBox="0 0 24 24"><path d="M16.247 7.761a6 6 0 0 1 0 8.478" /> <path d="M19.075 4.933a10 10 0 0 1 0 14.134" /> <path d="M4.925 19.067a10 10 0 0 1 0-14.134" /> <path d="M7.753 16.239a6 6 0 0 1 0-8.478" /> <circle cx="12" cy="12" r="2" /></symbol><symbol id="i-scale" viewBox="0 0 24 24"><path d="M12 3v18" /> <path d="m19 8 3 8a5 5 0 0 1-6 0zV7" /> <path d="M3 7h1a17 17 0 0 0 8-2 17 17 0 0 0 8 2h1" /> <path d="m5 8 3 8a5 5 0 0 1-6 0zV7" /> <path d="M7 21h10" /></symbol><symbol id="i-signal" viewBox="0 0 24 24"><path d="M2 20h.01" /> <path d="M7 20v-4" /> <path d="M12 20v-8" /> <path d="M17 20V8" /> <path d="M22 4v16" /></symbol><symbol id="i-text" viewBox="0 0 24 24"><path d="M21 5H3" /> <path d="M15 12H3" /> <path d="M17 19H3" /></symbol><symbol id="i-timer" viewBox="0 0 24 24"><line x1="10" x2="14" y1="2" y2="2" /> <line x1="12" x2="15" y1="14" y2="11" /> <circle cx="12" cy="14" r="8" /></symbol><symbol id="i-triangle-alert" viewBox="0 0 24 24"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3" /> <path d="M12 9v4" /> <path d="M12 17h.01" /></symbol><symbol id="i-unplug" viewBox="0 0 24 24"><path d="m19 5 3-3" /> <path d="m2 22 3-3" /> <path d="M6.3 20.3a2.4 2.4 0 0 0 3.4 0L12 18l-6-6-2.3 2.3a2.4 2.4 0 0 0 0 3.4Z" /> <path d="M7.5 13.5 10 11" /> <path d="M10.5 16.5 13 14" /> <path d="m12 6 6 6 2.3-2.3a2.4 2.4 0 0 0 0-3.4l-2.6-2.6a2.4 2.4 0 0 0-3.4 0Z" /></symbol></defs></svg>
+<a class="skip" href="#main">Skip to content</a>
+<div class="top"><div class="wrap"><a class="brand" href="#main"><img src="assets/mark.svg" alt="" width="34" height="34"><span class="wordmark">reveille</span></a>
+<nav aria-label="Main"><a href="#features">What it does</a><a href="#how">How it works</a><a href="#install">Run it</a><a href="#faq">Questions</a><a class="nav-cta" href="https://github.com/pid1/reveille">GitHub</a></nav></div></div>
+<main id="main">
+<header class="hero portrait">
+<div class="hero-art"><img src="assets/hero.svg" alt=""></div>
+<div class="wrap"><div>
+<h1>A morning briefing for when the network is on fire</h1>
+<p class="intro">One plain page, rebuilt before dawn: weather alerts, the forecast, grid status, local incidents and HF band conditions, with a short summary on top. It's under 20 KB with no JavaScript, so it opens on the worst connection you have.</p>
+<div class="ctas"><a class="cta" href="https://github.com/pid1/reveille">Get it on GitHub<svg class="ic" aria-hidden="true" focusable="false"><use href="#i-arrow-right"/></svg></a><a class="cta quiet" href="#install">Run your own</a></div>
+<ul class="facts"><li><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-scale"/></svg>Open source</li><li><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-feather"/></svg>Under 20 KB</li><li><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-file-code"/></svg>No JavaScript</li></ul><p class="status-note"><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-flask-conical"/></svg><span>Built for one town in Texas. The sources are easy to read in the code, and you&#x27;d swap in your own for anywhere else.</span></p>
+</div><div class="hero-figure"><figure><div class="shot clip"><img src="assets/storm.png" alt="The reveille page on a stormy day: a three-line summary, a wind advisory, the forecast and grid status" width="860" height="1230"></div><figcaption>A sample page for a made-up town.</figcaption></figure></div></div>
+</header>
+
+<section class="pillars" aria-label="Why it exists"><div class="wrap"><ul><li><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-signal"/></svg><h2>Opens anywhere</h2><p>Small enough for a congested tower on a bad day.</p></li><li><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-timer"/></svg><h2>Read in ten seconds</h2><p>The summary comes first and stays short.</p></li><li><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-unplug"/></svg><h2>Depends on little</h2><p>Nothing loads from anyone else when you open it.</p></li></ul></div></section>
+<section id="features"><div class="wrap"><h2>Everything you need, nothing to load</h2><p class="lede">Bandwidth fails during the emergencies a page like this is for. So the page is tiny.</p><div class="rows"><article class="row"><div class="row-ex"><figure><div class="shot"><img src="assets/quiet.png" alt="The reveille page on a quiet day, where the summary is the single line NSTR" width="860" height="690" loading="lazy"></div></figure></div><div class="row-text"><svg class="ic ic-lg" aria-hidden="true" focusable="false"><use href="#i-text"/></svg><h3>The bottom line, first</h3><p>A short summary says what changed and what to act on. On a quiet day it says NSTR, nothing significant to report, and leaves you alone.</p></div></article></div></div></section>
+<section class="alt" id="how"><div class="wrap"><h2>Before you wake up</h2><ol class="steps" style="--n:4"><li><h3>Before dawn</h3><p>A scheduled build starts at about 4:20 AM.</p></li><li><h3>It gathers</h3><p>Each source is fetched on its own, so one failure doesn't stop the rest.</p></li><li><h3>It sums up</h3><p>Claude writes a few sentences, or NSTR.</p></li><li><h3>You read</h3><p>The page is live, and your phone buzzes if there's news.</p></li></ol></div></section>
+<section id="more"><div class="wrap"><h2>What goes into it</h2><div class="group"><h3>On the page</h3><ul class="cards five"><li class="card"><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-cloud-lightning"/></svg><h4>Alerts and forecast</h4><p>National Weather Service alerts, three days of forecast, and the severe storm outlook when there's a risk.</p></li><li class="card"><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-plug-zap"/></svg><h4>Grid status</h4><p>Conditions on the Texas power grid, shown only when they aren't normal.</p></li><li class="card"><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-map-pin"/></svg><h4>Incidents nearby</h4><p>Reports within 25 miles in the last 24 hours, from a community-run map.</p></li><li class="card"><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-radio"/></svg><h4>HF band conditions</h4><p>Day and night conditions for each band group, for radio operators.</p></li><li class="card"><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-megaphone"/></svg><h4>Local feeds, read for you</h4><p>City, police and fire posts feed the summary, with a link when there's something new.</p></li></ul></div><div class="group"><h3>Getting it to you</h3><ul class="cards "><li class="card"><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-feather"/></svg><h4>Small enough for a bad day</h4><p>No scripts, fonts, images or trackers. A page this size loads on a 2G fallback, hotel Wi-Fi or a tethered phone in a storm.</p></li><li class="card"><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-bell"/></svg><h4>Wakes your phone only when it matters</h4><p>The summary is sent as a notification when there's something to say. Quiet mornings stay quiet.</p></li><li class="card"><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-triangle-alert"/></svg><h4>Says what failed</h4><p>A source that's down is named in one line at the top, so a quiet page never hides a broken one.</p></li></ul></div><div class="group"><h3>And the details</h3><dl class="details"><div><dt>Last good copy</dt><dd>Slow-moving data falls back to yesterday's copy, clearly labeled.</dd></div><div><dt>Two ways to build</dt><dd>Cloudflare builds the page, and GitHub Actions steps in if it doesn't.</dd></div><div><dt>A fuller page</dt><dd>A second page adds hourly weather and seven days, rebuilt every ten minutes.</dd></div></dl></div></div></section>
+<section class="band" id="limits"><div class="wrap"><h2>Good to know first</h2><p class="lede">It's a morning read. It doesn't replace an alert system.</p><ul class="limits"><li><h3>Once a day</h3><p>Conditions change after the build. Check a live source before you act.</p></li><li><h3>Tuned for one place</h3><p>Expect to replace several sources for your own area.</p></li><li><h3>Other people&#x27;s data</h3><p>Community maps and public APIs go down or change. The page tells you when they do.</p></li></ul></div></section>
+<section class="alt" id="install"><div class="wrap"><h2>Run your own</h2><p class="lede">Try it on your computer first. Deploying it needs a Cloudflare account and a schedule.</p><div class="install"><div><h3>What you need</h3><ul class="needs"><li><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-check"/></svg><span>A Cloudflare account and a fork of the repo</span></li><li><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-check"/></svg><span>Your location, and local feeds to replace the Texas ones</span></li><li><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-check"/></svg><span>Optional: API keys for the summary, grid status and phone alerts</span></li></ul><div class="cost"><h3>What it costs</h3><p>Hosting is free. The AI summary needs an Anthropic API key and makes one short call each morning. Without a key, the page builds with the raw data.</p></div></div><div class="cmds"><div class="cmd term"><div class="term-title"><span>Build it locally</span></div><pre tabindex="0">git clone https://github.com/pid1/reveille &amp;&amp; cd reveille
+uv sync
+# put your location in .env, see the README
+uv run --env-file .env python build.py
+open dist/index.html</pre></div><p class="after">The README covers deployment, the schedule and every optional key. <a href="https://github.com/pid1/reveille#local-development">Setup guide</a>.</p></div></div></div></section>
+<section id="faq"><div class="wrap"><h2>Questions people ask</h2><div class="faq"><details open><summary>Can I use it for my town?<svg class="ic" aria-hidden="true" focusable="false"><use href="#i-chevron-down"/></svg></summary><p>Yes, with some work. Weather follows your coordinates. The city feeds, the county and the Texas grid source are fixed in the code, so you'd fork it and replace those.</p></details><details><summary>Is it an emergency alert system?<svg class="ic" aria-hidden="true" focusable="false"><use href="#i-chevron-down"/></svg></summary><p>No. It's rebuilt each morning. Sign up for your local alert system for anything urgent.</p></details><details><summary>Why no styling?<svg class="ic" aria-hidden="true" focusable="false"><use href="#i-chevron-down"/></svg></summary><p>Every byte costs something on a bad connection. Plain text also still works years from now.</p></details><details><summary>Does it need AI?<svg class="ic" aria-hidden="true" focusable="false"><use href="#i-chevron-down"/></svg></summary><p>No. The summary is optional. If the AI service is down or you skip the key, the page shows the data without it.</p></details><details><summary>What does NSTR mean?<svg class="ic" aria-hidden="true" focusable="false"><use href="#i-chevron-down"/></svg></summary><p>Nothing significant to report. It tells you the data was checked and nothing needs your attention.</p></details><details><summary>What does the name mean?<svg class="ic" aria-hidden="true" focusable="false"><use href="#i-chevron-down"/></svg></summary><p>Reveille is the bugle call that starts the day. Its evening counterpart is tattoo.</p></details></div></div></section>
+<section class="alt" id="related"><div class="wrap"><h2>Works well with</h2><ul class="kin"><li><a href="https://tattoo.pid1.space/"><img src="assets/kin-tattoo.svg" alt="" width="48" height="48"><span><b>tattoo</b><span>The evening counterpart: your feeds, read and filtered.</span></span></a></li><li><a href="https://rx.pid1.space/"><img src="assets/kin-rx.svg" alt="" width="48" height="48"><span><b>rx</b><span>A radio field station for when the network is gone.</span></span></a></li></ul></div></section>
+<section class="final"><div class="wrap"><img src="assets/mark.svg" alt="" width="76" height="76">
+<h2>Read it before your coffee</h2><p>Fork it, point it at your town, and wake up to one honest page.</p><div class="ctas"><a class="cta" href="https://github.com/pid1/reveille">Get it on GitHub<svg class="ic" aria-hidden="true" focusable="false"><use href="#i-arrow-right"/></svg></a></div></div></section>
+</main>
+<footer><div class="wrap"><div><p>reveille is made by <a href="https://pid1.space/">Jonathan Roemer</a>. Open source, BSD 3-Clause.</p></div>
+<ul><li><a href="https://github.com/pid1/reveille">Source</a></li><li><a href="https://pid1.space/projects">More projects</a></li></ul></div></footer>
+<script>document.querySelectorAll('.cmd').forEach(c=>{const b=document.createElement('button');b.className='copy';b.type='button';b.textContent='Copy';b.onclick=async()=>{try{await navigator.clipboard.writeText(c.querySelector('pre').textContent);b.textContent='Copied'}catch{b.textContent='Select and copy'}setTimeout(()=>b.textContent='Copy',1800)};c.querySelector('.term-title').append(b)});</script>
+</body>
+</html>
