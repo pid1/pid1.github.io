@@ -21,6 +21,7 @@ Comms for when the infrastructure isn't there. One script turns a ClockworkPi uC
 
 - **Switch radios with one word**: `radio NAME` closes what's running and brings the next setup up, tuned and playing, where you left it.
 - **JS8 and WSPR decoded**: rxd, installed at a pinned release, decodes both and maps the stations it hears offline.
+- **Find a transmitter on foot**: Put the uConsole in your pack and watch your phone. rxd uses the SDR and GPS to narrow down where a fixed transmitter is. Tested in simulation so far.
 
 ## The device
 
@@ -98,6 +99,10 @@ A ClockworkPi uConsole with a CM4 Lite, the HackerGadgets AIO v2 board and Rex's
 ### Can it transmit?
 
 The SDR side is receive only. The LoRa mesh does transmit, when you start it, on the unlicensed band.
+
+### Can it find a transmitter?
+
+Yes, one that stays put. With the uConsole in your pack, open rxd's Find page on a phone that shares a network with it, such as the phone's own hotspot, then walk or drive. The likely area starts wide and narrows as you cover ground. So far this has been tested in simulation only.
 
 ### Is it safe to pipe a script to sudo?
 

@@ -22,7 +22,8 @@
       "uConsole AIO v2 setup",
       "off-grid communications computer",
       "portable JS8 receiver",
-      "HackerGadgets AIO board software"
+      "HackerGadgets AIO board software",
+      "uConsole fox hunting"
     ]
   },
   "pillars": [
@@ -59,6 +60,10 @@
     {
       "q": "Can it transmit?",
       "a": "The SDR side is receive only. The LoRa mesh does transmit, when you start it, on the unlicensed band."
+    },
+    {
+      "q": "Can it find a transmitter?",
+      "a": "Yes, one that stays put. With the uConsole in your pack, open rxd's Find page on a phone that shares a network with it, such as the phone's own hotspot, then walk or drive. The likely area starts wide and narrows as you cover ground. So far this has been tested in simulation only."
     },
     {
       "q": "Is it safe to pipe a script to sudo?",
@@ -147,6 +152,10 @@
     "chirp": {
       "show": "list",
       "why": "Useful extra."
+    },
+    "find": {
+      "show": "grid",
+      "why": "Uses the SDR and the GPS together, which is the point of the AIO board."
     }
   }
 }
