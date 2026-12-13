@@ -1,0 +1,13 @@
+# onhold
+
+> onhold is an open source phone assistant you brief from Claude. An AI voice agent makes one call for you, says it's an AI, asks your questions and reports back. Nothing dials until you approve it.
+
+## Pages
+
+- [onhold: An AI Agent That Makes Phone Calls for You](https://onhold.pid1.space/index.md): Sits on hold so you don't
+
+## Project
+
+- [Source](https://github.com/pid1/onhold): Open source, BSD 3-Clause
+- [Documentation](https://github.com/pid1/onhold/blob/main/docs/deploy.md): how to set it up
+- [More projects](https://pid1.space/projects)

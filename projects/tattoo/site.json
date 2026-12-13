@@ -1,0 +1,145 @@
+{
+  "slug": "tattoo",
+  "host": "tattoo.pid1.space",
+  "hero": {
+    "exhibit": "page"
+  },
+  "schema": {
+    "@type": "SoftwareSourceCode",
+    "programmingLanguage": "Python",
+    "runtimePlatform": "Docker"
+  },
+  "seo": {
+    "title": "tattoo: AI RSS and YouTube Digest You Host Yourself",
+    "description": "Open source nightly digest. tattoo reads the full articles and YouTube transcripts behind your feeds, keeps what matters to you and cites every point.",
+    "h1": "Your feeds, read for you every evening",
+    "definition": "tattoo is an open source nightly digest you host yourself. It reads the full articles and YouTube transcripts behind your feeds, keeps what matches your interests and links every point to its source.",
+    "queries": [
+      "AI RSS digest self-hosted",
+      "YouTube channel summary daily",
+      "RSS summarizer open source",
+      "self-hosted news digest AI",
+      "Claude RSS reader",
+      "filter RSS feeds with AI"
+    ]
+  },
+  "pillars": [
+    {
+      "icon": "moon",
+      "title": "Less to keep up with",
+      "line": "One page in the evening in place of a day of checking."
+    },
+    {
+      "icon": "sliders-horizontal",
+      "title": "You set the bar",
+      "line": "It keeps what matches the interests you wrote down."
+    },
+    {
+      "icon": "link",
+      "title": "Check any claim",
+      "line": "Each point goes back to its source."
+    }
+  ],
+  "rows_heading": "The few things worth knowing",
+  "rows_lede": "Most of what your feeds publish isn't for you. tattoo finds the part that is.",
+  "headline_order": [
+    "cited"
+  ],
+  "grid_heading": "How it works for you",
+  "steps_heading": "Each evening",
+  "limits_lede": "It's a personal service, still being tuned.",
+  "faq": [
+    {
+      "q": "How is this different from an RSS reader?",
+      "a": "A reader shows you everything. tattoo reads everything and shows you the part that matches what you told it you care about."
+    },
+    {
+      "q": "Can I trust the summaries?",
+      "a": "Check them: every finding links to the paragraph or timestamp it came from. It's still a language model, so follow the link for anything that matters."
+    },
+    {
+      "q": "Does it work with YouTube?",
+      "a": "Yes. Add a channel and tattoo reads the transcript of each new video. A video with no transcript is marked as unavailable."
+    },
+    {
+      "q": "What does it cost to run?",
+      "a": "It depends on how much your sources publish. Each new item is read by Claude through your own API key, with a daily cap per source."
+    },
+    {
+      "q": "Can I put it on the internet?",
+      "a": "Not as it is. It has no sign-in, so keep it on a private network such as Tailscale."
+    },
+    {
+      "q": "What does the name mean?",
+      "a": "Tattoo is the evening bugle call, the end-of-day counterpart to reveille."
+    }
+  ],
+  "related": [
+    {
+      "slug": "reveille",
+      "name": "reveille",
+      "line": "The morning counterpart: weather, grid and local news in one tiny page.",
+      "url": "https://reveille.pid1.space/"
+    },
+    {
+      "slug": "rally",
+      "name": "Rally",
+      "line": "A family command center with a briefing of its own.",
+      "url": "https://rally.pid1.space/"
+    }
+  ],
+  "closing": {
+    "heading": "Close the tabs",
+    "line": "Add three sources tonight and read the first briefing tomorrow evening."
+  },
+  "decisions": {
+    "briefing": {
+      "show": "headline",
+      "why": "The product itself."
+    },
+    "cited": {
+      "show": "headline",
+      "why": "The trust question for AI summaries."
+    },
+    "full-text": {
+      "show": "grid",
+      "why": "What makes the filter work."
+    },
+    "youtube": {
+      "show": "grid",
+      "why": "Rare and wanted."
+    },
+    "criteria": {
+      "show": "grid",
+      "why": "Control over the filter."
+    },
+    "quiet": {
+      "show": "grid",
+      "why": "The promise in one line."
+    },
+    "shadow": {
+      "show": "grid",
+      "why": "Answers 'what am I missing?'"
+    },
+    "reprocess": {
+      "show": "grid",
+      "why": "Tuning matters here."
+    },
+    "add": {
+      "show": "grid",
+      "why": "First-run ease."
+    },
+    "archive": {
+      "show": "list",
+      "why": "Durability."
+    },
+    "rollback": {
+      "show": "list",
+      "why": "For tinkerers."
+    },
+    "export": {
+      "show": "list",
+      "why": "No lock-in."
+    }
+  }
+}

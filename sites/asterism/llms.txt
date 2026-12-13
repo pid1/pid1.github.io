@@ -1,0 +1,13 @@
+# Asterism
+
+> Asterism is open source Rust firmware that runs an AllStarLink node on an ESP32 microcontroller, with no Asterisk and no Linux. It is an independent project in early development.
+
+## Pages
+
+- [Asterism: AllStarLink Node on an ESP32, No Raspberry Pi](https://asterism.pid1.space/index.md): An AllStarLink node on a cheap microcontroller board
+
+## Project
+
+- [Source](https://github.com/pid1/asterism): Open source, BSD 3-Clause
+- [Documentation](https://github.com/pid1/asterism/blob/main/docs/installation.md): how to set it up
+- [More projects](https://pid1.space/projects)

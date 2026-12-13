@@ -42,17 +42,17 @@ albireo.cygnusstrategy.com
 
 ## Systems
 
-### [rally](https://github.com/pid1/rally)
+### [rally](https://rally.pid1.space/)
 
 Your family command center, self-hosted. One shared calendar, to-dos, a shopping list, dinner plans, packing lists and an emergency-kit inventory, plus an AI-written briefing every morning. Claude can read and change nearly all of it through an MCP connector, and every call lands in an audit log under whoever asked.
 
-github.com/pid1/rally
+rally.pid1.space
 
-### [tsundoku](https://github.com/pid1/tsundoku)
+### [tsundoku](https://tsundoku.pid1.space/)
 
 積ん読: buying books and letting them pile up unread. This is somewhere to pile them. Drop in an EPUB or CBZ and it reads the title and cover, serves the library to your e-reader over OPDS 2.0, syncs your place with KOReader, and has a browser reader that picks up where KOReader left off. Private accounts, one Cloudflare Worker, free tier.
 
-github.com/pid1/tsundoku
+tsundoku.pid1.space
 
 ### [kosync-conformance](https://github.com/pid1/kosync-conformance)
 
@@ -60,11 +60,11 @@ KOReader's sync protocol went eight years without a spec. This is one, with ever
 
 github.com/pid1/kosync-conformance
 
-### [scram](https://github.com/pid1/scram)
+### [scram](https://scram.pid1.space/)
 
 Cloudflare has no hard spending limit. This is the missing kill switch: it prices your account's usage every 15 minutes and, past a line you set, cuts every Worker off the internet before the bill runs away. It never touches code or data, and one call puts it all back.
 
-github.com/pid1/scram
+scram.pid1.space
 
 ### [rx](https://github.com/pid1/rx)
 
@@ -72,23 +72,23 @@ Comms for when the infrastructure isn't. One idempotent script turns a Clockwork
 
 github.com/pid1/rx
 
-### [rxd](https://github.com/pid1/rxd)
+### [rxd](https://rxd.pid1.space/)
 
 A whole receive station in a fifth of a Raspberry Pi core. One RTL-SDR behind an HTTP API, with its own JS8 decoder and WSPR via wsprd: it picks the band from conditions and the hour, reports WSPR spots, sets its own gain, and maps every station it hears on offline tiles. Receive only. A phone-sized web UI and a terminal UI come with it, or bring your own client.
 
-github.com/pid1/rxd
+rxd.pid1.space
 
-### [reveille](https://github.com/pid1/reveille)
+### [reveille](https://reveille.pid1.space/)
 
 Your morning briefing when the network is on fire. One tiny plaintext page with no JavaScript, rebuilt before dawn: weather alerts, grid status, local police and fire feeds, and incidents within 25 miles, topped by a short AI summary that just says NSTR on quiet days and pushes to your phone when it isn't.
 
-github.com/pid1/reveille
+reveille.pid1.space
 
-### [tattoo](https://github.com/pid1/tattoo)
+### [tattoo](https://tattoo.pid1.space/)
 
 The evening counterpart to reveille. Watches a curated set of feeds and YouTube channels, reads the full article or transcript behind each new item, and has Claude keep only what matches what you care about. What survives becomes a nightly briefing, every point linked to the paragraph or timestamp it came from. On a quiet day your phone hears nothing.
 
-github.com/pid1/tattoo
+tattoo.pid1.space
 
 ## Applications and tools
 
@@ -98,19 +98,19 @@ Sits on hold so you don't. Brief it from Claude and an AI voice agent makes the 
 
 github.com/pid1/onhold
 
-### [asl-tts-ng](https://github.com/pid1/asl-tts-ng)
+### [asl-tts-ng](https://asl-tts-ng.pid1.space/)
 
 Gives your AllStarLink node a voice people want to hear. A drop-in for ASL3's asl-tts that speaks weather alerts and announcements with ElevenLabs, remembers every phrase it has said, and falls back to the stock Piper voice the moment the API, the network or the quota fails, so a tornado warning never goes out silent. It can re-record the hourly time and weather in the same voice.
 
-github.com/pid1/asl-tts-ng
+asl-tts-ng.pid1.space
 
 ## Hardware
 
-### [asterism](https://github.com/pid1/asterism)
+### [asterism](https://asterism.pid1.space/)
 
 An AllStarLink node on a cheap microcontroller board, with no Asterisk and no Linux. Nodes usually run on a Raspberry Pi or a PC, and those have become expensive, so the goal is the cheapest hardware possible: an ESP32 board that costs a fraction of a Raspberry Pi, or a gadget you already own. Open-source Rust firmware that registers with AllStarLink, takes connections from apps and IAX clients, and links with other nodes. It runs on a Heltec Vision Master E290, any ESP32-S3 with enough memory, an Adafruit MagTag, and even a Nanit baby night light. Early development, and independent: not part of, or endorsed by, AllStarLink, Inc.
 
-github.com/pid1/asterism
+asterism.pid1.space
 
 ### [loam](https://github.com/pid1/loam)
 
@@ -126,11 +126,11 @@ From Old Norse for "knowledge." A living repository of dictum: short essays on d
 
 github.com/pid1/kunnandi
 
-### [recipes](https://github.com/pid1/recipes)
+### [recipes](https://recipes.pid1.space/)
 
-A family cookbook in version control, so every pecan pie has a commit history. About fifty recipes in one Markdown file, typeset into a PDF with pandoc and LaTeX and published as a new release on every push.
+A family cookbook in version control, so every pecan pie has a commit history. Forty-four recipes in one Markdown file, typeset into a PDF with pandoc and LaTeX and published as a new release on every push.
 
-github.com/pid1/recipes
+recipes.pid1.space
 
 ## Inactive
 

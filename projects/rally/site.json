@@ -1,0 +1,175 @@
+{
+  "slug": "rally",
+  "host": "rally.pid1.space",
+  "hero": {
+    "exhibit": "dash"
+  },
+  "schema": {
+    "@type": "SoftwareSourceCode",
+    "programmingLanguage": "Python",
+    "runtimePlatform": "Docker"
+  },
+  "seo": {
+    "title": "Rally: Self-Hosted Family Calendar and Command Center",
+    "description": "Open source family command center: shared calendar, to-dos, shopping, meals and packing lists, with a morning briefing written by AI. Runs on your own server.",
+    "h1": "One shared plan for the day, on every screen in the house",
+    "definition": "Rally is an open source family command center you host yourself: a shared calendar, to-dos, shopping, dinner plans, packing lists and an emergency kit, with an AI-written briefing every morning.",
+    "queries": [
+      "self-hosted family calendar",
+      "family command center app",
+      "open source Skylight calendar alternative",
+      "self-hosted family organizer",
+      "Docker family dashboard",
+      "kitchen display family calendar",
+      "Cozi alternative self-hosted"
+    ]
+  },
+  "pillars": [
+    {
+      "icon": "layout-dashboard",
+      "title": "One place to look",
+      "line": "Calendar, chores, dinner and bags on one page."
+    },
+    {
+      "icon": "house",
+      "title": "Yours to keep",
+      "line": "No subscription and no company holding your family's schedule."
+    },
+    {
+      "icon": "heart",
+      "title": "Encouraging",
+      "line": "The briefing makes a full day look like a good one."
+    }
+  ],
+  "rows_heading": "A day that runs itself a little more",
+  "rows_lede": "Rally does the remembering, so the morning is about getting out the door.",
+  "headline_order": [
+    "calendar",
+    "packing",
+    "claude",
+    "briefing"
+  ],
+  "grid_heading": "Everything the household needs",
+  "steps_heading": "A day with Rally",
+  "limits_lede": "Rally is something you run, so read these first.",
+  "faq": [
+    {
+      "q": "What do I need to run it?",
+      "a": "A computer at home that can run Docker and stays on, such as a NAS. You also need an AI provider for the briefing, which can be a local model."
+    },
+    {
+      "q": "Does it replace Google Calendar?",
+      "a": "It can, but it doesn't have to. Rally shows Google, iCloud and ICS calendars beside its own events."
+    },
+    {
+      "q": "Is my family's data sent anywhere?",
+      "a": "Rally runs on your own hardware. The briefing sends the day's details to the AI provider you pick, and the optional Claude connection sends what Claude asks for. With a local model and no connector, it stays home."
+    },
+    {
+      "q": "Why is there no login?",
+      "a": "A shared kitchen screen shouldn't need a password. Run Rally on your home network or a private VPN, and don't put it on the open internet."
+    },
+    {
+      "q": "Does it work outside the US?",
+      "a": "The calendar, lists and Claude connection do. The weather comes from the US National Weather Service."
+    },
+    {
+      "q": "Is there a phone app?",
+      "a": "It's a web page built for phones first. Add it to your home screen. Notifications arrive through Pushover."
+    }
+  ],
+  "related": [
+    {
+      "slug": "onhold",
+      "name": "onhold",
+      "line": "Let Claude turn a to-do into a phone call.",
+      "url": "https://github.com/pid1/onhold"
+    },
+    {
+      "slug": "recipes",
+      "name": "Recipes",
+      "line": "Forty-four family recipes for the dinner plan.",
+      "url": "https://recipes.pid1.space/"
+    }
+  ],
+  "footer_links": [
+    {
+      "label": "Tour",
+      "url": "https://github.com/pid1/rally/blob/main/docs/features.md"
+    },
+    {
+      "label": "Claude setup",
+      "url": "https://github.com/pid1/rally/blob/main/docs/mcp.md"
+    }
+  ],
+  "closing": {
+    "heading": "Put it on the kitchen wall",
+    "line": "Start the container, add the family, and read your first briefing tomorrow morning."
+  },
+  "decisions": {
+    "briefing": {
+      "show": "headline",
+      "why": "The thing no other family calendar does."
+    },
+    "calendar": {
+      "show": "headline",
+      "why": "The first thing a family looks for."
+    },
+    "packing": {
+      "show": "headline",
+      "why": "Specific, loved and rare."
+    },
+    "claude": {
+      "show": "headline",
+      "why": "A main reason to choose it over a wall calendar app."
+    },
+    "tasks": {
+      "show": "grid",
+      "why": "Household basics."
+    },
+    "shopping": {
+      "show": "grid",
+      "why": "Used every day."
+    },
+    "meals": {
+      "show": "grid",
+      "why": "Household basics."
+    },
+    "kit": {
+      "show": "grid",
+      "why": "Unusual and useful."
+    },
+    "notify": {
+      "show": "grid",
+      "why": "Answers notification fatigue."
+    },
+    "notes": {
+      "show": "grid",
+      "why": "Small and loved."
+    },
+    "hosted": {
+      "show": "grid",
+      "why": "The privacy answer, with its honest edge."
+    },
+    "audit": {
+      "show": "grid",
+      "why": "Explains the no-login choice."
+    },
+    "screens": {
+      "show": "grid",
+      "why": "People ask about kitchen displays."
+    },
+    "backup": {
+      "show": "list",
+      "why": "Matters once, a lot."
+    },
+    "onhold-link": {
+      "show": "list",
+      "why": "Cross-link; a separate project."
+    },
+    "sports": {
+      "show": "list",
+      "why": "Nice extra."
+    }
+  }
+}

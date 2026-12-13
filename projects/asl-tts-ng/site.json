@@ -1,0 +1,147 @@
+{
+  "slug": "asl-tts-ng",
+  "host": "asl-tts-ng.pid1.space",
+  "hero": {
+    "exhibit": "log"
+  },
+  "schema": {
+    "@type": "SoftwareSourceCode",
+    "programmingLanguage": "Python",
+    "runtimePlatform": "AllStarLink 3"
+  },
+  "seo": {
+    "title": "asl-tts-ng: ElevenLabs Text to Speech for AllStarLink",
+    "description": "Drop-in replacement for ASL3's asl-tts. Natural ElevenLabs voices for SkywarnPlus-NG alerts and announcements, with automatic fallback to Piper. Open source.",
+    "h1": "Give your node a voice people want to hear",
+    "definition": "asl-tts-ng is an open source drop-in replacement for AllStarLink 3's asl-tts. It speaks with ElevenLabs voices, caches every phrase and falls back to the stock Piper voice on any failure.",
+    "queries": [
+      "AllStarLink text to speech",
+      "asl-tts better voice",
+      "SkywarnPlus-NG voice",
+      "ElevenLabs AllStar node",
+      "ASL3 TTS",
+      "saytime weather voice AllStar"
+    ]
+  },
+  "pillars": [
+    {
+      "icon": "ear",
+      "title": "Sounds human",
+      "line": "Listeners can follow a long weather alert without working at it."
+    },
+    {
+      "icon": "shield-check",
+      "title": "Never silent",
+      "line": "Every failure ends with the stock voice speaking."
+    },
+    {
+      "icon": "puzzle",
+      "title": "Changes nothing else",
+      "line": "No patches to ASL3 or SkywarnPlus-NG."
+    }
+  ],
+  "rows_heading": "A better voice that can't let you down",
+  "rows_lede": "Made for weather alerts, where the message matters more than the voice.",
+  "headline_order": [
+    "dropin",
+    "soundpack"
+  ],
+  "grid_heading": "How it behaves",
+  "steps_heading": "What happens on every announcement",
+  "limits_lede": "Worth knowing before you paste in a key.",
+  "faq": [
+    {
+      "q": "What happens if my internet goes down?",
+      "a": "asl-tts-ng runs the stock asl-tts with the same arguments, so Piper speaks the announcement. Phrases it has already cached still play in the ElevenLabs voice."
+    },
+    {
+      "q": "How much does ElevenLabs cost?",
+      "a": "It depends on your plan. With the default model, a 1,500-character weather description uses about 750 credits, and the one-time sound pack about 600. Repeated alert titles come from the cache for free."
+    },
+    {
+      "q": "Does it work with SkywarnPlus-NG?",
+      "a": "Yes, it was built for it. Set audio.tts.asl_tts_binary to the asl-tts-ng path and restart the service."
+    },
+    {
+      "q": "Does it work on ASL2 or HamVoIP?",
+      "a": "It's written for AllStarLink 3, where asl-tts and Piper are already installed. Other systems aren't tested."
+    },
+    {
+      "q": "Can I go back?",
+      "a": "Yes. Set the binary back to asl-tts and restart. Nothing in ASL3 is modified."
+    },
+    {
+      "q": "Is my API key safe in the logs?",
+      "a": "Yes. Each fallback is logged with its reason and never with the key."
+    }
+  ],
+  "related": [
+    {
+      "slug": "asterism",
+      "name": "Asterism",
+      "line": "An AllStarLink node on an ESP32 board.",
+      "url": "https://asterism.pid1.space/"
+    },
+    {
+      "name": "Pocket Shack",
+      "line": "Listen to your node from iPhone, Mac and Apple Watch.",
+      "url": "https://pocketshack.cygnusstrategy.com/"
+    }
+  ],
+  "footer_links": [
+    {
+      "label": "Configuration",
+      "url": "https://github.com/pid1/asl-tts-ng/blob/main/docs/configuration.md"
+    },
+    {
+      "label": "Voices",
+      "url": "https://github.com/pid1/asl-tts-ng/blob/main/docs/voices.md"
+    }
+  ],
+  "closing": {
+    "heading": "Hear it on your own node",
+    "line": "Install it, paste in a key, and play a test to your node number."
+  },
+  "decisions": {
+    "fallback": {
+      "show": "headline",
+      "why": "The reason to trust it with alerts."
+    },
+    "dropin": {
+      "show": "headline",
+      "why": "Adoption is one line."
+    },
+    "soundpack": {
+      "show": "headline",
+      "why": "A finishing touch people notice on the air."
+    },
+    "cache": {
+      "show": "grid",
+      "why": "Answers the cost question."
+    },
+    "native": {
+      "show": "grid",
+      "why": "Fewer things to break on a small node."
+    },
+    "stdlib": {
+      "show": "grid",
+      "why": "Maintainers care."
+    },
+    "deadline": {
+      "show": "grid",
+      "why": "Explains how the fallback stays quick."
+    },
+    "voices": {
+      "show": "list",
+      "why": "Expected."
+    },
+    "check": {
+      "show": "list",
+      "why": "Useful on day one."
+    },
+    "dtmf": {
+      "show": "list",
+      "why": "Optional extra."
+    }
+  }
+}

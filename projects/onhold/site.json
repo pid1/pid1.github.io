@@ -1,0 +1,163 @@
+{
+  "slug": "onhold",
+  "host": "onhold.pid1.space",
+  "hero": {
+    "exhibit": "draft"
+  },
+  "schema": {
+    "@type": "SoftwareSourceCode",
+    "programmingLanguage": "Python",
+    "runtimePlatform": "Cloudflare Workers"
+  },
+  "host_note": "The running connector is at /mcp on this host, behind Cloudflare Access.",
+  "seo": {
+    "title": "onhold: An AI Agent That Makes Phone Calls for You",
+    "description": "Open source AI phone agent for Claude. It calls the office, waits on hold, asks your questions and reports back. You approve every call. Runs on Cloudflare.",
+    "h1": "It sits on hold so you don't have to",
+    "definition": "onhold is an open source phone assistant you brief from Claude. An AI voice agent makes one call for you, says it's an AI, asks your questions and reports back. Nothing dials until you approve it.",
+    "queries": [
+      "AI that makes phone calls for me",
+      "AI wait on hold for me",
+      "AI phone call assistant open source",
+      "Claude phone calls",
+      "ElevenLabs Twilio agent",
+      "MCP server phone calls"
+    ]
+  },
+  "pillars": [
+    {
+      "icon": "clock",
+      "title": "Get the hour back",
+      "line": "Hold music plays to the agent."
+    },
+    {
+      "icon": "message-circle",
+      "title": "Honest on the line",
+      "line": "It says it's an AI to the first person who answers."
+    },
+    {
+      "icon": "phone",
+      "title": "One call at a time",
+      "line": "No campaigns, no queue and no redialing."
+    }
+  ],
+  "rows_heading": "You decide. It dials. You get the answers.",
+  "rows_lede": "For the pharmacy, the county clerk, the insurance line and everyone else who only takes calls.",
+  "headline_order": [
+    "limits",
+    "report"
+  ],
+  "grid_heading": "How it behaves on the phone",
+  "steps_heading": "One call, start to finish",
+  "limits_lede": "It makes real calls to real people, so know where it stops.",
+  "faq": [
+    {
+      "q": "Does it pretend to be me?",
+      "a": "No. It says it's an AI assistant calling on your behalf, to the first person it reaches, and never claims to be you."
+    },
+    {
+      "q": "What does a call cost?",
+      "a": "A typical five-minute call is about $0.40 to ElevenLabs, $0.07 to Twilio and a few cents for the language model. A call is capped at one hour, about $5.60."
+    },
+    {
+      "q": "Can it book appointments?",
+      "a": "It asks and reports. It won't book, cancel or agree to anything on its own. If the office needs a decision, the report tells you."
+    },
+    {
+      "q": "Who can it call?",
+      "a": "Regular numbers in the US and Canada, between 8 AM and 8 PM where the business is. Premium-rate and service numbers are refused."
+    },
+    {
+      "q": "Are calls recorded?",
+      "a": "No audio is kept. The transcript is stored for 30 days, then deleted. The opening line tells the other person the call is transcribed."
+    },
+    {
+      "q": "Can I use it for sales calls?",
+      "a": "No. It's built for one person's own errands: each call needs its own approval, and there's no list, schedule or redial."
+    },
+    {
+      "q": "Do I need Claude?",
+      "a": "Yes, or another client that supports MCP servers with sign-in. Claude is what it's made for."
+    }
+  ],
+  "related": [
+    {
+      "slug": "rally",
+      "name": "Rally",
+      "line": "Keep the to-do in Rally, and let Claude turn it into a call.",
+      "url": "https://rally.pid1.space/"
+    }
+  ],
+  "footer_links": [
+    {
+      "label": "Setup",
+      "url": "https://github.com/pid1/onhold/blob/main/docs/deploy.md"
+    },
+    {
+      "label": "Costs, with sources",
+      "url": "https://github.com/pid1/onhold/blob/main/docs/RESEARCH.md"
+    }
+  ],
+  "closing": {
+    "heading": "Skip the hold music",
+    "line": "Set it up once. Make the first call to your own phone."
+  },
+  "decisions": {
+    "approve": {
+      "show": "headline",
+      "why": "The first worry about an AI that phones people."
+    },
+    "report": {
+      "show": "headline",
+      "why": "What you get for your money."
+    },
+    "limits": {
+      "show": "headline",
+      "why": "The privacy answer."
+    },
+    "discloses": {
+      "show": "grid",
+      "why": "Ethics and law."
+    },
+    "menus": {
+      "show": "grid",
+      "why": "The tedious part, handled."
+    },
+    "holds": {
+      "show": "grid",
+      "why": "The name of the product."
+    },
+    "no-ssn": {
+      "show": "grid",
+      "why": "Safety."
+    },
+    "no-commit": {
+      "show": "grid",
+      "why": "Clear boundary."
+    },
+    "hours": {
+      "show": "grid",
+      "why": "Courtesy and compliance."
+    },
+    "no-audio": {
+      "show": "grid",
+      "why": "Privacy."
+    },
+    "checks": {
+      "show": "grid",
+      "why": "Accountability."
+    },
+    "owner": {
+      "show": "list",
+      "why": "Security detail."
+    },
+    "pause": {
+      "show": "list",
+      "why": "Reassurance."
+    },
+    "account-numbers": {
+      "show": "list",
+      "why": "Needed for many phone trees."
+    }
+  }
+}

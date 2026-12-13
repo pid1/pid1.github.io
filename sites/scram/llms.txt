@@ -1,0 +1,13 @@
+# scram
+
+> scram is an open source kill switch for Cloudflare spending. It prices your account's usage every 15 minutes and, past a limit you set, takes every Worker offline without deleting code or data.
+
+## Pages
+
+- [scram: A Hard Spending Limit for Cloudflare Workers](https://scram.pid1.space/index.md): The spending limit Cloudflare doesn't have
+
+## Project
+
+- [Source](https://github.com/pid1/scram): Open source, BSD 3-Clause
+- [Documentation](https://github.com/pid1/scram#setup): how to set it up
+- [More projects](https://pid1.space/projects)

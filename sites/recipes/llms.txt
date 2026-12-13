@@ -1,0 +1,12 @@
+# Recipes
+
+> Recipes is a free family cookbook of 44 recipes, kept as one plain text file and typeset into a printable PDF every time a recipe changes.
+
+## Pages
+
+- [Recipes: A Free Family Cookbook, 44 Recipes, No Stories](https://recipes.pid1.space/index.md): A family cookbook where every pecan pie has a history
+
+## Project
+
+- [Source](https://github.com/pid1/recipes): Open source, BSD 3-Clause
+- [More projects](https://pid1.space/projects)

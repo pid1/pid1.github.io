@@ -23,6 +23,9 @@ done
 
 cp -R fonts dist/fonts
 
+# The project sites (<name>.pid1.space), generated from projects/ and committed. worker.js serves them.
+cp -R sites dist/sites
+
 install -m 0644 _headers dist/_headers
 
 # Identifies the deployed commit so the fallback workflow can tell whether

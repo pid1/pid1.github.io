@@ -1,0 +1,133 @@
+{
+  "slug": "recipes",
+  "host": "recipes.pid1.space",
+  "hero": {
+    "exhibit": "pie"
+  },
+  "entity": "#book",
+  "cta": [
+    "Get the cookbook (PDF)",
+    "https://github.com/pid1/recipes/releases/latest"
+  ],
+  "schema": {
+    "@type": "Book",
+    "bookFormat": "https://schema.org/EBook",
+    "inLanguage": "en-US"
+  },
+  "host_note": "Next: each recipe could be its own page with Recipe markup. That is where the search traffic is.",
+  "seo": {
+    "title": "Recipes: A Free Family Cookbook, 44 Recipes, No Stories",
+    "description": "A free family cookbook with 44 recipes, from bourbon pecan pie to jalapeño cornbread and pibil. Just ingredients and steps, in a PDF you can print.",
+    "h1": "A family cookbook with no life stories",
+    "definition": "Recipes is a free family cookbook of 44 recipes, kept as one plain text file and typeset into a printable PDF every time a recipe changes.",
+    "queries": [
+      "free family cookbook PDF",
+      "bourbon pecan pie recipe",
+      "jalapeño cornbread cast iron recipe",
+      "cookbook in git",
+      "recipes without the story",
+      "chuck roast guisada recipe"
+    ]
+  },
+  "pillars": [
+    {
+      "icon": "utensils",
+      "title": "Just the food",
+      "line": "Ingredients and steps, and nothing in between."
+    },
+    {
+      "icon": "house",
+      "title": "Made at home",
+      "line": "These are the ones a family keeps cooking."
+    },
+    {
+      "icon": "printer",
+      "title": "Yours to print",
+      "line": "The whole book is one PDF."
+    }
+  ],
+  "rows_heading": "Made for cooking from",
+  "rows_lede": "No ads, no pop-ups and no jump to recipe button, because the recipe is all there is.",
+  "headline_order": [
+    "cornbread",
+    "history"
+  ],
+  "grid_heading": "From breakfast to the last drink",
+  "faq": [
+    {
+      "q": "Is it free?",
+      "a": "Yes. Read it online or download the PDF from GitHub."
+    },
+    {
+      "q": "How many recipes are there?",
+      "a": "Forty-four: 13 mains, 10 sauces and spreads, 6 sides, 6 desserts and pastries, 4 breakfasts, 3 drinks and 2 appetizers."
+    },
+    {
+      "q": "Can I make my own version?",
+      "a": "Yes. Copy the repo, replace the recipes in the text file, and it builds a PDF of your own."
+    },
+    {
+      "q": "Why keep recipes in version control?",
+      "a": "So you can see what changed. When this year's pie is better, you know why, and when it isn't, you can go back."
+    },
+    {
+      "q": "Are nutrition facts included?",
+      "a": "No. The book has ingredients and steps."
+    }
+  ],
+  "related": [
+    {
+      "slug": "rally",
+      "name": "Rally",
+      "line": "Plan the week's dinners and build the shopping list.",
+      "url": "https://rally.pid1.space/"
+    }
+  ],
+  "related_heading": "Goes with",
+  "closing": {
+    "heading": "What's for dinner?",
+    "line": "Print the book, or leave it open on the counter."
+  },
+  "decisions": {
+    "cornbread": {
+      "show": "headline",
+      "why": "The promise every recipe site breaks."
+    },
+    "history": {
+      "show": "headline",
+      "why": "What version control gives a cook."
+    },
+    "mains": {
+      "show": "grid",
+      "why": "The reason to open a cookbook."
+    },
+    "sweets": {
+      "show": "grid",
+      "why": "Wanted and searched for."
+    },
+    "sides": {
+      "show": "grid",
+      "why": "Completes the meal."
+    },
+    "sauces": {
+      "show": "grid",
+      "why": "A surprising strength."
+    },
+    "drinks": {
+      "show": "grid",
+      "why": "Short and charming."
+    },
+    "pdf": {
+      "show": "grid",
+      "why": "The artifact people want."
+    },
+    "plain": {
+      "show": "list",
+      "why": "Durability."
+    },
+    "fork": {
+      "show": "list",
+      "why": "The second use."
+    }
+  }
+}

@@ -1,0 +1,197 @@
+{
+  "schema": "cygnus-project/1",
+  "project": {
+    "slug": "recipes",
+    "name": "Recipes",
+    "owner": "pid1",
+    "kind": "Cookbook",
+    "tagline": "A family cookbook where every pecan pie has a history",
+    "free": true,
+    "intro": "Forty-four family recipes in one plain text file, typeset into a printable cookbook each time one changes. Waffles to white gravy, with no stories to scroll past.",
+    "status": "stable",
+    "repo_url": "https://github.com/pid1/recipes",
+    "license": "Open source, BSD 3-Clause",
+    "license_url": "https://opensource.org/license/bsd-3-clause",
+    "cost": "Free to read, cook from and print."
+  },
+  "updated": "2026-12-12",
+  "facts": [
+    {
+      "icon": "utensils",
+      "text": "44 recipes"
+    },
+    {
+      "icon": "printer",
+      "text": "Printable PDF"
+    },
+    {
+      "icon": "scale",
+      "text": "Open source"
+    }
+  ],
+  "sections": [
+    {
+      "id": "food",
+      "title": "What's in the book"
+    },
+    {
+      "id": "book",
+      "title": "How the book works"
+    }
+  ],
+  "features": [
+    {
+      "id": "cornbread",
+      "title": "Straight to the recipe",
+      "line": "Ingredients, then steps. That's the whole page, whether it's on your phone or on paper by the stove.",
+      "icon": "wheat",
+      "section": "food",
+      "size": "headline",
+      "status": "shipped",
+      "exhibit": "cornbread"
+    },
+    {
+      "id": "history",
+      "title": "Better every time",
+      "line": "When a recipe improves, the change is saved with the date. You can see what's different from last Thanksgiving, or go back.",
+      "icon": "history",
+      "section": "book",
+      "size": "headline",
+      "status": "shipped",
+      "exhibit": "commit"
+    },
+    {
+      "id": "mains",
+      "title": "Thirteen mains",
+      "line": "Pibil, empanadas, chuck roast guisada, rustic chicken and dumplin's, and fish with pecan butter and meunière sauce.",
+      "icon": "drumstick",
+      "section": "food",
+      "size": "feature",
+      "status": "shipped"
+    },
+    {
+      "id": "sweets",
+      "title": "Desserts and breakfast",
+      "line": "Bourbon pecan pie, old fashioned banana pudding, Dutch baby and cinnamon chip scones.",
+      "icon": "cake-slice",
+      "section": "food",
+      "size": "feature",
+      "status": "shipped"
+    },
+    {
+      "id": "sides",
+      "title": "Sides and starters",
+      "line": "Cowboy beans, jalapeño cornbread, turnip greens, bean dip, and spinach and artichoke dip.",
+      "icon": "salad",
+      "section": "food",
+      "size": "feature",
+      "status": "shipped"
+    },
+    {
+      "id": "sauces",
+      "title": "Sauces and spreads",
+      "line": "Ten of them, from white gravy and vinegar BBQ to chili and tomatillo salsa.",
+      "icon": "soup",
+      "section": "food",
+      "size": "feature",
+      "status": "shipped"
+    },
+    {
+      "id": "drinks",
+      "title": "Three good drinks",
+      "line": "The Aviation, the Bee's Knees and the Sidecar.",
+      "icon": "martini",
+      "section": "food",
+      "size": "feature",
+      "status": "shipped"
+    },
+    {
+      "id": "pdf",
+      "title": "A real cookbook to print",
+      "line": "Every change builds a fresh PDF, typeset and ready to print.",
+      "icon": "printer",
+      "section": "book",
+      "size": "feature",
+      "status": "shipped"
+    },
+    {
+      "id": "plain",
+      "title": "One plain text file",
+      "line": "No app and no account. The whole book is one file you can search, copy or change.",
+      "icon": "file-text",
+      "section": "book",
+      "size": "detail",
+      "status": "shipped"
+    },
+    {
+      "id": "fork",
+      "title": "Start your own",
+      "line": "Copy it, swap in your family's recipes, and it prints a cookbook for you.",
+      "icon": "git-fork",
+      "section": "book",
+      "size": "detail",
+      "status": "shipped"
+    }
+  ],
+  "exhibits": {
+    "cornbread": {
+      "type": "paper",
+      "title": "Jalapeño Cornbread",
+      "source": "recipes.md, quoted",
+      "caption": "Straight from the book.",
+      "blocks": [
+        {
+          "sub": "Ingredients"
+        },
+        {
+          "ul": [
+            "1 cup cornmeal",
+            "1 cup all purpose flour",
+            "2 teaspoons baking powder",
+            "1 cup whole milk",
+            "1/4 cup honey",
+            "1 cup shredded cheddar",
+            "1/4 cup pickled jalapeños, minced"
+          ]
+        },
+        {
+          "p": "And four more, then seven steps. The last one is letting it cool."
+        }
+      ]
+    },
+    "pie": {
+      "type": "paper",
+      "title": "Bourbon Pecan Pie",
+      "source": "recipes.md, quoted",
+      "caption": "One of 44. The full recipe is in the book.",
+      "blocks": [
+        {
+          "sub": "Ingredients"
+        },
+        {
+          "ul": [
+            "3/4 cup dark corn syrup",
+            "1/4 cup maple syrup",
+            "2 tablespoons bourbon",
+            "1/2 cup granulated sugar",
+            "2 large eggs",
+            "4 tablespoons unsalted butter",
+            "2 teaspoons vanilla extract",
+            "1/2 cup chopped pecans, and 1/2 cup halves"
+          ]
+        }
+      ]
+    },
+    "commit": {
+      "type": "terminal",
+      "title": "The history of a cookbook",
+      "text": "$ git log --oneline --grep=recipe -i -7\nc95bc69 Restore the top-level category headings (#14)\n29a5cea Add Fish Fry breading recipe (#10)\n6b41db9 Add Peach Crumble recipe\nf4728f2 Simplify recipe descriptions and ingredients\n054693a Add Chicken with Maple Pecan Crust and Cranberry-Orange Relish\ne7eb69a Add Fish with Pecan Butter Sauce and Meuniere Sauce recipe\nba34413 Add Turnip Greens recipe",
+      "source": "git log of pid1/recipes",
+      "caption": "Real changes from the repo."
+    }
+  },
+  "assets": {
+    "mark": "assets/mark.svg",
+    "hero": "assets/hero.svg"
+  }
+}

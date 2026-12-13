@@ -1,0 +1,159 @@
+{
+  "slug": "asterism",
+  "host": "asterism.pid1.space",
+  "hero": {
+    "exhibit": "screen"
+  },
+  "schema": {
+    "@type": "SoftwareSourceCode",
+    "programmingLanguage": "Rust",
+    "runtimePlatform": "ESP32-S3, ESP32-S2"
+  },
+  "seo": {
+    "title": "Asterism: AllStarLink Node on an ESP32, No Raspberry Pi",
+    "description": "Open source Rust firmware that runs an AllStarLink node on an ESP32 board, with no Asterisk and no Linux. Links to other nodes and works with phone apps.",
+    "h1": "Your AllStarLink node, minus the Raspberry Pi",
+    "definition": "Asterism is open source Rust firmware that runs an AllStarLink node on an ESP32 microcontroller, with no Asterisk and no Linux. It is an independent project in early development.",
+    "queries": [
+      "AllStarLink node without Raspberry Pi",
+      "ESP32 AllStar node",
+      "cheap AllStarLink node",
+      "radioless AllStar node",
+      "AllStarLink hardware",
+      "AllStarLink ESP32 firmware"
+    ]
+  },
+  "pillars": [
+    {
+      "icon": "coins",
+      "title": "Cheap on purpose",
+      "line": "The goal is a node on the least expensive hardware that can do the job."
+    },
+    {
+      "icon": "box",
+      "title": "Nothing to maintain",
+      "line": "No Linux, no SD card and no Asterisk config."
+    },
+    {
+      "icon": "languages",
+      "title": "Speaks the same language",
+      "line": "IAX2, the protocol AllStarLink uses."
+    }
+  ],
+  "rows_heading": "Small board, full node",
+  "rows_lede": "What works today, on hardware you can hold between two fingers.",
+  "headline_order": [
+    "node",
+    "web"
+  ],
+  "grid_heading": "What it does today",
+  "steps_heading": "From board to node",
+  "limits_lede": "This is early. Know these before you flash.",
+  "faq": [
+    {
+      "q": "What does it replace?",
+      "a": "The Raspberry Pi or PC that usually runs Asterisk for an AllStarLink node. Asterism does that job on a microcontroller."
+    },
+    {
+      "q": "Can I connect a radio to it?",
+      "a": "Not yet. Today it's a radioless node: apps and other nodes connect to it. A radio interface is planned."
+    },
+    {
+      "q": "Which boards work?",
+      "a": "The Heltec Vision Master E290 is the reference board. Generic ESP32-S3 boards with 16 MB of flash and 8 MB of PSRAM, the Adafruit MagTag and the Nanit Light & Sound also have builds. The repo has a chart of what's been tested on each."
+    },
+    {
+      "q": "Do I need a license?",
+      "a": "Yes. AllStarLink accounts and node numbers are for licensed amateur radio operators."
+    },
+    {
+      "q": "Do I need to forward a port?",
+      "a": "Only for connections coming in from the internet: one UDP port, 4569 by default. Links you make outward work without it. Never forward the web page."
+    },
+    {
+      "q": "Is it made by AllStarLink?",
+      "a": "No. Asterism is independent. It is not part of, or endorsed by, AllStarLink, Inc."
+    }
+  ],
+  "related": [
+    {
+      "slug": "asl-tts-ng",
+      "name": "asl-tts-ng",
+      "line": "A better voice for a full ASL3 node.",
+      "url": "https://asl-tts-ng.pid1.space/"
+    },
+    {
+      "name": "Pocket Shack",
+      "line": "Connect to AllStarLink nodes from iPhone, Mac and Apple Watch.",
+      "url": "https://pocketshack.cygnusstrategy.com/"
+    }
+  ],
+  "footer_links": [
+    {
+      "label": "Boards",
+      "url": "https://github.com/pid1/asterism/tree/main/docs/platforms"
+    },
+    {
+      "label": "Security",
+      "url": "https://github.com/pid1/asterism/blob/main/docs/security.md"
+    }
+  ],
+  "closing": {
+    "heading": "Got a spare ESP32?",
+    "line": "Check the board chart, build it, and tell the project what you find."
+  },
+  "decisions": {
+    "display": {
+      "show": "headline",
+      "why": "The most visible difference from a Pi in a drawer."
+    },
+    "node": {
+      "show": "headline",
+      "why": "What it is, in one line."
+    },
+    "web": {
+      "show": "headline",
+      "why": "Shows it's usable without a serial cable."
+    },
+    "links": {
+      "show": "grid",
+      "why": "Operators expect it."
+    },
+    "apps": {
+      "show": "grid",
+      "why": "Answers 'can I talk to it from my phone?'"
+    },
+    "boards": {
+      "show": "grid",
+      "why": "Buyers check their board first."
+    },
+    "announce": {
+      "show": "grid",
+      "why": "Familiar node behavior."
+    },
+    "ble": {
+      "show": "grid",
+      "why": "First-run question."
+    },
+    "updates": {
+      "show": "grid",
+      "why": "Reassurance for a device in a closet."
+    },
+    "closed": {
+      "show": "grid",
+      "why": "Security posture."
+    },
+    "tested": {
+      "show": "grid",
+      "why": "Evidence of compatibility."
+    },
+    "agent": {
+      "show": "list",
+      "why": "Unusual but secondary."
+    },
+    "radio-if": {
+      "show": "skip",
+      "why": "Planned."
+    }
+  }
+}

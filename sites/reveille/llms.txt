@@ -1,0 +1,13 @@
+# reveille
+
+> reveille is an open source daily briefing page under 20 KB, with no JavaScript. It gathers weather alerts, grid status, local incidents and HF band conditions, with a short AI summary on top.
+
+## Pages
+
+- [reveille: A Plain Text Morning Briefing for Emergencies](https://reveille.pid1.space/index.md): A morning briefing that loads when nothing else does
+
+## Project
+
+- [Source](https://github.com/pid1/reveille): Open source, BSD 3-Clause
+- [Documentation](https://github.com/pid1/reveille#local-development): how to set it up
+- [More projects](https://pid1.space/projects)
