@@ -84,12 +84,6 @@
       "name": "onhold",
       "line": "Let Claude turn a to-do into a phone call.",
       "url": "https://onhold.pid1.space/"
-    },
-    {
-      "slug": "recipes",
-      "name": "Recipes",
-      "line": "Forty-four family recipes for the dinner plan.",
-      "url": "https://recipes.pid1.space/"
     }
   ],
   "footer_links": [

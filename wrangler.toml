@@ -47,10 +47,6 @@ custom_domain = true
 pattern = "asterism.pid1.space"
 custom_domain = true
 
-[[routes]]
-pattern = "recipes.pid1.space"
-custom_domain = true
-
 # These hostnames already run an app on their own custom domain. A route runs ahead of it: worker.js
 # answers the landing page and passes everything else to the app. Deleting the route undoes it.
 [[routes]]

@@ -126,12 +126,6 @@ From Old Norse for "knowledge." A living repository of dictum: short essays on d
 
 github.com/pid1/kunnandi
 
-### [recipes](https://recipes.pid1.space/)
-
-A family cookbook in version control, so every pecan pie has a commit history. Forty-four recipes to browse, search by ingredient and cook from, with no life stories in the way, and a printable PDF that is republished whenever one changes.
-
-recipes.pid1.space
-
 ## Inactive
 
 ### [textmaxxing](https://github.com/pid1/textmaxxing)

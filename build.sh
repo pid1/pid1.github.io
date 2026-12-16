@@ -26,10 +26,6 @@ cp -R fonts dist/fonts
 # The project sites (<name>.pid1.space), generated from projects/ and committed. worker.js serves them.
 cp -R sites dist/sites
 
-# The cookbook is built here from the newest recipes.md, so a deploy never ships old recipes. When
-# GitHub can't be reached it uses the copy in projects/recipes/.
-python3 scripts/cookbook.py projects/recipes dist/sites/recipes --fetch
-
 install -m 0644 _headers dist/_headers
 
 # Identifies the deployed commit so the fallback workflow can tell whether
