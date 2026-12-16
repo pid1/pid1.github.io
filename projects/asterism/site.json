@@ -11,7 +11,7 @@
   },
   "seo": {
     "title": "Asterism: AllStarLink Node on an ESP32, No Raspberry Pi",
-    "description": "Open source Rust firmware that runs an AllStarLink node on an ESP32 board, with no Asterisk and no Linux. Links to other nodes and works with phone apps.",
+    "description": "Open source Rust firmware that runs an AllStarLink node on an ESP32 board, with no Asterisk and no Linux. Flash it and control it from your AI agent.",
     "h1": "Your AllStarLink node, minus the Raspberry Pi",
     "definition": "Asterism is open source Rust firmware that runs an AllStarLink node on an ESP32 microcontroller, with no Asterisk and no Linux. It is an independent project in early development.",
     "queries": [
@@ -20,7 +20,8 @@
       "cheap AllStarLink node",
       "radioless AllStar node",
       "AllStarLink hardware",
-      "AllStarLink ESP32 firmware"
+      "AllStarLink ESP32 firmware",
+      "control AllStar node with AI agent"
     ]
   },
   "pillars": [
@@ -44,6 +45,7 @@
   "rows_lede": "What works today, on hardware you can hold between two fingers.",
   "headline_order": [
     "node",
+    "agent-control",
     "web"
   ],
   "grid_heading": "What it does today",
@@ -61,6 +63,10 @@
     {
       "q": "Which boards work?",
       "a": "The Heltec Vision Master E290 is the reference board. Generic ESP32-S3 boards with 16 MB of flash and 8 MB of PSRAM, the Adafruit MagTag and the Nanit Light & Sound also have builds. The repo has a chart of what's been tested on each."
+    },
+    {
+      "q": "Can an AI agent run the node for me?",
+      "a": "Yes. An agent on a computer that can reach the node can show who's connected, link and unlink nodes, and change settings. You type the admin password once in your own terminal, never in the chat. Links are listen-only unless you ask for two-way."
     },
     {
       "q": "Do I need a license?",
@@ -90,6 +96,10 @@
   ],
   "footer_links": [
     {
+      "label": "Control it with an agent",
+      "url": "https://github.com/pid1/asterism/blob/main/docs/agent-control.md"
+    },
+    {
       "label": "Boards",
       "url": "https://github.com/pid1/asterism/tree/main/docs/platforms"
     },
@@ -100,7 +110,7 @@
   ],
   "closing": {
     "heading": "Got a spare ESP32?",
-    "line": "Check the board chart, build it, and tell the project what you find."
+    "line": "Check the board chart, hand your agent the prompt, and tell the project what you find."
   },
   "decisions": {
     "display": {
@@ -110,6 +120,10 @@
     "node": {
       "show": "headline",
       "why": "What it is, in one line."
+    },
+    "agent-control": {
+      "show": "headline",
+      "why": "What sets it apart from a node you run over SSH, and what agent users look for."
     },
     "web": {
       "show": "headline",
@@ -148,8 +162,8 @@
       "why": "Evidence of compatibility."
     },
     "agent": {
-      "show": "list",
-      "why": "Unusual but secondary."
+      "show": "grid",
+      "why": "The first step, and it pairs with running the node from an agent."
     },
     "radio-if": {
       "show": "skip",
