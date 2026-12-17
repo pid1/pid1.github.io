@@ -11,10 +11,10 @@
   },
   "host_note": "The running library is at tsundoku-app.pid1.space. Every path but the landing page still reaches it here too.",
   "seo": {
-    "title": "tsundoku: Self-Hosted Ebook Library with KOReader Sync",
-    "description": "Open source ebook library for Cloudflare's free tier. OPDS 2.0 catalog, KOReader progress sync and a browser reader that opens at the same paragraph.",
-    "h1": "A home for the books you keep meaning to read",
-    "definition": "tsundoku is an open source, self-hosted ebook library that runs on Cloudflare's free tier. It serves an OPDS 2.0 catalog, syncs reading positions with KOReader and has a reader in the browser.",
+    "title": "tsundoku: Self-Hosted Ebook Library and RSS Reader",
+    "description": "Open source ebook library and RSS reader on Cloudflare's free tier. KOReader sync, an OPDS 2.0 catalog, a browser reader and one list of unread articles.",
+    "h1": "One place for everything you mean to read",
+    "definition": "tsundoku is an open source, self-hosted ebook library and RSS reader that runs on Cloudflare's free tier. It serves an OPDS 2.0 catalog, syncs reading positions with KOReader, opens books in the browser and collects new articles from the sites you follow.",
     "queries": [
       "self-hosted ebook library",
       "KOReader sync server",
@@ -22,7 +22,10 @@
       "Calibre-Web alternative",
       "kosync server self-hosted",
       "OPDS 2.0 server",
-      "read EPUB in browser self-hosted"
+      "read EPUB in browser self-hosted",
+      "self-hosted RSS reader",
+      "ebook library with RSS reader",
+      "RSS reader on Cloudflare Workers"
     ]
   },
   "pillars": [
@@ -34,27 +37,28 @@
     {
       "icon": "plug",
       "title": "Uses what you have",
-      "line": "Standard protocols, so your reader works without a plugin."
+      "line": "Standard protocols, so your e-reader and the sites you follow work as they are."
     },
     {
       "icon": "lock-keyhole",
       "title": "Closed by default",
-      "line": "No public catalog. Every book is behind a sign-in."
+      "line": "No public catalog. Every book and article is behind a sign-in."
     }
   ],
   "rows_heading": "Start on the e-reader, finish on the couch",
-  "rows_lede": "The same library and the same place, whichever screen is closest.",
+  "rows_lede": "The same books and the same place, whichever screen is closest, with the day's articles beside them.",
   "headline_order": [
     "sync",
-    "reader"
+    "reader",
+    "feeds"
   ],
   "grid_heading": "What's on the shelf",
-  "steps_heading": "From upload to reading",
-  "limits_lede": "It does one job for one household.",
+  "steps_heading": "A book, from upload to reading",
+  "limits_lede": "It's for reading, in one household.",
   "faq": [
     {
       "q": "What does the name mean?",
-      "a": "Tsundoku (積ん読, tsoon-doh-koo) is the Japanese word for buying books and letting them pile up unread."
+      "a": "Tsundoku (積ん読, tsoon-doh-koo) is the Japanese word for buying books and letting them pile up unread. Articles pile up just as well."
     },
     {
       "q": "Which e-readers work?",
@@ -65,12 +69,20 @@
       "a": "Yes. Set tsundoku as KOReader's custom sync server. The browser reader saves to the same place."
     },
     {
+      "q": "Which sites can I follow?",
+      "a": "Any public site with an RSS or Atom feed. Paste the site's address and tsundoku looks for the feed it advertises, or paste the feed's own address. Sites without a feed can't be followed."
+    },
+    {
+      "q": "How does it compare to FreshRSS or Miniflux?",
+      "a": "Its feed reader is much smaller on purpose: one unread list, the article and a link to the original. It has no folders, no search and no sync with other feed apps. If you want those, use one of them. If you want your articles beside your books, use this."
+    },
+    {
       "q": "Is it really free?",
       "a": "The software is open source, and a household library fits Cloudflare's free tier, up to roughly 2,000 to 5,000 EPUBs."
     },
     {
       "q": "How is it different from Calibre?",
-      "a": "Calibre manages and converts books on your computer. tsundoku is a small online shelf: upload, read and sync. It doesn't convert files."
+      "a": "Calibre manages and converts books on your computer. tsundoku is a small online shelf: upload, read and sync, with a feed reader beside it. It doesn't convert files."
     },
     {
       "q": "Can I share my library publicly?",
@@ -106,7 +118,7 @@
   ],
   "closing": {
     "heading": "Give the pile somewhere to live",
-    "line": "Set it up once, then drag in the first book."
+    "line": "Set it up once, then drag in the first book or follow the first site."
   },
   "decisions": {
     "sync": {
@@ -139,7 +151,7 @@
     },
     "safe": {
       "show": "grid",
-      "why": "A real risk, handled."
+      "why": "A real risk, handled, for books and articles."
     },
     "free-tier": {
       "show": "grid",
@@ -156,6 +168,14 @@
     "agent": {
       "show": "list",
       "why": "Lowers the barrier."
+    },
+    "feeds": {
+      "show": "headline",
+      "why": "Half of what makes it one place for reading."
+    },
+    "feed-manners": {
+      "show": "list",
+      "why": "Reassures site owners and careful readers."
     }
   }
 }
