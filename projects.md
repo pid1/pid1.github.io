@@ -118,14 +118,6 @@ A plant that pings your phone when it's thirsty. CircuitPython on an Adafruit QT
 
 github.com/pid1/loam
 
-## Smaller things
-
-### [kunnandi](https://github.com/pid1/kunnandi)
-
-From Old Norse for "knowledge." A living repository of dictum: short essays on decisions, complexity, leadership, quiet software and AI, revised in place instead of blogged once.
-
-github.com/pid1/kunnandi
-
 ## Inactive
 
 ### [textmaxxing](https://github.com/pid1/textmaxxing)
@@ -245,3 +237,9 @@ Exploits Kalshi mispricing for profit. The math is sound. The vibes are immacula
 A sweet and tart resume generator. Write your resume in Markdown and get a clean single-column PDF that ATS and AI screeners parse properly, with an optional video intro card and a writing guide your AI assistant can follow to draft it.
 
 github.com/pid1/pineapple
+
+### [kunnandi](https://github.com/pid1/kunnandi)
+
+From Old Norse for "knowledge." A living repository of dictum: short essays on decisions, complexity, leadership, quiet software and AI, revised in place instead of blogged once.
+
+github.com/pid1/kunnandi
