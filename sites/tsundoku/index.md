@@ -1,12 +1,12 @@
 ---
-title: "tsundoku: Self-Hosted Ebook Library with KOReader Sync"
+title: "tsundoku: Self-Hosted Ebook Library and RSS Reader"
 url: https://tsundoku.pid1.space/
-description: "Open source ebook library for Cloudflare's free tier. OPDS 2.0 catalog, KOReader progress sync and a browser reader that opens at the same paragraph."
+description: "Open source ebook library and RSS reader on Cloudflare's free tier. KOReader sync, an OPDS 2.0 catalog, a browser reader and one list of unread articles."
 ---
 
-# A home for the books you keep meaning to read
+# One place for everything you mean to read
 
-Upload your ebooks once and read them anywhere. tsundoku serves your library to e-readers, keeps your place in step with KOReader, and opens the same book in your browser at the same paragraph. It runs on Cloudflare's free tier.
+Your ebooks and the sites you follow, together. Upload a book and it's on your e-reader and in your browser, at the paragraph where you stopped. Follow a site and its new articles wait until you've read them. It runs on Cloudflare's free tier.
 
 - Open source
 - Fits a free tier
@@ -16,6 +16,7 @@ Upload your ebooks once and read them anywhere. tsundoku serves your library to 
 
 - **Every device knows your place**: KOReader saves your position as you read, using its own sync protocol. Open the book on your phone and you're at the same paragraph.
 - **Read in the browser**: EPUB, CBZ, MOBI, AZW3 and FB2 open in any browser, with your choice of type, spacing, margins and columns.
+- **Follow the sites you read**: Paste a site's address and its new articles collect in one unread list, each with a link to the original. It works with any site that has an RSS or Atom feed.
 
 ## Your library
 
@@ -25,21 +26,22 @@ Upload your ebooks once and read them anywhere. tsundoku serves your library to 
 ## Reading
 
 - **Pick up in one tap**: The home page resumes the last book on this device and lists what you're reading on the others.
-- **Type you can read**: Set books in the publisher's fonts or Atkinson Hyperlegible Next, with light or dark per device.
+- **Type you can read**: Set books in the publisher's fonts or Atkinson Hyperlegible Next, with light or dark per device. Articles use Atkinson Hyperlegible Next too.
 
 ## Yours alone
 
-- **An account for each reader**: Places are kept per person. An administrator makes the accounts, and nobody can sign themselves up.
-- **Books can't run code**: Scripts inside a book never run, so a file from anywhere can't act as you.
+- **An account for each reader**: Your place, your feeds and what you've read are kept per person. An administrator makes the accounts, and nobody can sign themselves up.
+- **Nothing you read can run code**: Scripts inside a book or an article never run, so a file or a feed from anywhere can't act as you.
 - **Free to run**: One Worker, one storage bucket and one database, with the free-tier math written down.
 
 ## And the details
 
 - **See where devices disagree**: Administrators can see every device's position in every book, and which are out of step.
 - **Opening never loses your place**: Only turning a page saves a new position.
+- **Easy on the sites you follow**: Feeds are checked about once an hour, or less often when a site asks. An unchanged feed isn't downloaded again when the site supports it.
 - **An agent can set it up**: Paste the prompt in the README into a coding agent to deploy it for you.
 
-## From upload to reading
+## A book, from upload to reading
 
 1. **Upload**: Drag a book onto the page. The title, authors and cover come from the file.
 2. **Find it on your e-reader**: It's in the catalog, ready to download.
@@ -49,6 +51,7 @@ Upload your ebooks once and read them anywhere. tsundoku serves your library to 
 ## Good to know first
 
 - **OPDS 2.0 only**: Readers that only speak the older OPDS 1.2 can't browse the catalog.
+- **Feeds show what the site sends**: If a feed carries only excerpts, you get the excerpt and a link. There are no folders or search for articles, and read ones are removed after 30 days.
 - **Household size**: It's built for a family's books. A very large library outgrows the free tier.
 - **No conversion and no DRM**: Files are stored and served as you uploaded them.
 
@@ -87,7 +90,7 @@ Save the admin password the script prints: it's shown once. [Setup guide](https:
 
 ### What does the name mean?
 
-Tsundoku (積ん読, tsoon-doh-koo) is the Japanese word for buying books and letting them pile up unread.
+Tsundoku (積ん読, tsoon-doh-koo) is the Japanese word for buying books and letting them pile up unread. Articles pile up just as well.
 
 ### Which e-readers work?
 
@@ -97,13 +100,21 @@ Anything that speaks OPDS 2.0, including KOReader, CrossPoint and Thorium. Reade
 
 Yes. Set tsundoku as KOReader's custom sync server. The browser reader saves to the same place.
 
+### Which sites can I follow?
+
+Any public site with an RSS or Atom feed. Paste the site's address and tsundoku looks for the feed it advertises, or paste the feed's own address. Sites without a feed can't be followed.
+
+### How does it compare to FreshRSS or Miniflux?
+
+Its feed reader is much smaller on purpose: one unread list, the article and a link to the original. It has no folders, no search and no sync with other feed apps. If you want those, use one of them. If you want your articles beside your books, use this.
+
 ### Is it really free?
 
 The software is open source, and a household library fits Cloudflare's free tier, up to roughly 2,000 to 5,000 EPUBs.
 
 ### How is it different from Calibre?
 
-Calibre manages and converts books on your computer. tsundoku is a small online shelf: upload, read and sync. It doesn't convert files.
+Calibre manages and converts books on your computer. tsundoku is a small online shelf: upload, read and sync, with a feed reader beside it. It doesn't convert files.
 
 ### Can I share my library publicly?
 

@@ -1,10 +1,10 @@
 # tsundoku
 
-> tsundoku is an open source, self-hosted ebook library that runs on Cloudflare's free tier. It serves an OPDS 2.0 catalog, syncs reading positions with KOReader and has a reader in the browser.
+> tsundoku is an open source, self-hosted ebook library and RSS reader that runs on Cloudflare's free tier. It serves an OPDS 2.0 catalog, syncs reading positions with KOReader, opens books in the browser and collects new articles from the sites you follow.
 
 ## Pages
 
-- [tsundoku: Self-Hosted Ebook Library with KOReader Sync](https://tsundoku.pid1.space/index.md): A home for the ebooks you keep meaning to read
+- [tsundoku: Self-Hosted Ebook Library and RSS Reader](https://tsundoku.pid1.space/index.md): One place for everything you mean to read
 
 ## Project
 
