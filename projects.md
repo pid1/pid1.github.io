@@ -108,7 +108,7 @@ asl-tts-ng.pid1.space
 
 ### [asterism](https://asterism.pid1.space/)
 
-An AllStarLink node on a cheap microcontroller board, with no Asterisk and no Linux. Nodes usually run on a Raspberry Pi or a PC, and those have become expensive, so the goal is the cheapest hardware possible: an ESP32 board that costs a fraction of a Raspberry Pi, or a gadget you already own. Open-source Rust firmware that registers with AllStarLink, takes connections from apps and IAX clients, and links with other nodes. It runs on a Heltec Vision Master E290, any ESP32-S3 with enough memory, an Adafruit MagTag, and even a Nanit baby night light. Early development, and independent: not part of, or endorsed by, AllStarLink, Inc.
+An AllStarLink node on a cheap microcontroller board, with no Asterisk and no Linux. Nodes usually run on a Raspberry Pi or a PC, and those have become expensive, so the goal is the cheapest hardware possible: an ESP32 board that costs a fraction of a Raspberry Pi, or a gadget you already own. Open-source Rust firmware that registers with AllStarLink, takes connections from apps and IAX clients, and links with other nodes. It runs on a Heltec Vision Master E290, any ESP32-S3 with enough memory, an Adafruit MagTag, and even a Nanit baby night light. Release 0.1.0 is out, and still experimental. Independent: not part of, or endorsed by, AllStarLink, Inc.
 
 asterism.pid1.space
 
