@@ -17,7 +17,7 @@ Early development. Release 0.1.0 is experimental, and there's no radio interface
 ## Small board, full node
 
 - **A real node over Wi-Fi**: Registers with AllStarLink, and bridges up to eight connections from apps and other nodes.
-- **Hear your mesh read aloud**: On the Heltec E290, pick one MeshCore channel and hear its messages in a natural voice. It only listens on LoRa, and linked nodes never hear it.
+- **Hear your mesh read aloud**: On the Heltec E290, pick one MeshCore or Meshtastic channel and hear its messages in a natural voice. It only listens on LoRa, and linked nodes never hear it.
 - **Run it from your agent**: Ask your agent who's connected, link a node, drop a link or change a setting. It works from any computer that can reach the node and log in, and listens only unless you ask to talk.
 - **A web page for settings**: Check status, link nodes, add accounts and change settings from a browser on your own network.
 
@@ -135,9 +135,9 @@ Not yet. Today it's a radioless node: apps and other nodes connect to it. The so
 
 The Heltec Vision Master E290 is the reference board. The release image is for ESP32-S3 boards with 16 MB of flash and 8 MB of octal PSRAM; it's been tested on an E290, not yet on a plain dev kit. The Adafruit MagTag and the Nanit Light & Sound build from source. The repo has a chart of what's been tested on each.
 
-### Can it read MeshCore messages aloud?
+### Can it read MeshCore or Meshtastic messages aloud?
 
-Yes, on a Heltec E290 built from source with the mesh option. It listens to one MeshCore channel over LoRa and reads messages to the apps connected to your node, never to linked nodes. It can't send to the mesh. The voice comes from ElevenLabs, on your own account.
+Yes, on a Heltec E290 built from source with the mesh option. It listens to one channel of a MeshCore or Meshtastic mesh over LoRa, one network at a time, and reads messages to the apps connected to your node, never to linked nodes. It can't send to the mesh. The voice comes from ElevenLabs, on your own account.
 
 ### Can an AI agent run the node for me?
 

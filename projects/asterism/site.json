@@ -23,7 +23,8 @@
       "AllStarLink ESP32 firmware",
       "control AllStar node with AI agent",
       "MeshCore to AllStarLink",
-      "ASL3 alternative for ESP32"
+      "ASL3 alternative for ESP32",
+      "Meshtastic to AllStarLink"
     ]
   },
   "pillars": [
@@ -68,8 +69,8 @@
       "a": "The Heltec Vision Master E290 is the reference board. The release image is for ESP32-S3 boards with 16 MB of flash and 8 MB of octal PSRAM; it's been tested on an E290, not yet on a plain dev kit. The Adafruit MagTag and the Nanit Light & Sound build from source. The repo has a chart of what's been tested on each."
     },
     {
-      "q": "Can it read MeshCore messages aloud?",
-      "a": "Yes, on a Heltec E290 built from source with the mesh option. It listens to one MeshCore channel over LoRa and reads messages to the apps connected to your node, never to linked nodes. It can't send to the mesh. The voice comes from ElevenLabs, on your own account."
+      "q": "Can it read MeshCore or Meshtastic messages aloud?",
+      "a": "Yes, on a Heltec E290 built from source with the mesh option. It listens to one channel of a MeshCore or Meshtastic mesh over LoRa, one network at a time, and reads messages to the apps connected to your node, never to linked nodes. It can't send to the mesh. The voice comes from ElevenLabs, on your own account."
     },
     {
       "q": "Can an AI agent run the node for me?",

@@ -95,7 +95,7 @@
     {
       "id": "mesh",
       "title": "Hear your mesh read aloud",
-      "line": "On the Heltec E290, pick one MeshCore channel and hear its messages in a natural voice. It only listens on LoRa, and linked nodes never hear it.",
+      "line": "On the Heltec E290, pick one MeshCore or Meshtastic channel and hear its messages in a natural voice. It only listens on LoRa, and linked nodes never hear it.",
       "icon": "message-square-text",
       "section": "node",
       "size": "headline",
@@ -247,14 +247,14 @@
     "screen": {
       "type": "image",
       "src": "assets/screen.png",
-      "alt": "E-ink status screen: call sign N0CALL, node 123456, Registered, three connected nodes and a QR code for the web page",
+      "alt": "E-ink status screen: call sign N0CALL, node 123456, Registered, and three connected nodes",
       "caption": "The status screen, with a sample call and node.",
       "source": "docs/images/display, rendered by the firmware"
     },
     "links": {
       "type": "image",
       "src": "assets/idle.png",
-      "alt": "E-ink status screen: call sign N0CALL, node 123456, Registered, one node linked and a QR code for the web page",
+      "alt": "E-ink status screen: call sign N0CALL, node 123456, Registered, with one node linked",
       "source": "docs/images/display, rendered by the firmware"
     },
     "web": {
