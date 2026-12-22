@@ -19,3 +19,5 @@ I do not chase titles or trends; I focus on getting the job done, making it bett
 ## Outside of Work
 
 I am a devoted father to two sons. I am a conservationist and patriot. I was inspired by science fiction to reach for the stars. Technology should expand what is possible for ordinary people. In my free time, I fish and build [quiet software](https://github.com/pid1/kunnandi/blob/main/articles/quiet_software.md) and cyber-physical systems: cyberdecks, microcontroller projects, mesh networking nodes, and radio hardware.
+
+I believe in being prepared, and in being useful to the neighbors. A household that can look after itself in an emergency leaves help free for one that can't. I have trained in incident command through FEMA, and I am a licensed radio operator and a member of InfraGard, the FBI's partnership with the private sector to protect critical infrastructure. Some of what I build is for those days too: [rx](https://rx.pid1.space) is a field station that works without a network, and [reveille](https://reveille.pid1.space) is a morning briefing on weather alerts, the grid, and local incidents.
