@@ -20,4 +20,4 @@ I do not chase titles or trends; I focus on getting the job done, making it bett
 
 I am a devoted father to two sons. I am a conservationist and patriot. I was inspired by science fiction to reach for the stars. Technology should expand what is possible for ordinary people. In my free time, I fish and build [quiet software](https://github.com/pid1/kunnandi/blob/main/articles/quiet_software.md) and cyber-physical systems: cyberdecks, microcontroller projects, mesh networking nodes, and radio hardware.
 
-I believe in being useful and prepared. A household that can look after itself in an emergency leaves help free for one that can't. I have trained in incident command through FEMA, and I am a licensed radio operator and a member of InfraGard, the FBI's partnership with the private sector to protect critical infrastructure.
+I believe in being useful and prepared. A household that can look after itself in an emergency leaves help free for one that can't. I have trained in incident command through FEMA, I am a licensed radio operator, and I am a member of InfraGard, the FBI's partnership with the private sector to protect critical infrastructure.
