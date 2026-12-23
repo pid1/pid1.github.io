@@ -1,7 +1,7 @@
 ---
 title: "Asterism: AllStarLink Node on an ESP32, No Raspberry Pi"
 url: https://asterism.pid1.space/
-description: "Open source Rust firmware that runs an AllStarLink node on an ESP32 board, with no Asterisk and no Linux. Flash release 0.1.0 or build it from source."
+description: "Open source Rust firmware that runs an AllStarLink node on an ESP32 board, with no Asterisk and no Linux. Flash release 0.1.1 or build it from source."
 ---
 
 # Your AllStarLink node, minus the Raspberry Pi
@@ -12,7 +12,7 @@ Run an AllStarLink node with no Asterisk, no Linux and no Raspberry Pi. Asterism
 - Runs on ESP32
 - Written in Rust
 
-Early development. Release 0.1.0 is experimental, and there's no radio interface yet.
+Early development. Release 0.1.1 is experimental, and there's no radio interface yet.
 
 ## Small board, full node
 
@@ -32,7 +32,7 @@ Early development. Release 0.1.0 is experimental, and there's no radio interface
 
 - **Status you can read across the room**: On boards with e-ink, the screen shows your node number, registration and who's connected, with a QR code for the web page. It has no glow at night.
 - **Boards from a MagTag to a night light**: Runs on the Heltec Vision Master E290, generic ESP32-S3 boards with 16 MB flash and 8 MB PSRAM, the Adafruit MagTag and the Nanit Light & Sound.
-- **Ready to flash**: Release 0.1.0 has a ready-made image for generic ESP32-S3 boards, with checksums and proof of where it was built. You need Python, not a compiler.
+- **Ready to flash**: Release 0.1.1 has a ready-made image for generic ESP32-S3 boards, with checksums and proof of where it was built. You need Python, not a compiler.
 - **Announcements**: Hear status and link changes in tones and CW, or in speech built from your own ASL3 node's sound files.
 - **Set up over USB or Bluetooth**: Give the board its settings from a computer, by cable or by Bluetooth on boards that have it.
 
@@ -61,7 +61,7 @@ Early development. Release 0.1.0 is experimental, and there's no radio interface
 
 ## Flash it
 
-Release 0.1.0 is for ESP32-S3 boards with 16 MB of flash and 8 MB of octal PSRAM. For an E290 with its screen, a Nanit or a MagTag, build from source or let a coding agent do it.
+Release 0.1.1 is for ESP32-S3 boards with 16 MB of flash and 8 MB of octal PSRAM. For an E290 with its screen, a Nanit or a MagTag, build from source or let a coding agent do it.
 
 What you need:
 
@@ -95,14 +95,14 @@ paste passwords into this chat.
 Or flash the release image:
 
 ```
-git clone --branch v0.1.0 \
+git clone --branch v0.1.1 \
   https://github.com/pid1/asterism && cd asterism
 python3 -m venv .venv
 .venv/bin/pip install \
   -r firmware/tools/requirements-provision.txt
 R=https://github.com/pid1/asterism/releases/download
-I=asterism-esp32s3-generic-0.1.0-merged.bin
-curl -fLO $R/v0.1.0/$I
+I=asterism-esp32s3-generic-0.1.1-merged.bin
+curl -fLO $R/v0.1.1/$I
 .venv/bin/esptool --chip esp32s3 write-flash 0x0 $I
 # asks for your Wi-Fi and node settings
 .venv/bin/python firmware/tools/provision.py
