@@ -11,7 +11,7 @@
   },
   "seo": {
     "title": "Asterism: AllStarLink Node on an ESP32, No Raspberry Pi",
-    "description": "Open source Rust firmware that runs an AllStarLink node on an ESP32 board, with no Asterisk and no Linux. Flash release 0.1.0 or build it from source.",
+    "description": "Open source Rust firmware that runs an AllStarLink node on an ESP32 board, with no Asterisk and no Linux. Flash release 0.1.1 or build it from source.",
     "h1": "Your AllStarLink node, minus the Raspberry Pi",
     "definition": "Asterism is open source Rust firmware that runs an AllStarLink node on an ESP32 microcontroller, with no Asterisk and no Linux. It is an independent project in early development.",
     "queries": [
@@ -104,8 +104,8 @@
   ],
   "footer_links": [
     {
-      "label": "Release 0.1.0",
-      "url": "https://github.com/pid1/asterism/releases/tag/v0.1.0"
+      "label": "Release 0.1.1",
+      "url": "https://github.com/pid1/asterism/releases/tag/v0.1.1"
     },
     {
       "label": "Control it with an agent",
