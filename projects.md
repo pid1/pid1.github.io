@@ -24,7 +24,7 @@ smallhours.cygnusstrategy.com
 
 ### [Callboard](https://callboard.cygnusstrategy.com)
 
-A free ham radio contest logger that runs in your browser. It covers ARRL VHF, Field Day, Winter Field Day, CQ WW VHF, Sweepstakes, RTTY Roundup, NAQP and more: it checks dupes, tracks multipliers, keeps score and writes the Cabrillo log file. No account and no ads, it works with no signal after your first visit, and the contest rules are [open source](https://github.com/Cygnus-Strategy/contest-rules), so anyone can fix or add a contest.
+A free ham radio logger that runs in your browser, for contests, POTA activations and everyday contacts. For contests it covers ARRL VHF, Field Day, Winter Field Day, CQ WW VHF, Sweepstakes, RTTY Roundup, NAQP and more: it checks dupes, tracks multipliers, keeps score and writes the Cabrillo log file. For POTA it counts to 10 contacts in the UTC day and saves an ADIF file for each park. No account and no ads, it works with no signal after your first visit, and the contest rules are [open source](https://github.com/Cygnus-Strategy/contest-rules), so anyone can fix or add a contest.
 
 callboard.cygnusstrategy.com
 
