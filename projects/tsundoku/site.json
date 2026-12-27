@@ -173,6 +173,14 @@
       "show": "headline",
       "why": "Half of what makes it one place for reading."
     },
+    "devices": {
+      "show": "list",
+      "why": "Answers whether a device is really syncing."
+    },
+    "finished": {
+      "show": "list",
+      "why": "Small control readers expect."
+    },
     "feed-manners": {
       "show": "list",
       "why": "Reassures site owners and careful readers."
