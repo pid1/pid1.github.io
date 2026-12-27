@@ -25,7 +25,7 @@ Your ebooks and the sites you follow, together. Upload a book and it's on your e
 
 ## Reading
 
-- **Pick up in one tap**: The home page resumes the last book on this device and lists what you're reading on the others.
+- **Pick up in one tap**: The home page resumes your book at the latest place you reached on any device, and lists what else you're reading.
 - **Type you can read**: Set books in the publisher's fonts or Atkinson Hyperlegible Next, with light or dark per device. Articles use Atkinson Hyperlegible Next too.
 
 ## Yours alone
@@ -37,6 +37,8 @@ Your ebooks and the sites you follow, together. Upload a book and it's on your e
 ## And the details
 
 - **See where devices disagree**: Administrators can see every device's position in every book, and which are out of step.
+- **Name your devices**: See when each e-reader and browser last synced and which are behind, and call them whatever you like.
+- **Finished when you say so**: Mark a book finished at any percentage and it leaves your reading list.
 - **Opening never loses your place**: Only turning a page saves a new position.
 - **Easy on the sites you follow**: Feeds are checked about once an hour, or less often when a site asks. An unchanged feed isn't downloaded again when the site supports it.
 - **An agent can set it up**: Paste the prompt in the README into a coding agent to deploy it for you.

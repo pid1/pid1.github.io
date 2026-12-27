@@ -19,7 +19,7 @@
       "A domain is recommended, since some e-readers dislike workers.dev addresses"
     ]
   },
-  "updated": "2026-12-17",
+  "updated": "2026-12-26",
   "facts": [
     {
       "icon": "scale",
@@ -91,7 +91,7 @@
     {
       "id": "resume",
       "title": "Pick up in one tap",
-      "line": "The home page resumes the last book on this device and lists what you're reading on the others.",
+      "line": "The home page resumes your book at the latest place you reached on any device, and lists what else you're reading.",
       "icon": "play",
       "section": "reading",
       "size": "feature",
@@ -153,6 +153,24 @@
       "status": "shipped"
     },
     {
+      "id": "devices",
+      "title": "Name your devices",
+      "line": "See when each e-reader and browser last synced and which are behind, and call them whatever you like.",
+      "icon": "tablet-smartphone",
+      "section": "reading",
+      "size": "detail",
+      "status": "shipped"
+    },
+    {
+      "id": "finished",
+      "title": "Finished when you say so",
+      "line": "Mark a book finished at any percentage and it leaves your reading list.",
+      "icon": "check",
+      "section": "reading",
+      "size": "detail",
+      "status": "shipped"
+    },
+    {
       "id": "no-overwrite",
       "title": "Opening never loses your place",
       "line": "Only turning a page saves a new position.",
@@ -205,7 +223,7 @@
       "src": "assets/feeds.jpg",
       "alt": "The Feeds page: a list of unread articles, each with its site and date",
       "caption": "Demo articles from made-up sites.",
-      "source": "Screenshot of a local instance, 2026-12-17, fictional feeds"
+      "source": "Screenshot of a local instance, 2026-12-26, fictional feeds"
     }
   },
   "steps": [
