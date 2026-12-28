@@ -1,0 +1,13 @@
+# pl2303g
+
+> pl2303g-macos-userspace-driver is an open source, BSD licensed Python driver for Prolific PL2303G USB serial cables on macOS. It talks to the cable through libusb, so it needs no kernel extension, system extension or vendor app.
+
+## Pages
+
+- [PL2303G macOS driver, open source, no system extension](https://pl2303g-macos-userspace-driver.pid1.space/index.md): PL2303G USB serial cables on macOS, with no system driver
+
+## Project
+
+- [Source](https://github.com/pid1/pl2303g-macos-userspace-driver): Open source, BSD 2-Clause
+- [Documentation](https://github.com/pid1/pl2303g-macos-userspace-driver#readme): how to set it up
+- [More projects](https://pid1.space/projects)

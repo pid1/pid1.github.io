@@ -6,7 +6,7 @@
 // app's custom domain: it answers "/" and the landing page's own files, and hands every other
 // request to the app untouched with fetch(request).
 
-const PROJECTS = new Set(["rally", "rxd", "tattoo", "asl-tts-ng", "asterism", "tsundoku", "scram", "reveille", "rx", "onhold"]);
+const PROJECTS = new Set(["rally", "rxd", "tattoo", "asl-tts-ng", "asterism", "tsundoku", "scram", "reveille", "rx", "onhold", "pl2303g-macos-userspace-driver"]);
 const IN_FRONT_OF_APP = new Set(["tsundoku", "scram", "reveille", "rx", "onhold"]);
 
 // Short links on pid1.space to the running apps. (/rx and /reveille are redirect rules on the zone.)
