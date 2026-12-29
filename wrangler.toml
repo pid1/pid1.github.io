@@ -44,6 +44,10 @@ pattern = "asl-tts-ng.pid1.space"
 custom_domain = true
 
 [[routes]]
+pattern = "pl2303g-macos-userspace-driver.pid1.space"
+custom_domain = true
+
+[[routes]]
 pattern = "asterism.pid1.space"
 custom_domain = true
 

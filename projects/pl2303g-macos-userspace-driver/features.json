@@ -1,0 +1,177 @@
+{
+  "schema": "cygnus-project/1",
+  "project": {
+    "slug": "pl2303g-macos-userspace-driver",
+    "name": "pl2303g",
+    "owner": "pid1",
+    "kind": "USB serial driver",
+    "tagline": "PL2303G USB serial cables on macOS, with no system driver",
+    "intro": "An open source driver for Prolific PL2303G USB serial cables on macOS. It is one Python file on libusb, so a cable that shows up with no serial port works without a kernel extension, a system extension or a vendor app.",
+    "status": "early",
+    "status_note": "Tested with one PL2303GC cable at 9600 baud on macOS 27. Other PL2303G chips and settings follow FreeBSD's driver and are untested.",
+    "repo_url": "https://github.com/pid1/pl2303g-macos-userspace-driver",
+    "license": "Open source, BSD 2-Clause",
+    "license_url": "https://opensource.org/license/bsd-2-clause",
+    "free": true,
+    "cost": "Free. It runs on your Mac and uses no service.",
+    "requirements": [
+      "A Mac with Python 3.9 or newer",
+      "libusb, from Homebrew",
+      "A PL2303G cable, such as USB ID 067b:23a3",
+      "Code that can import a Python module in place of a serial port"
+    ],
+    "disclaimer": "An independent project. It is not made or endorsed by Prolific Technology Inc."
+  },
+  "updated": "2026-12-28",
+  "facts": [
+    {
+      "icon": "scale",
+      "text": "BSD 2-Clause"
+    },
+    {
+      "icon": "file-code",
+      "text": "One Python file"
+    },
+    {
+      "icon": "shield-check",
+      "text": "Nothing installed into macOS"
+    }
+  ],
+  "sections": [
+    {
+      "id": "port",
+      "title": "The port"
+    },
+    {
+      "id": "project",
+      "title": "The project"
+    }
+  ],
+  "features": [
+    {
+      "id": "no-system-driver",
+      "title": "No system driver",
+      "line": "Opens the cable over USB from your own program, so there is no kernel extension, system extension or vendor app to approve.",
+      "icon": "shield-check",
+      "section": "port",
+      "size": "headline",
+      "status": "shipped",
+      "exhibit": "probe"
+    },
+    {
+      "id": "pyserial-interface",
+      "title": "Stands in for pyserial",
+      "line": "write, read, in_waiting, flush and close behave like pyserial's Serial, so code written for a serial port can take this object instead.",
+      "icon": "replace",
+      "section": "port",
+      "size": "feature",
+      "status": "shipped"
+    },
+    {
+      "id": "line-settings",
+      "title": "Line settings",
+      "line": "Sets the baud rate, data bits, parity and stop bits when it opens the cable.",
+      "icon": "sliders-horizontal",
+      "section": "port",
+      "size": "detail",
+      "status": "shipped"
+    },
+    {
+      "id": "dtr-rts",
+      "title": "DTR and RTS",
+      "line": "Sets both output lines when it opens, and lets a program change them afterwards.",
+      "icon": "toggle-left",
+      "section": "port",
+      "size": "detail",
+      "status": "shipped"
+    },
+    {
+      "id": "probe-command",
+      "title": "A command to check the cable",
+      "line": "python -m pl2303g finds the cable, opens it and prints the settings the chip reports back.",
+      "icon": "terminal",
+      "section": "project",
+      "size": "feature",
+      "status": "shipped"
+    },
+    {
+      "id": "tests-without-cable",
+      "title": "Tests that need no cable",
+      "line": "The tests run against a fake USB device and check every request the driver sends.",
+      "icon": "test-tube-diagonal",
+      "section": "project",
+      "size": "headline",
+      "status": "shipped",
+      "exhibit": "tests"
+    },
+    {
+      "id": "one-file",
+      "title": "One file to read",
+      "line": "About 230 lines of Python with the license at the top. Copy it next to a script, or install it with pip.",
+      "icon": "file-code",
+      "section": "project",
+      "size": "feature",
+      "status": "shipped"
+    }
+  ],
+  "exhibits": {
+    "probe": {
+      "type": "terminal",
+      "title": "python -m pl2303g",
+      "text": "$ python -m pl2303g\nFound PL2303G cable 067b:23a3\nBulk in 0x83, bulk out 0x02, 64-byte packets\nChip reports 9600 baud, 8N1\nOpened and closed with no system driver.",
+      "source": "Real output from a PL2303GC cable on macOS 27.0.1, 2026-12-28",
+      "caption": "A cable that macOS gave no serial port."
+    },
+    "tests": {
+      "type": "terminal",
+      "title": "python -m unittest",
+      "text": "$ python -m unittest discover -s tests 2>&1 | tail -3\nRan 6 tests in 1.131s\n\nOK",
+      "source": "Real output of the repo's tests, 2026-12-28",
+      "caption": "No cable was plugged in for these."
+    }
+  },
+  "install": {
+    "heading": "Install it",
+    "intro": "Install libusb, then the driver. The last line checks that it can open your cable.",
+    "button": "Install it",
+    "commands": [
+      {
+        "label": "Install",
+        "code": "brew install libusb\npip install git+https://github.com/pid1/pl2303g-macos-userspace-driver"
+      },
+      {
+        "label": "Check the cable",
+        "code": "python -m pl2303g"
+      }
+    ],
+    "after": "Then import pl2303g in your own code where it would open a serial port.",
+    "docs_url": "https://github.com/pid1/pl2303g-macos-userspace-driver#readme",
+    "docs_label": "README"
+  },
+  "limits": [
+    {
+      "title": "It is not a serial port",
+      "line": "Nothing appears in /dev, so programs that ask for a port name, such as screen or minicom, can't use it. Your code has to import it."
+    },
+    {
+      "title": "One tested setup",
+      "line": "A PL2303GC cable, 067b:23a3, at 9600 baud with 8 data bits, no parity and 1 stop bit. The other PL2303G chips are untested."
+    },
+    {
+      "title": "No input lines, flow control or break",
+      "line": "CTS, DSR, DCD and RI are not read, hardware flow control is switched off, and there is no break signal."
+    },
+    {
+      "title": "Reads poll the cable",
+      "line": "That suits request and reply protocols, such as programming a radio. It is not meant for fast streaming."
+    },
+    {
+      "title": "Older PL2303 chips are different",
+      "line": "The HX and TA chips use other requests and are not supported. macOS already has a driver for several of them."
+    }
+  ],
+  "assets": {
+    "mark": "assets/mark.svg",
+    "hero": "assets/hero.svg"
+  }
+}

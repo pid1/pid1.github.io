@@ -104,6 +104,12 @@ Gives your AllStarLink node a voice people want to hear. A drop-in for ASL3's as
 
 asl-tts-ng.pid1.space
 
+### [pl2303g-macos-userspace-driver](https://pl2303g-macos-userspace-driver.pid1.space/)
+
+Makes a Prolific PL2303G USB serial cable work on macOS with nothing installed into the system. Newer cables show up as USB-Serial Controller with no serial port, and the usual fix is a vendor app with a system extension. This is one BSD-licensed Python file on libusb that a program imports in place of a serial port. Early: tested with one PL2303GC cable, programming an AnyTone AT-778UV radio.
+
+pl2303g-macos-userspace-driver.pid1.space
+
 ## Hardware
 
 ### [asterism](https://asterism.pid1.space/)

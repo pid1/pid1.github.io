@@ -1,0 +1,59 @@
+{
+  "slug": "pl2303g-macos-userspace-driver",
+  "host": "pl2303g-macos-userspace-driver.pid1.space",
+  "hero": {"exhibit": "probe"},
+  "schema": {
+    "@type": "SoftwareSourceCode",
+    "programmingLanguage": "Python",
+    "runtimePlatform": "macOS"
+  },
+  "seo": {
+    "title": "PL2303G macOS driver, open source, no system extension",
+    "description": "Open source userspace driver for Prolific PL2303G USB serial cables (PL2303GC, 067b:23a3) on macOS. One Python file on libusb. No kext, no system extension.",
+    "h1": "A PL2303G cable on macOS, with no system driver",
+    "definition": "pl2303g-macos-userspace-driver is an open source, BSD licensed Python driver for Prolific PL2303G USB serial cables on macOS. It talks to the cable through libusb, so it needs no kernel extension, system extension or vendor app.",
+    "queries": [
+      "PL2303G macOS driver",
+      "PL2303GC macOS driver open source",
+      "067b:23a3 macOS",
+      "PL2303 no /dev/cu.usbserial macOS",
+      "PL2303 driver without system extension",
+      "PL2303G userspace driver libusb",
+      "pyusb PL2303 Python",
+      "USB-Serial Controller no serial port Mac",
+      "Prolific PL2303 Serial app alternative"
+    ]
+  },
+  "pillars": [
+    {"icon": "shield-check", "title": "Nothing to approve", "line": "No extension goes into macOS, so there is nothing to allow in System Settings."},
+    {"icon": "eye", "title": "Short enough to read", "line": "One Python file of about 230 lines, under the BSD 2-Clause license."},
+    {"icon": "replace", "title": "Fits serial code", "line": "It has the pyserial methods that most serial programs call."}
+  ],
+  "rows_heading": "What you can check for yourself",
+  "rows_lede": "Both of these are real output.",
+  "headline_order": ["no-system-driver", "tests-without-cable"],
+  "grid_heading": "What it does",
+  "limits_heading": "What it doesn't do",
+  "limits_lede": "It was written to program one radio. Read these before relying on it.",
+  "faq_heading": "Questions",
+  "faq": [
+    {"q": "Why does my PL2303 cable show no serial port on macOS?", "a": "Newer cables use a PL2303G chip, such as the PL2303GC with USB ID 067b:23a3. The serial driver built into macOS 27.0.1 does not list that ID, so the cable appears in System Information as USB-Serial Controller and no /dev/cu.usbserial port is made."},
+    {"q": "How do I know which chip my cable has?", "a": "Open System Information, choose USB, and select USB-Serial Controller. A Vendor ID of 0x067b with a Product ID of 0x23a3, 0x23b3, 0x23c3, 0x23d3, 0x23e3 or 0x23f3 is a PL2303G chip."},
+    {"q": "Does it create a /dev/cu port?", "a": "No. It is a Python module that a program imports. Programs that need a port name, such as screen, minicom or CHIRP's own window, can't use it."},
+    {"q": "Is it a replacement for Prolific's PL2303 Serial app?", "a": "Only for code that can import it. Prolific's app installs a system extension that gives every program a serial port. This driver installs nothing into macOS and serves one program at a time."},
+    {"q": "Can I use it with code written for pyserial?", "a": "Usually, if you can pass in the port object. It has write, read, in_waiting, flush, reset_input_buffer, dtr, rts and close. It has no break signal and does not read CTS or DSR."},
+    {"q": "Does it work on Linux or Windows?", "a": "It is untested there. Linux has had a kernel driver for these chips for years, so there is little reason to use this one."},
+    {"q": "What has it been used for?", "a": "Programming an AnyTone AT-778UV mobile radio through CHIRP's driver. It read and wrote the radio's memory in 810 blocks each way, and the image read back matched what was written."}
+  ],
+  "related": [],
+  "closing": {"heading": "Read it before you run it", "line": "The whole driver is one file on GitHub."},
+  "decisions": {
+    "no-system-driver": {"show": "headline", "why": "It is the reason the project exists and what people search for."},
+    "tests-without-cable": {"show": "headline", "why": "Proof a reader can run without owning the cable."},
+    "pyserial-interface": {"show": "grid", "why": "It decides whether the driver fits someone's code."},
+    "probe-command": {"show": "grid", "why": "The first thing to run after installing."},
+    "one-file": {"show": "grid", "why": "Being able to read all of it is the answer to distrust of drivers."},
+    "line-settings": {"show": "list", "why": "Expected of any serial driver, but worth confirming."},
+    "dtr-rts": {"show": "list", "why": "Some cables and radios need these lines set."}
+  }
+}
