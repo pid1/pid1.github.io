@@ -1,7 +1,7 @@
 ---
 title: "Hot Rodryk: Free Racing Game for Kids, No Ads or Purchases"
 url: https://hotrodryk.pid1.space/
-description: "A free racing game for young kids that plays in the browser. The car drives itself. Monster trucks, dinosaurs and big jumps, with no ads or purchases."
+description: "A free racing game for young kids that plays in the browser. The car drives itself. Police chases, monster trucks and dinosaurs, with no ads or purchases."
 ---
 
 # Drive between a T. rex's legs. Nobody asks for your credit card.
@@ -17,11 +17,14 @@ New. It has been played on iPhone, Mac and Linux. Windows and real Android phone
 ## Press GO and hold on
 
 - **Press GO and it drives itself**: Steering is optional. So is reading. The big flame button makes everything faster, and that is all a small racer needs to know.
+- **Be the police, or the getaway car**: Bump the bad guys, who carry their money on the roof. Or be the outlaw and send the police cars flying. Nobody gets arrested and nobody gets hurt.
 - **Flames that match your paint**: Green car, green fire. Pink car, pink fire. Drive through the blue nitrous bottles to fill the boost.
-- **Every car, from the start**: Hypercars, hot rods, rally cars and monster trucks. Pick a kind, then a car. All original, in every color, with nothing to unlock.
+- **Every car, from the start**: Hypercars, hot rods, rally cars, monster trucks and rescue vehicles. Pick a kind, then a car. All original, in every color, with nothing to unlock.
 
 ## On the track
 
+- **Police, fire and ambulance**: Three rescue vehicles, and a police version of every other car. Lights and sirens go on and off.
+- **A spin that clears the road**: Tap left or right twice to whirl around and knock everyone away.
 - **The player always wins**: On until a grown-up says otherwise.
 - **Jumps, flips and barrel rolls**: Bumped rivals tumble away and carry on racing.
 - **A T. rex you drive under**: Straight between the legs. It doesn't mind.
@@ -35,7 +38,7 @@ New. It has been played on iPhone, Mac and Linux. Windows and real Android phone
 - **It collects nothing**: No accounts, no tracking, and nothing sent to anyone. The name, settings and fastest times stay on the device.
 - **Grown-up settings**: Turn off self-driving or always-wins when your racer is ready. Mute the music. Lower the picture quality.
 - **Upright or sideways**: Phones and tablets work either way, with big buttons for small fingers.
-- **A copy for the plane**: Build it, and the whole game is one file that needs no internet.
+- **A copy for the plane**: The whole game is one file you can download from GitHub. It needs no internet.
 
 ## The tracks
 
@@ -102,7 +105,7 @@ Yes. There is nothing to buy, there are no ads, and there is no paid version. Th
 
 ### What age is it for?
 
-It was made for kids who can't read yet. The car steers itself and the player wins by default. For an older kid, a grown-up can turn both off.
+It was made for kids who can't read yet. The car steers itself and the player wins by default. For an older kid, one button on the menu hands over the wheel and makes losing possible.
 
 ### Does it collect anything about my child?
 
@@ -114,7 +117,7 @@ Yes. Open the gear in the garage and type a name. It appears on the logo and on 
 
 ### Does it work offline?
 
-The hosted game needs a connection to load. Build it from the source and you get one file that plays without the internet.
+The hosted game needs a connection to load. For the plane, download the single file from the latest release on GitHub, and it plays without the internet.
 
 ### Which devices work?
 
@@ -122,7 +125,7 @@ Phones, tablets and computers with a WebGL 2 browser. It has been played on iPho
 
 ### Is anything in it scary?
 
-There are big dinosaurs and a flying dragon made of lanterns. None of them chase or hurt anyone, and bumped cars tumble away and keep racing.
+There are big dinosaurs, a flying dragon made of lanterns and some cheerful police chases. Nobody gets hurt or arrested. There are no weapons, and bumped cars tumble away and keep going.
 
 ### Was it made with AI?
 
