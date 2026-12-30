@@ -1,0 +1,252 @@
+{
+ "slug": "hotrodryk",
+ "host": "hotrodryk.pid1.space",
+ "host_note": "The game runs at hotrodryk-app.pid1.space.",
+ "hero": {
+  "exhibit": "hero",
+  "logo": "assets/logo.svg"
+ },
+ "entity": "#game",
+ "schema": {
+  "@type": [
+   "VideoGame",
+   "WebApplication"
+  ],
+  "genre": "Racing",
+  "gamePlatform": "Web browser",
+  "applicationCategory": "GameApplication",
+  "operatingSystem": "Any",
+  "browserRequirements": "Requires WebGL 2",
+  "playMode": "SinglePlayer",
+  "image": "https://hotrodryk.pid1.space/share.png",
+  "offers": {
+   "@type": "Offer",
+   "price": "0",
+   "priceCurrency": "USD"
+  }
+ },
+ "seo": {
+  "title": "Hot Rodryk: Free Racing Game for Kids, No Ads or Purchases",
+  "description": "A free racing game for young kids that plays in the browser. The car drives itself. Monster trucks, dinosaurs and big jumps, with no ads or purchases.",
+  "h1": "Drive between a T. rex's legs. Nobody asks for your credit card.",
+  "definition": "Hot Rodryk is a free arcade racing game for young children that runs in the browser. The car drives itself, and there are no ads, purchases, accounts or tracking.",
+  "queries": [
+   "racing game for kids no ads",
+   "free car game for toddlers",
+   "car game for preschoolers no in-app purchases",
+   "browser racing game for kids",
+   "kids games without ads or purchases",
+   "monster truck game for kids free",
+   "dinosaur racing game for kids",
+   "offline racing game for kids",
+   "open source racing game browser",
+   "vibe coded game for kids"
+  ]
+ },
+ "gallery": [
+  "dragon",
+  "sausage",
+  "jaguar",
+  "space",
+  "arches",
+  "ufo"
+ ],
+ "rows_heading": "Press GO and hold on",
+ "rows_lede": "Made for kids who are too small to read and too fast to wait.",
+ "headline_order": [
+  "self-driving",
+  "flames",
+  "cars"
+ ],
+ "tiles": {
+  "heading": "The tracks",
+  "lede": "Each one has something to shout about.",
+  "items": [
+   {
+    "exhibit": "track-coast",
+    "title": "Sunbolt Coast",
+    "line": "Palm trees, sea cliffs and one very big splash."
+   },
+   {
+    "exhibit": "track-neon",
+    "title": "Lantern Harbour",
+    "line": "Neon rain, a river of lights and a flying lantern dragon."
+   },
+   {
+    "exhibit": "track-canyon",
+    "title": "Dino Lava Leap",
+    "line": "Volcanoes, stone arches, dinosaurs, and rivers of lava to jump."
+   },
+   {
+    "exhibit": "track-muertos",
+    "title": "Marigold Night",
+    "line": "Glowing flowers, sugar skulls and a flying spirit jaguar."
+   },
+   {
+    "exhibit": "track-west",
+    "title": "Thunder Gulch",
+    "line": "Race the steam train, spot the bandits, watch the sky."
+   },
+   {
+    "exhibit": "track-space",
+    "title": "Star Station",
+    "line": "Rockets, robots and a race above the world."
+   },
+   {
+    "exhibit": "track-reef",
+    "title": "Undersea City",
+    "line": "Splash into the city under the sea."
+   },
+   {
+    "exhibit": "track-snow",
+    "title": "Snowy Peak",
+    "line": "Race the avalanche under the northern lights."
+   },
+   {
+    "exhibit": "track-site",
+    "title": "Construction Site",
+    "line": "Diggers, a wrecking ball and the biggest jump of all."
+   },
+   {
+    "exhibit": "track-stadium",
+    "title": "Monster Stadium",
+    "line": "Crushed cars, giant trucks and a roaring crowd."
+   },
+   {
+    "exhibit": "track-germany",
+    "title": "Wurst Case Scenario",
+    "line": "Pretzels, polka and a very, very long dachshund."
+   },
+   {
+    "exhibit": "track-america",
+    "title": "Star-Spangled Speedway",
+    "line": "Presidents in sunglasses, a rocket launch and a very big pie."
+   }
+  ]
+ },
+ "grid_heading": "What's in it",
+ "note": {
+  "heading": "Loud engines, quiet software",
+  "text": [
+   "The free racing games kids love tend to be full of ads, up-sells, coins and streaks. That noise costs the most in things children touch.",
+   "Hot Rodryk leaves it all out. It was vibe-coded with AI by a dad for his kid, on a simple idea: if the market does not provide it, build it."
+  ],
+  "link": {
+   "label": "Read about quiet software",
+   "url": "https://github.com/pid1/kunnandi/blob/main/articles/quiet_software.md"
+  }
+ },
+ "limits_lede": "It's a small, silly game. Here is what it isn't.",
+ "faq": [
+  {
+   "q": "Is it really free?",
+   "a": "Yes. There is nothing to buy, there are no ads, and there is no paid version. The code is open source."
+  },
+  {
+   "q": "What age is it for?",
+   "a": "It was made for kids who can't read yet. The car steers itself and the player wins by default. For an older kid, a grown-up can turn both off."
+  },
+  {
+   "q": "Does it collect anything about my child?",
+   "a": "No. The game sends nothing to anyone, and there are no accounts, cookies or analytics. The name, settings and fastest times stay in the browser on that device."
+  },
+  {
+   "q": "Can I change the name in the logo?",
+   "a": "Yes. Open the gear in the garage and type a name. It appears on the logo and on signs around the tracks, and it stays on that device."
+  },
+  {
+   "q": "Does it work offline?",
+   "a": "The hosted game needs a connection to load. Build it from the source and you get one file that plays without the internet."
+  },
+  {
+   "q": "Which devices work?",
+   "a": "Phones, tablets and computers with a WebGL 2 browser. It has been played on iPhone, Mac and Linux. Windows and Android phones haven't been tried yet."
+  },
+  {
+   "q": "Is anything in it scary?",
+   "a": "There are big dinosaurs and a flying dragon made of lanterns. None of them chase or hurt anyone, and bumped cars tumble away and keep racing."
+  },
+  {
+   "q": "Was it made with AI?",
+   "a": "Yes, it was vibe-coded with AI. The models, music and sounds are made by the game's own code."
+  }
+ ],
+ "related": [],
+ "cta": [
+  "Play",
+  "https://hotrodryk-app.pid1.space/"
+ ],
+ "footer_links": [
+  {
+   "label": "Privacy",
+   "url": "https://hotrodryk-app.pid1.space/privacy"
+  }
+ ],
+ "closing": {
+  "heading": "That's everything. Go race.",
+  "line": "Or go make the garbage truck level. Someone should.",
+  "button": false
+ },
+ "decisions": {
+  "self-driving": {
+   "show": "headline",
+   "why": "The reason a small child can play it."
+  },
+  "flames": {
+   "show": "headline",
+   "why": "What it looks like at its best."
+  },
+  "cars": {
+   "show": "headline",
+   "why": "The first thing a kid asks about."
+  },
+  "tracks": {
+   "show": "skip",
+   "why": "The track photos show this."
+  },
+  "always-wins": {
+   "show": "grid",
+   "why": "Parents ask, and it can be changed."
+  },
+  "jumps": {
+   "show": "grid",
+   "why": "The fun of it."
+  },
+  "rex": {
+   "show": "grid",
+   "why": "A search term, and the best moment."
+  },
+  "ufo": {
+   "show": "grid",
+   "why": "The easter egg people repeat."
+  },
+  "name": {
+   "show": "grid",
+   "why": "Makes it personal."
+  },
+  "no-shop": {
+   "show": "grid",
+   "why": "The reason it exists."
+  },
+  "no-streaks": {
+   "show": "grid",
+   "why": "The reason it exists."
+  },
+  "private": {
+   "show": "grid",
+   "why": "The first thing a careful parent checks."
+  },
+  "gear": {
+   "show": "grid",
+   "why": "It grows with the child."
+  },
+  "upright": {
+   "show": "grid",
+   "why": "Phones are the main device."
+  },
+  "offline": {
+   "show": "grid",
+   "why": "Useful for travel."
+  }
+ }
+}

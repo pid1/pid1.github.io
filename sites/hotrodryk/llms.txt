@@ -1,0 +1,14 @@
+# Hot Rodryk
+
+> Hot Rodryk is a free arcade racing game for young children that runs in the browser. The car drives itself, and there are no ads, purchases, accounts or tracking.
+
+## Pages
+
+- [Hot Rodryk: Free Racing Game for Kids, No Ads or Purchases](https://hotrodryk.pid1.space/index.md): a free racing game for kids, with no ads or shop
+
+## Project
+
+- [Source](https://github.com/pid1/hotrodryk): Open source, BSD 3-Clause
+- [Documentation](https://github.com/pid1/hotrodryk#make-it-yours): how to set it up
+- [Hot Rodryk](https://hotrodryk-app.pid1.space/): the live service
+- [More projects](https://pid1.space/projects)

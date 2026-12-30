@@ -1,0 +1,136 @@
+---
+title: "Hot Rodryk: Free Racing Game for Kids, No Ads or Purchases"
+url: https://hotrodryk.pid1.space/
+description: "A free racing game for young kids that plays in the browser. The car drives itself. Monster trucks, dinosaurs and big jumps, with no ads or purchases."
+---
+
+# Drive between a T. rex's legs. Nobody asks for your credit card.
+
+Pick a car. Paint it any color. Press GO. The car steers itself, the ramps are enormous, and somewhere around the next bend there's a volcano, a dragon made of lanterns, or a pretzel the size of a house.
+
+- Nothing to buy
+- No ads or tracking
+- Phone, tablet or computer
+
+New. It has been played on iPhone, Mac and Linux. Windows and real Android phones haven't been tried yet.
+
+## Press GO and hold on
+
+- **Press GO and it drives itself**: Steering is optional. So is reading. The big flame button makes everything faster, and that is all a small racer needs to know.
+- **Flames that match your paint**: Green car, green fire. Pink car, pink fire. Drive through the blue nitrous bottles to fill the boost.
+- **Every car, from the start**: Hypercars, hot rods, rally cars and monster trucks. Pick a kind, then a car. All original, in every color, with nothing to unlock.
+
+## On the track
+
+- **The player always wins**: On until a grown-up says otherwise.
+- **Jumps, flips and barrel rolls**: Bumped rivals tumble away and carry on racing.
+- **A T. rex you drive under**: Straight between the legs. It doesn't mind.
+- **A UFO borrowing a cow**: Off to one side in the Old West. Nobody there has noticed.
+- **Your name on the logo**: Set a name behind the gear, and it goes on the logo and on signs around the tracks. It stays on the device.
+
+## For grown-ups
+
+- **Nothing to buy**: No shop, no coins, no unlocks and no ads.
+- **When it's over, it's over**: No daily rewards, streaks or notifications.
+- **It collects nothing**: No accounts, no tracking, and nothing sent to anyone. The name, settings and fastest times stay on the device.
+- **Grown-up settings**: Turn off self-driving or always-wins when your racer is ready. Mute the music. Lower the picture quality.
+- **Upright or sideways**: Phones and tablets work either way, with big buttons for small fingers.
+- **A copy for the plane**: Build it, and the whole game is one file that needs no internet.
+
+## The tracks
+
+- **Sunbolt Coast**: Palm trees, sea cliffs and one very big splash.
+- **Lantern Harbour**: Neon rain, a river of lights and a flying lantern dragon.
+- **Dino Lava Leap**: Volcanoes, stone arches, dinosaurs, and rivers of lava to jump.
+- **Marigold Night**: Glowing flowers, sugar skulls and a flying spirit jaguar.
+- **Thunder Gulch**: Race the steam train, spot the bandits, watch the sky.
+- **Star Station**: Rockets, robots and a race above the world.
+- **Undersea City**: Splash into the city under the sea.
+- **Snowy Peak**: Race the avalanche under the northern lights.
+- **Construction Site**: Diggers, a wrecking ball and the biggest jump of all.
+- **Monster Stadium**: Crushed cars, giant trucks and a roaring crowd.
+- **Wurst Case Scenario**: Pretzels, polka and a very, very long dachshund.
+- **Star-Spangled Speedway**: Presidents in sunglasses, a rocket launch and a very big pie.
+
+## Loud engines, quiet software
+
+The free racing games kids love tend to be full of ads, up-sells, coins and streaks. That noise costs the most in things children touch.
+
+Hot Rodryk leaves it all out. It was vibe-coded with AI by a dad for his kid, on a simple idea: if the market does not provide it, build it.
+
+[Read about quiet software](https://github.com/pid1/kunnandi/blob/main/articles/quiet_software.md)
+
+## Good to know first
+
+- **One player**: There is no online play and no split screen.
+- **Older phones may stutter**: The game lowers its picture quality by itself, but some graphics chips still won't keep up.
+- **No saves to carry over**: The chosen car and fastest times stay in one browser on one device.
+- **It isn't a simulator**: The car drives itself and the player wins, unless a grown-up changes that.
+
+## Make it yours
+
+Every kid has different opinions about dinosaurs. Fork the game, put a name on the logo, add a track or a car, and build the one your kid needs. Ideas and pull requests are welcome.
+
+What you need:
+
+- A current Node.js, to run and change the game on your computer
+- Or an AI coding tool, pointed at `AGENTS.md`
+
+What it costs: Nothing. The game has nothing to buy, and the code is free to use and change.
+
+Get the game running:
+
+```
+git clone https://github.com/pid1/hotrodryk && cd hotrodryk
+npm install
+npm start
+```
+
+Pack it into one offline file:
+
+```
+npm run build
+```
+
+Edit a file, refresh, and it has changed. Adding a track is explained step by step in the [README](https://github.com/pid1/hotrodryk#make-it-yours).
+
+## Questions people ask
+
+### Is it really free?
+
+Yes. There is nothing to buy, there are no ads, and there is no paid version. The code is open source.
+
+### What age is it for?
+
+It was made for kids who can't read yet. The car steers itself and the player wins by default. For an older kid, a grown-up can turn both off.
+
+### Does it collect anything about my child?
+
+No. The game sends nothing to anyone, and there are no accounts, cookies or analytics. The name, settings and fastest times stay in the browser on that device.
+
+### Can I change the name in the logo?
+
+Yes. Open the gear in the garage and type a name. It appears on the logo and on signs around the tracks, and it stays on that device.
+
+### Does it work offline?
+
+The hosted game needs a connection to load. Build it from the source and you get one file that plays without the internet.
+
+### Which devices work?
+
+Phones, tablets and computers with a WebGL 2 browser. It has been played on iPhone, Mac and Linux. Windows and Android phones haven't been tried yet.
+
+### Is anything in it scary?
+
+There are big dinosaurs and a flying dragon made of lanterns. None of them chase or hurt anyone, and bumped cars tumble away and keep racing.
+
+### Was it made with AI?
+
+Yes, it was vibe-coded with AI. The models, music and sounds are made by the game's own code.
+
+## Links
+
+- [Source](https://github.com/pid1/hotrodryk)
+- [Hot Rodryk](https://hotrodryk-app.pid1.space/)
+- [Support my work](https://ko-fi.com/pid1)
+- Made by [Jonathan Roemer](https://pid1.space/). Open source, BSD 3-Clause.

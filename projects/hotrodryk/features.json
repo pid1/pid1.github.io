@@ -1,0 +1,357 @@
+{
+ "schema": "cygnus-project/1",
+ "project": {
+  "slug": "hotrodryk",
+  "name": "Hot Rodryk",
+  "owner": "pid1",
+  "kind": "Browser game",
+  "tagline": "a free racing game for kids, with no ads or shop",
+  "free": true,
+  "intro": "Pick a car. Paint it any color. Press GO. The car steers itself, the ramps are enormous, and somewhere around the next bend there's a volcano, a dragon made of lanterns, or a pretzel the size of a house.",
+  "status": "early",
+  "status_note": "New. It has been played on iPhone, Mac and Linux. Windows and real Android phones haven't been tried yet.",
+  "live_url": "https://hotrodryk-app.pid1.space/",
+  "repo_url": "https://github.com/pid1/hotrodryk",
+  "license": "Open source, BSD 3-Clause",
+  "license_url": "https://opensource.org/license/bsd-3-clause",
+  "cost": "Nothing. The game has nothing to buy, and the code is free to use and change.",
+  "requirements": [
+   "A current Node.js, to run and change the game on your computer",
+   "Or an AI coding tool, pointed at `AGENTS.md`"
+  ]
+ },
+ "updated": "2026-12-30",
+ "facts": [
+  {
+   "icon": "coins",
+   "text": "Nothing to buy"
+  },
+  {
+   "icon": "ban",
+   "text": "No ads or tracking"
+  },
+  {
+   "icon": "smartphone",
+   "text": "Phone, tablet or computer"
+  }
+ ],
+ "sections": [
+  {
+   "id": "play",
+   "title": "On the track"
+  },
+  {
+   "id": "parents",
+   "title": "For grown-ups"
+  }
+ ],
+ "features": [
+  {
+   "id": "self-driving",
+   "title": "Press GO and it drives itself",
+   "line": "Steering is optional. So is reading. The big flame button makes everything faster, and that is all a small racer needs to know.",
+   "icon": "play",
+   "section": "play",
+   "size": "headline",
+   "status": "shipped",
+   "exhibit": "garage"
+  },
+  {
+   "id": "flames",
+   "title": "Flames that match your paint",
+   "line": "Green car, green fire. Pink car, pink fire. Drive through the blue nitrous bottles to fill the boost.",
+   "icon": "flask-conical",
+   "section": "play",
+   "size": "headline",
+   "status": "shipped",
+   "exhibit": "space"
+  },
+  {
+   "id": "cars",
+   "title": "Every car, from the start",
+   "line": "Hypercars, hot rods, rally cars and monster trucks. Pick a kind, then a car. All original, in every color, with nothing to unlock.",
+   "icon": "wrench",
+   "section": "play",
+   "size": "headline",
+   "status": "shipped",
+   "exhibit": "cars"
+  },
+  {
+   "id": "tracks",
+   "title": "A place for every mood",
+   "line": "Dinosaurs, neon, marigolds, a steam train, outer space, an undersea city, a monster truck stadium and a very silly Germany.",
+   "icon": "map",
+   "section": "play",
+   "size": "feature",
+   "status": "shipped"
+  },
+  {
+   "id": "always-wins",
+   "title": "The player always wins",
+   "line": "On until a grown-up says otherwise.",
+   "icon": "trophy",
+   "section": "play",
+   "size": "feature",
+   "status": "shipped"
+  },
+  {
+   "id": "jumps",
+   "title": "Jumps, flips and barrel rolls",
+   "line": "Bumped rivals tumble away and carry on racing.",
+   "icon": "activity",
+   "section": "play",
+   "size": "feature",
+   "status": "shipped"
+  },
+  {
+   "id": "rex",
+   "title": "A T. rex you drive under",
+   "line": "Straight between the legs. It doesn't mind.",
+   "icon": "drumstick",
+   "section": "play",
+   "size": "feature",
+   "status": "shipped"
+  },
+  {
+   "id": "ufo",
+   "title": "A UFO borrowing a cow",
+   "line": "Off to one side in the Old West. Nobody there has noticed.",
+   "icon": "radar",
+   "section": "play",
+   "size": "feature",
+   "status": "shipped"
+  },
+  {
+   "id": "name",
+   "title": "Your name on the logo",
+   "line": "Set a name behind the gear, and it goes on the logo and on signs around the tracks. It stays on the device.",
+   "icon": "tag",
+   "section": "play",
+   "size": "feature",
+   "status": "shipped"
+  },
+  {
+   "id": "no-shop",
+   "title": "Nothing to buy",
+   "line": "No shop, no coins, no unlocks and no ads.",
+   "icon": "coins",
+   "section": "parents",
+   "size": "feature",
+   "status": "shipped"
+  },
+  {
+   "id": "no-streaks",
+   "title": "When it's over, it's over",
+   "line": "No daily rewards, streaks or notifications.",
+   "icon": "bell-off",
+   "section": "parents",
+   "size": "feature",
+   "status": "shipped"
+  },
+  {
+   "id": "private",
+   "title": "It collects nothing",
+   "line": "No accounts, no tracking, and nothing sent to anyone. The name, settings and fastest times stay on the device.",
+   "icon": "lock-keyhole",
+   "section": "parents",
+   "size": "feature",
+   "status": "shipped"
+  },
+  {
+   "id": "gear",
+   "title": "Grown-up settings",
+   "line": "Turn off self-driving or always-wins when your racer is ready. Mute the music. Lower the picture quality.",
+   "icon": "sliders-horizontal",
+   "section": "parents",
+   "size": "feature",
+   "status": "shipped"
+  },
+  {
+   "id": "upright",
+   "title": "Upright or sideways",
+   "line": "Phones and tablets work either way, with big buttons for small fingers.",
+   "icon": "smartphone",
+   "section": "parents",
+   "size": "feature",
+   "status": "shipped"
+  },
+  {
+   "id": "offline",
+   "title": "A copy for the plane",
+   "line": "Build it, and the whole game is one file that needs no internet.",
+   "icon": "wifi-off",
+   "section": "parents",
+   "size": "feature",
+   "status": "shipped"
+  }
+ ],
+ "exhibits": {
+  "hero": {
+   "type": "image",
+   "src": "assets/hero.jpg",
+   "alt": "A green monster truck with flames shooting from its stacks races toward an erupting volcano",
+   "source": "Screenshot of the running game, tools/press.mjs, 2026-12-30"
+  },
+  "garage": {
+   "type": "image",
+   "src": "assets/garage.jpg",
+   "alt": "The garage: an orange car, a row of paint colors, track photos and a big GO button",
+   "source": "Screenshot of the running game, tools/press.mjs, 2026-12-30"
+  },
+  "dragon": {
+   "type": "image",
+   "src": "assets/dragon.jpg",
+   "alt": "An orange car racing under a glowing lantern dragon in a neon city",
+   "source": "Screenshot of the running game, tools/press.mjs, 2026-12-30"
+  },
+  "sausage": {
+   "type": "image",
+   "src": "assets/sausage.jpg",
+   "alt": "A red truck racing under giant ketchup and mustard bottles",
+   "source": "Screenshot of the running game, tools/press.mjs, 2026-12-30"
+  },
+  "jaguar": {
+   "type": "image",
+   "src": "assets/jaguar.jpg",
+   "alt": "A purple hot rod under a flying spirit jaguar, between fields of marigolds",
+   "source": "Screenshot of the running game, tools/press.mjs, 2026-12-30"
+  },
+  "space": {
+   "type": "image",
+   "src": "assets/space.jpg",
+   "alt": "A pink race car on a space station above a planet",
+   "source": "Screenshot of the running game, tools/press.mjs, 2026-12-30"
+  },
+  "arches": {
+   "type": "image",
+   "src": "assets/arches.jpg",
+   "alt": "A green monster truck heading for red rock arches",
+   "source": "Screenshot of the running game, tools/press.mjs, 2026-12-30"
+  },
+  "ufo": {
+   "type": "image",
+   "src": "assets/ufo.jpg",
+   "alt": "A blue hot rod on a dirt road while a flying saucer borrows a cow",
+   "source": "Screenshot of the running game, tools/press.mjs, 2026-12-30"
+  },
+  "cars": {
+   "type": "image",
+   "src": "assets/cars.jpg",
+   "alt": "The garage lineup: two hypercars, a hot rod, a muscle car with a chrome grin, a rally car, an off-roader, and three monster trucks shaped like a dinosaur, a woolly mammoth and a crab",
+   "source": "Screenshot of the running game, tools/press.mjs, 2026-12-30"
+  },
+  "track-coast": {
+   "type": "image",
+   "src": "assets/track-coast.jpg",
+   "alt": "A red rally car flying over a sea bridge beside a leaping whale",
+   "source": "Photo taken in the game, tools/cards.mjs, 2026-12-30"
+  },
+  "track-neon": {
+   "type": "image",
+   "src": "assets/track-neon.jpg",
+   "alt": "A teal race car on a wet neon waterfront at night",
+   "source": "Photo taken in the game, tools/cards.mjs, 2026-12-30"
+  },
+  "track-canyon": {
+   "type": "image",
+   "src": "assets/track-canyon.jpg",
+   "alt": "A yellow truck racing toward a giant T. rex among red rocks",
+   "source": "Photo taken in the game, tools/cards.mjs, 2026-12-30"
+  },
+  "track-muertos": {
+   "type": "image",
+   "src": "assets/track-muertos.jpg",
+   "alt": "A pink race car in a candlelit street under paper banners",
+   "source": "Photo taken in the game, tools/cards.mjs, 2026-12-30"
+  },
+  "track-west": {
+   "type": "image",
+   "src": "assets/track-west.jpg",
+   "alt": "A red muscle car racing a steam train across a prairie",
+   "source": "Photo taken in the game, tools/cards.mjs, 2026-12-30"
+  },
+  "track-space": {
+   "type": "image",
+   "src": "assets/track-space.jpg",
+   "alt": "A green car on a glowing space station track above a planet",
+   "source": "Photo taken in the game, tools/cards.mjs, 2026-12-30"
+  },
+  "track-germany": {
+   "type": "image",
+   "src": "assets/track-germany.jpg",
+   "alt": "A blue car driving under a pretzel the size of a house",
+   "source": "Photo taken in the game, tools/cards.mjs, 2026-12-30"
+  },
+  "track-reef": {
+   "type": "image",
+   "src": "assets/track-reef.jpg",
+   "alt": "A coral car on the sea floor, driving toward a giant smiling octopus",
+   "source": "Photo taken in the game, tools/cards.mjs, 2026-12-30"
+  },
+  "track-snow": {
+   "type": "image",
+   "src": "assets/track-snow.jpg",
+   "alt": "An orange car in a snowy village street under the northern lights",
+   "source": "Photo taken in the game, tools/cards.mjs, 2026-12-30"
+  },
+  "track-site": {
+   "type": "image",
+   "src": "assets/track-site.jpg",
+   "alt": "A blue car racing past a crane as a wrecking ball smashes a wall",
+   "source": "Photo taken in the game, tools/cards.mjs, 2026-12-30"
+  },
+  "track-stadium": {
+   "type": "image",
+   "src": "assets/track-stadium.jpg",
+   "alt": "A blue monster truck crushing cars in a packed stadium",
+   "source": "Photo taken in the game, tools/cards.mjs, 2026-12-30"
+  },
+  "track-america": {
+   "type": "image",
+   "src": "assets/track-america.jpg",
+   "alt": "A blue car racing toward four giant stone presidents in sunglasses",
+   "source": "Photo taken in the game, tools/cards.mjs, 2026-12-30"
+  }
+ },
+ "limits": [
+  {
+   "title": "One player",
+   "line": "There is no online play and no split screen."
+  },
+  {
+   "title": "Older phones may stutter",
+   "line": "The game lowers its picture quality by itself, but some graphics chips still won't keep up."
+  },
+  {
+   "title": "No saves to carry over",
+   "line": "The chosen car and fastest times stay in one browser on one device."
+  },
+  {
+   "title": "It isn't a simulator",
+   "line": "The car drives itself and the player wins, unless a grown-up changes that."
+  }
+ ],
+ "install": {
+  "heading": "Make it yours",
+  "nav": "Make it yours",
+  "intro": "Every kid has different opinions about dinosaurs. Fork the game, put a name on the logo, add a track or a car, and build the one your kid needs. Ideas and pull requests are welcome.",
+  "button": "Make it yours",
+  "commands": [
+   {
+    "label": "Get the game running",
+    "code": "git clone https://github.com/pid1/hotrodryk && cd hotrodryk\nnpm install\nnpm start"
+   },
+   {
+    "label": "Pack it into one offline file",
+    "code": "npm run build"
+   }
+  ],
+  "after": "Edit a file, refresh, and it has changed. Adding a track is explained step by step in the",
+  "docs_url": "https://github.com/pid1/hotrodryk#make-it-yours",
+  "docs_label": "README"
+ },
+ "assets": {
+  "mark": "assets/mark.svg",
+  "hero": "assets/hero.svg"
+ }
+}
