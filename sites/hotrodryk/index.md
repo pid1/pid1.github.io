@@ -18,12 +18,14 @@ New. It has been played on iPhone, Mac and Linux. Windows and real Android phone
 
 - **Press GO and it drives itself**: Steering is optional. So is reading. The big fire bottle makes everything faster, and that is all a small racer needs to know.
 - **Be the police, or the getaway car**: Bump the bad guys, who carry their money on the roof. Or be the outlaw and send the police cars flying. Nobody gets arrested and nobody gets hurt.
-- **Two players, one keyboard**: Split screen on a computer, on the same team, in all three games. One of you takes W, A, S and D, the other the arrow keys.
-- **Flames that match your paint**: Green car, green fire. Pink car, pink fire. Blue nitrous bottles, crashes and tricks all fill the boost.
+- **Put out every fire**: Drive the fire truck and hose down burning noodle stands, barbecues and a robot cook. Nobody is in danger, and every fire ends in flowers and confetti.
+- **Two players, one keyboard**: On a computer, on the same team, in all four games. One of you takes W, A, S and D, the other the arrow keys.
 - **Every car, from the start**: Hypercars, hot rods, rally cars, monster trucks and rescue vehicles. Pick a kind, then a car. All original, in every color, with nothing to unlock.
 
 ## On the track
 
+- **Flames that match your paint**: Green car, green fire. Pink car, pink fire. Blue nitrous bottles, crashes and tricks all fill the boost.
+- **One car, two jobs**: One of you drives, the other works the hose, or fires a suction cup that reels in the bad guys.
 - **Police, fire and ambulance**: Three rescue vehicles, and a police version of every other car. Lights and sirens go on and off.
 - **A spin that clears the road**: Tap left or right twice to whirl around and knock everyone away.
 - **The player always wins**: On until a grown-up says otherwise.
@@ -122,7 +124,7 @@ The hosted game needs a connection to load. For the plane, download the single f
 
 ### Can two people play together?
 
-Yes, on a computer with one keyboard. Pick the two-car button on the menu: one player uses W, A, S and D, the other uses the arrow keys. They are on the same team, so they win together. There is no online play.
+Yes, on a computer with one keyboard. Pick the two-car button on the menu: one player uses W, A, S and D, the other uses the arrow keys. They are on the same team, so they win together. In the fire and police games they can also share one car, with one driving and the other working the hose or the grabber. There is no online play.
 
 ### Which devices work?
 
@@ -130,7 +132,7 @@ Phones, tablets and computers with a WebGL 2 browser. It has been played on iPho
 
 ### Is anything in it scary?
 
-There are big dinosaurs, a flying dragon made of lanterns and some cheerful police chases. Nobody gets hurt or arrested. There are no weapons, and bumped cars tumble away and keep going.
+There are big dinosaurs, a flying dragon made of lanterns and some cheerful police chases. Nobody gets hurt or arrested. The fires are cartoon ones on things like snack stands, nobody is in danger, and each ends in flowers. There are no weapons, and bumped cars tumble away and keep going.
 
 ### Was it made with AI?
 

@@ -87,14 +87,33 @@
    "exhibit": "chase"
   },
   {
+   "id": "fire",
+   "title": "Put out every fire",
+   "line": "Drive the fire truck and hose down burning noodle stands, barbecues and a robot cook. Nobody is in danger, and every fire ends in flowers and confetti.",
+   "icon": "life-buoy",
+   "section": "play",
+   "size": "headline",
+   "status": "shipped",
+   "exhibit": "fire"
+  },
+  {
    "id": "two-players",
    "title": "Two players, one keyboard",
-   "line": "Split screen on a computer, on the same team, in all three games. One of you takes W, A, S and D, the other the arrow keys.",
+   "line": "On a computer, on the same team, in all four games. One of you takes W, A, S and D, the other the arrow keys.",
    "icon": "users",
    "section": "play",
    "size": "headline",
    "status": "shipped",
    "exhibit": "two"
+  },
+  {
+   "id": "one-car-two-jobs",
+   "title": "One car, two jobs",
+   "line": "One of you drives, the other works the hose, or fires a suction cup that reels in the bad guys.",
+   "icon": "magnet",
+   "section": "play",
+   "size": "feature",
+   "status": "shipped"
   },
   {
    "id": "rescue",
@@ -242,7 +261,7 @@
   "garage": {
    "type": "image",
    "src": "assets/garage.jpg",
-   "alt": "The garage: an orange car, buttons for the three games, track photos and a big GO button",
+   "alt": "The garage: an orange car, buttons for the four games, track photos and a big GO button",
    "source": "Screenshot of the running game, tools/press.mjs, 2026-12-30"
   },
   "dragon": {
@@ -369,6 +388,12 @@
    "type": "image",
    "src": "assets/two.jpg",
    "alt": "Split screen: a red race car on the left half and a green monster truck on the right half, on the same sunny coast road",
+   "source": "Screenshot of the running game, tools/press.mjs, 2026-12-30"
+  },
+  "fire": {
+   "type": "image",
+   "src": "assets/fire.jpg",
+   "alt": "A red fire truck sprays a jet of water at a burning snack stand beside a giant pretzel, with a rainbow in the spray",
    "source": "Screenshot of the running game, tools/press.mjs, 2026-12-30"
   }
  },
