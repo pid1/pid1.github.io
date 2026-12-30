@@ -17,7 +17,10 @@
   "applicationCategory": "GameApplication",
   "operatingSystem": "Any",
   "browserRequirements": "Requires WebGL 2",
-  "playMode": "SinglePlayer",
+  "playMode": [
+   "SinglePlayer",
+   "CoOp"
+  ],
   "image": "https://hotrodryk.pid1.space/share.png",
   "offers": {
    "@type": "Offer",
@@ -39,6 +42,7 @@
    "monster truck game for kids free",
    "police car game for kids free",
    "fire truck game for kids no ads",
+   "two player racing game same keyboard for kids",
    "dinosaur racing game for kids",
    "offline racing game for kids",
    "open source racing game browser",
@@ -58,6 +62,7 @@
  "headline_order": [
   "self-driving",
   "chases",
+  "two-players",
   "flames",
   "cars"
  ],
@@ -160,6 +165,10 @@
   {
    "q": "Does it work offline?",
    "a": "The hosted game needs a connection to load. For the plane, download the single file from the latest release on GitHub, and it plays without the internet."
+  },
+  {
+   "q": "Can two people play together?",
+   "a": "Yes, on a computer with one keyboard. Pick the two-car button on the menu: one player uses W, A, S and D, the other uses the arrow keys. They are on the same team, so they win together. There is no online play."
   },
   {
    "q": "Which devices work?",
@@ -266,6 +275,10 @@
   "keyboard": {
    "show": "skip",
    "why": "Useful, but it won't bring anyone here. The FAQ covers devices."
+  },
+  "two-players": {
+   "show": "headline",
+   "why": "Siblings and parents can join in, and people search for it."
   }
  }
 }

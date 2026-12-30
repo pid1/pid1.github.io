@@ -16,9 +16,10 @@ New. It has been played on iPhone, Mac and Linux. Windows and real Android phone
 
 ## Press GO and hold on
 
-- **Press GO and it drives itself**: Steering is optional. So is reading. The big flame button makes everything faster, and that is all a small racer needs to know.
+- **Press GO and it drives itself**: Steering is optional. So is reading. The big fire bottle makes everything faster, and that is all a small racer needs to know.
 - **Be the police, or the getaway car**: Bump the bad guys, who carry their money on the roof. Or be the outlaw and send the police cars flying. Nobody gets arrested and nobody gets hurt.
-- **Flames that match your paint**: Green car, green fire. Pink car, pink fire. Drive through the blue nitrous bottles to fill the boost.
+- **Two players, one keyboard**: Split screen on a computer, on the same team, in all three games. One of you takes W, A, S and D, the other the arrow keys.
+- **Flames that match your paint**: Green car, green fire. Pink car, pink fire. Blue nitrous bottles, crashes and tricks all fill the boost.
 - **Every car, from the start**: Hypercars, hot rods, rally cars, monster trucks and rescue vehicles. Pick a kind, then a car. All original, in every color, with nothing to unlock.
 
 ## On the track
@@ -65,7 +66,7 @@ Hot Rodryk leaves it all out. It was vibe-coded with AI by a dad for his kid, on
 
 ## Good to know first
 
-- **One player**: There is no online play and no split screen.
+- **Two players need a keyboard**: Split screen works on a computer. There is no online play.
 - **Older phones may stutter**: The game lowers its picture quality by itself, but some graphics chips still won't keep up.
 - **No saves to carry over**: The chosen car and fastest times stay in one browser on one device.
 - **It isn't a simulator**: The car drives itself and the player wins, unless a grown-up changes that.
@@ -118,6 +119,10 @@ Yes. Open the gear in the garage and type a name. It appears on the logo and on 
 ### Does it work offline?
 
 The hosted game needs a connection to load. For the plane, download the single file from the latest release on GitHub, and it plays without the internet.
+
+### Can two people play together?
+
+Yes, on a computer with one keyboard. Pick the two-car button on the menu: one player uses W, A, S and D, the other uses the arrow keys. They are on the same team, so they win together. There is no online play.
 
 ### Which devices work?
 
