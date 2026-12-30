@@ -112,7 +112,7 @@ pl2303g-macos-userspace-driver.pid1.space
 
 ### [Hot Rodryk](https://hotrodryk.pid1.space/)
 
-A free racing game for young kids that plays in the browser. The car drives itself, the ramps are enormous, and there are dinosaurs, monster trucks and nitrous. Twelve tracks and nine cars, with no ads, nothing to buy and nothing collected. Built to be forked: put your own kid's name on it.
+A free racing game for young kids that plays in the browser. Press GO and the car drives itself: over rivers of lava, off enormous ramps, and straight between a T. rex's legs with the nitrous lit. Race monster trucks, chase bad guys with the sirens on, or be the one getting away. No ads, nothing to buy and nothing collected. Built to be forked: put your own kid's name on it.
 
 hotrodryk.pid1.space
 
