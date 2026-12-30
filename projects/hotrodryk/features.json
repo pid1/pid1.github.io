@@ -69,12 +69,49 @@
   {
    "id": "cars",
    "title": "Every car, from the start",
-   "line": "Hypercars, hot rods, rally cars and monster trucks. Pick a kind, then a car. All original, in every color, with nothing to unlock.",
+   "line": "Hypercars, hot rods, rally cars, monster trucks and rescue vehicles. Pick a kind, then a car. All original, in every color, with nothing to unlock.",
    "icon": "wrench",
    "section": "play",
    "size": "headline",
    "status": "shipped",
    "exhibit": "cars"
+  },
+  {
+   "id": "chases",
+   "title": "Be the police, or the getaway car",
+   "line": "Bump the bad guys, who carry their money on the roof. Or be the outlaw and send the police cars flying. Nobody gets arrested and nobody gets hurt.",
+   "icon": "shield-check",
+   "section": "play",
+   "size": "headline",
+   "status": "shipped",
+   "exhibit": "chase"
+  },
+  {
+   "id": "rescue",
+   "title": "Police, fire and ambulance",
+   "line": "Three rescue vehicles, and a police version of every other car. Lights and sirens go on and off.",
+   "icon": "life-buoy",
+   "section": "play",
+   "size": "feature",
+   "status": "shipped"
+  },
+  {
+   "id": "spin",
+   "title": "A spin that clears the road",
+   "line": "Tap left or right twice to whirl around and knock everyone away.",
+   "icon": "refresh-cw",
+   "section": "play",
+   "size": "feature",
+   "status": "shipped"
+  },
+  {
+   "id": "keyboard",
+   "title": "Works from the keyboard",
+   "line": "Arrow keys and Enter do everything, menus included.",
+   "icon": "keyboard",
+   "section": "parents",
+   "size": "feature",
+   "status": "shipped"
   },
   {
    "id": "tracks",
@@ -178,7 +215,7 @@
   {
    "id": "offline",
    "title": "A copy for the plane",
-   "line": "Build it, and the whole game is one file that needs no internet.",
+   "line": "The whole game is one file you can download from GitHub. It needs no internet.",
    "icon": "wifi-off",
    "section": "parents",
    "size": "feature",
@@ -195,7 +232,7 @@
   "garage": {
    "type": "image",
    "src": "assets/garage.jpg",
-   "alt": "The garage: an orange car, a row of paint colors, track photos and a big GO button",
+   "alt": "The garage: an orange car, buttons for the three games, track photos and a big GO button",
    "source": "Screenshot of the running game, tools/press.mjs, 2026-12-30"
   },
   "dragon": {
@@ -237,7 +274,7 @@
   "cars": {
    "type": "image",
    "src": "assets/cars.jpg",
-   "alt": "The garage lineup: two hypercars, a hot rod, a muscle car with a chrome grin, a rally car, an off-roader, and three monster trucks shaped like a dinosaur, a woolly mammoth and a crab",
+   "alt": "The garage lineup: two hypercars, a hot rod, a muscle car with a chrome grin, a rally car, an off-roader, three monster trucks shaped like a dinosaur, a woolly mammoth and a crab, a police car, a fire truck and an ambulance",
    "source": "Screenshot of the running game, tools/press.mjs, 2026-12-30"
   },
   "track-coast": {
@@ -311,6 +348,12 @@
    "src": "assets/track-america.jpg",
    "alt": "A blue car racing toward four giant stone presidents in sunglasses",
    "source": "Photo taken in the game, tools/cards.mjs, 2026-12-30"
+  },
+  "chase": {
+   "type": "image",
+   "src": "assets/chase.jpg",
+   "alt": "An orange car among police cars in a neon city at night, their blue lights shining on the wet road",
+   "source": "Screenshot of the running game, tools/press.mjs, 2026-12-30"
   }
  },
  "limits": [

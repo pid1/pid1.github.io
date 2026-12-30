@@ -27,7 +27,7 @@
  },
  "seo": {
   "title": "Hot Rodryk: Free Racing Game for Kids, No Ads or Purchases",
-  "description": "A free racing game for young kids that plays in the browser. The car drives itself. Monster trucks, dinosaurs and big jumps, with no ads or purchases.",
+  "description": "A free racing game for young kids that plays in the browser. The car drives itself. Police chases, monster trucks and dinosaurs, with no ads or purchases.",
   "h1": "Drive between a T. rex's legs. Nobody asks for your credit card.",
   "definition": "Hot Rodryk is a free arcade racing game for young children that runs in the browser. The car drives itself, and there are no ads, purchases, accounts or tracking.",
   "queries": [
@@ -37,6 +37,8 @@
    "browser racing game for kids",
    "kids games without ads or purchases",
    "monster truck game for kids free",
+   "police car game for kids free",
+   "fire truck game for kids no ads",
    "dinosaur racing game for kids",
    "offline racing game for kids",
    "open source racing game browser",
@@ -55,6 +57,7 @@
  "rows_lede": "Made for kids who are too small to read and too fast to wait.",
  "headline_order": [
   "self-driving",
+  "chases",
   "flames",
   "cars"
  ],
@@ -144,7 +147,7 @@
   },
   {
    "q": "What age is it for?",
-   "a": "It was made for kids who can't read yet. The car steers itself and the player wins by default. For an older kid, a grown-up can turn both off."
+   "a": "It was made for kids who can't read yet. The car steers itself and the player wins by default. For an older kid, one button on the menu hands over the wheel and makes losing possible."
   },
   {
    "q": "Does it collect anything about my child?",
@@ -156,7 +159,7 @@
   },
   {
    "q": "Does it work offline?",
-   "a": "The hosted game needs a connection to load. Build it from the source and you get one file that plays without the internet."
+   "a": "The hosted game needs a connection to load. For the plane, download the single file from the latest release on GitHub, and it plays without the internet."
   },
   {
    "q": "Which devices work?",
@@ -164,7 +167,7 @@
   },
   {
    "q": "Is anything in it scary?",
-   "a": "There are big dinosaurs and a flying dragon made of lanterns. None of them chase or hurt anyone, and bumped cars tumble away and keep racing."
+   "a": "There are big dinosaurs, a flying dragon made of lanterns and some cheerful police chases. Nobody gets hurt or arrested. There are no weapons, and bumped cars tumble away and keep going."
   },
   {
    "q": "Was it made with AI?",
@@ -247,6 +250,22 @@
   "offline": {
    "show": "grid",
    "why": "Useful for travel."
+  },
+  "chases": {
+   "show": "headline",
+   "why": "Two of the three games, and the best new picture."
+  },
+  "rescue": {
+   "show": "grid",
+   "why": "Kids ask for the fire truck by name."
+  },
+  "spin": {
+   "show": "grid",
+   "why": "The move everyone tries first."
+  },
+  "keyboard": {
+   "show": "skip",
+   "why": "Useful, but it won't bring anyone here. The FAQ covers devices."
   }
  }
 }
