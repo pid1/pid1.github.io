@@ -42,6 +42,7 @@
    "monster truck game for kids free",
    "police car game for kids free",
    "fire truck game for kids no ads",
+   "put out fires game for kids",
    "two player racing game same keyboard for kids",
    "dinosaur racing game for kids",
    "offline racing game for kids",
@@ -62,8 +63,8 @@
  "headline_order": [
   "self-driving",
   "chases",
+  "fire",
   "two-players",
-  "flames",
   "cars"
  ],
  "tiles": {
@@ -168,7 +169,7 @@
   },
   {
    "q": "Can two people play together?",
-   "a": "Yes, on a computer with one keyboard. Pick the two-car button on the menu: one player uses W, A, S and D, the other uses the arrow keys. They are on the same team, so they win together. There is no online play."
+   "a": "Yes, on a computer with one keyboard. Pick the two-car button on the menu: one player uses W, A, S and D, the other uses the arrow keys. They are on the same team, so they win together. In the fire and police games they can also share one car, with one driving and the other working the hose or the grabber. There is no online play."
   },
   {
    "q": "Which devices work?",
@@ -176,7 +177,7 @@
   },
   {
    "q": "Is anything in it scary?",
-   "a": "There are big dinosaurs, a flying dragon made of lanterns and some cheerful police chases. Nobody gets hurt or arrested. There are no weapons, and bumped cars tumble away and keep going."
+   "a": "There are big dinosaurs, a flying dragon made of lanterns and some cheerful police chases. Nobody gets hurt or arrested. The fires are cartoon ones on things like snack stands, nobody is in danger, and each ends in flowers. There are no weapons, and bumped cars tumble away and keep going."
   },
   {
    "q": "Was it made with AI?",
@@ -205,8 +206,8 @@
    "why": "The reason a small child can play it."
   },
   "flames": {
-   "show": "headline",
-   "why": "What it looks like at its best."
+   "show": "grid",
+   "why": "The hero picture already shows them."
   },
   "cars": {
    "show": "headline",
@@ -262,7 +263,7 @@
   },
   "chases": {
    "show": "headline",
-   "why": "Two of the three games, and the best new picture."
+   "why": "Two of the four games, and a great picture."
   },
   "rescue": {
    "show": "grid",
@@ -279,6 +280,14 @@
   "two-players": {
    "show": "headline",
    "why": "Siblings and parents can join in, and people search for it."
+  },
+  "fire": {
+   "show": "headline",
+   "why": "The newest game, the friendliest one, and fire trucks are a search term."
+  },
+  "one-car-two-jobs": {
+   "show": "grid",
+   "why": "Explains the shared car without a second big picture."
   }
  }
 }
