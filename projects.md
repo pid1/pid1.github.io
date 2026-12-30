@@ -110,6 +110,12 @@ Makes a Prolific PL2303G USB serial cable work on macOS with nothing installed i
 
 pl2303g-macos-userspace-driver.pid1.space
 
+### [Hot Rodryk](https://hotrodryk.pid1.space/)
+
+A free racing game for young kids that plays in the browser. The car drives itself, the ramps are enormous, and there are dinosaurs, monster trucks and nitrous. Twelve tracks and nine cars, with no ads, nothing to buy and nothing collected. Built to be forked: put your own kid's name on it.
+
+hotrodryk.pid1.space
+
 ## Hardware
 
 ### [asterism](https://asterism.pid1.space/)

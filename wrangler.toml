@@ -48,6 +48,10 @@ pattern = "pl2303g-macos-userspace-driver.pid1.space"
 custom_domain = true
 
 [[routes]]
+pattern = "hotrodryk.pid1.space"
+custom_domain = true
+
+[[routes]]
 pattern = "asterism.pid1.space"
 custom_domain = true
 
