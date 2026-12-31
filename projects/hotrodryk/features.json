@@ -155,7 +155,7 @@
   {
    "id": "tracks",
    "title": "A place for every mood",
-   "line": "Dinosaurs, neon, marigolds, a steam train, outer space, an undersea city, a monster truck stadium and a very silly Germany.",
+   "line": "Dinosaurs, neon, marigolds, a steam train, outer space, an undersea city, a monster truck stadium, a very silly Germany and an even bigger Texas.",
    "icon": "map",
    "section": "play",
    "size": "feature",
@@ -386,6 +386,12 @@
    "type": "image",
    "src": "assets/track-america.jpg",
    "alt": "A blue car racing toward four giant stone presidents in sunglasses",
+   "source": "Photo taken in the game, tools/cards.mjs, 2026-12-30"
+  },
+  "track-texas": {
+   "type": "image",
+   "src": "assets/track-texas.jpg",
+   "alt": "A blue car at sunset, about to drive under a longhorn as tall as a tower",
    "source": "Photo taken in the game, tools/cards.mjs, 2026-12-30"
   },
   "chase": {
