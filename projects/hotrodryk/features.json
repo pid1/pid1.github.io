@@ -98,8 +98,8 @@
   },
   {
    "id": "two-players",
-   "title": "Two players, one keyboard",
-   "line": "On a computer, on the same team, in all four games. One of you takes W, A, S and D, the other the arrow keys.",
+   "title": "Two players, one team",
+   "line": "On a computer, on the same team, in all four games. Share one keyboard, or connect controllers.",
    "icon": "users",
    "section": "play",
    "size": "headline",
@@ -141,6 +141,16 @@
    "section": "parents",
    "size": "feature",
    "status": "shipped"
+  },
+  {
+   "id": "controllers",
+   "title": "Play it from the couch",
+   "line": "Connect a controller and press any button. Two controllers make two players, or one of you takes the keyboard.",
+   "icon": "plug",
+   "section": "play",
+   "size": "feature",
+   "status": "shipped",
+   "notes": "Tested with simulated controllers only; no real one has been tried yet."
   },
   {
    "id": "tracks",
@@ -399,7 +409,7 @@
  },
  "limits": [
   {
-   "title": "Two players need a keyboard",
+   "title": "Two players need a computer",
    "line": "Split screen works on a computer. There is no online play."
   },
   {

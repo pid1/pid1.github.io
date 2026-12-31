@@ -44,6 +44,7 @@
    "fire truck game for kids no ads",
    "put out fires game for kids",
    "two player racing game same keyboard for kids",
+   "browser racing game with xbox controller for kids",
    "dinosaur racing game for kids",
    "offline racing game for kids",
    "open source racing game browser",
@@ -169,11 +170,15 @@
   },
   {
    "q": "Can two people play together?",
-   "a": "Yes, on a computer with one keyboard. Pick the two-car button on the menu: one player uses W, A, S and D, the other uses the arrow keys. They are on the same team, so they win together. In the fire and police games they can also share one car, with one driving and the other working the hose or the grabber. There is no online play."
+   "a": "Yes, on a computer. Pick the two-car button on the menu. You can use two controllers, a controller and the keyboard, or share one keyboard, with one player on W, A, S and D and the other on the arrow keys. They are on the same team, so they win together. In the fire and police games they can also share one car, with one driving and the other working the hose or the grabber. There is no online play."
   },
   {
    "q": "Which devices work?",
    "a": "Phones, tablets and computers with a WebGL 2 browser. It has been played on iPhone, Mac and Linux. Windows and Android phones haven't been tried yet."
+  },
+  {
+   "q": "Does it work with a controller?",
+   "a": "Yes. Connect an Xbox, PlayStation or similar controller and press any button. Menus, racing and two-player all work with it. This is new and was tested with simulated controllers, so real ones may turn up surprises."
   },
   {
    "q": "Is anything in it scary?",
@@ -288,6 +293,10 @@
   "one-car-two-jobs": {
    "show": "grid",
    "why": "Explains the shared car without a second big picture."
+  },
+  "controllers": {
+   "show": "grid",
+   "why": "Couch play is what families ask for, and people search for it."
   }
  }
 }
