@@ -19,7 +19,7 @@ New. It has been played on iPhone, Mac and Linux. Windows and real Android phone
 - **Press GO and it drives itself**: Steering is optional. So is reading. The big fire bottle makes everything faster, and that is all a small racer needs to know.
 - **Be the police, or the getaway car**: Bump the bad guys, who carry their money on the roof. Or be the outlaw and send the police cars flying. Nobody gets arrested and nobody gets hurt.
 - **Put out every fire**: Drive the fire truck and hose down burning noodle stands, barbecues and a robot cook. Nobody is in danger, and every fire ends in flowers and confetti.
-- **Two players, one keyboard**: On a computer, on the same team, in all four games. One of you takes W, A, S and D, the other the arrow keys.
+- **Two players, one team**: On a computer, on the same team, in all four games. Share one keyboard, or connect controllers.
 - **Every car, from the start**: Hypercars, hot rods, rally cars, monster trucks and rescue vehicles. Pick a kind, then a car. All original, in every color, with nothing to unlock.
 
 ## On the track
@@ -28,6 +28,7 @@ New. It has been played on iPhone, Mac and Linux. Windows and real Android phone
 - **One car, two jobs**: One of you drives, the other works the hose, or fires a suction cup that reels in the bad guys.
 - **Police, fire and ambulance**: Three rescue vehicles, and a police version of every other car. Lights and sirens go on and off.
 - **A spin that clears the road**: Tap left or right twice to whirl around and knock everyone away.
+- **Play it from the couch**: Connect a controller and press any button. Two controllers make two players, or one of you takes the keyboard.
 - **The player always wins**: On until a grown-up says otherwise.
 - **Jumps, flips and barrel rolls**: Bumped rivals tumble away and carry on racing.
 - **A T. rex you drive under**: Straight between the legs. It doesn't mind.
@@ -68,7 +69,7 @@ Hot Rodryk leaves it all out. It was vibe-coded with AI by a dad for his kid, on
 
 ## Good to know first
 
-- **Two players need a keyboard**: Split screen works on a computer. There is no online play.
+- **Two players need a computer**: Split screen works on a computer. There is no online play.
 - **Older phones may stutter**: The game lowers its picture quality by itself, but some graphics chips still won't keep up.
 - **No saves to carry over**: The chosen car and fastest times stay in one browser on one device.
 - **It isn't a simulator**: The car drives itself and the player wins, unless a grown-up changes that.
@@ -124,11 +125,15 @@ The hosted game needs a connection to load. For the plane, download the single f
 
 ### Can two people play together?
 
-Yes, on a computer with one keyboard. Pick the two-car button on the menu: one player uses W, A, S and D, the other uses the arrow keys. They are on the same team, so they win together. In the fire and police games they can also share one car, with one driving and the other working the hose or the grabber. There is no online play.
+Yes, on a computer. Pick the two-car button on the menu. You can use two controllers, a controller and the keyboard, or share one keyboard, with one player on W, A, S and D and the other on the arrow keys. They are on the same team, so they win together. In the fire and police games they can also share one car, with one driving and the other working the hose or the grabber. There is no online play.
 
 ### Which devices work?
 
 Phones, tablets and computers with a WebGL 2 browser. It has been played on iPhone, Mac and Linux. Windows and Android phones haven't been tried yet.
+
+### Does it work with a controller?
+
+Yes. Connect an Xbox, PlayStation or similar controller and press any button. Menus, racing and two-player all work with it. This is new and was tested with simulated controllers, so real ones may turn up surprises.
 
 ### Is anything in it scary?
 
