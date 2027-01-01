@@ -37,6 +37,7 @@ New. It has been played on iPhone, Mac and Linux. Windows and real Android phone
 
 ## For grown-ups
 
+- **Same again, please**: One button races the last car on the last track. Changing your mind is one easy question at a time.
 - **Nothing to buy**: No shop, no coins, no unlocks and no ads.
 - **When it's over, it's over**: No daily rewards, streaks or notifications.
 - **It collects nothing**: No accounts, no tracking, and nothing sent to anyone. The name, settings and fastest times stay on the device.
@@ -110,7 +111,7 @@ Yes. There is nothing to buy, there are no ads, and there is no paid version. Th
 
 ### What age is it for?
 
-It was made for kids who can't read yet. The car steers itself and the player wins by default. For an older kid, one button on the menu hands over the wheel and makes losing possible.
+It was made for kids who can't read yet. The car steers itself and the player wins by default. For an older kid, one switch on the title screen hands over the wheel and makes losing possible.
 
 ### Does it collect anything about my child?
 
@@ -118,7 +119,7 @@ No. The game sends nothing to anyone, and there are no accounts, cookies or anal
 
 ### Can I change the name in the logo?
 
-Yes. Open the gear in the garage and type a name. It appears on the logo and on signs around the tracks, and it stays on that device.
+Yes. Open the gear on the title screen and type a name. It appears on the logo and on signs around the tracks, and it stays on that device.
 
 ### Does it work offline?
 
@@ -126,7 +127,7 @@ The hosted game needs a connection to load. For the plane, download the single f
 
 ### Can two people play together?
 
-Yes, on a computer. Pick the two-car button on the menu. You can use two controllers, a controller and the keyboard, or share one keyboard, with one player on W, A, S and D and the other on the arrow keys. They are on the same team, so they win together. In the fire and police games they can also share one car, with one driving and the other working the hose or the grabber. There is no online play.
+Yes, on a computer. Press PLAY and choose 2 Players. You can use two controllers, a controller and the keyboard, or share one keyboard, with one player on W, A, S and D and the other on the arrow keys. They are on the same team, so they win together. In the fire and police games they can also share one car, with one driving and the other working the hose or the grabber. There is no online play.
 
 ### Which devices work?
 
