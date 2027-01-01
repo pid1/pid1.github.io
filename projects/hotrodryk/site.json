@@ -159,7 +159,7 @@
   },
   {
    "q": "What age is it for?",
-   "a": "It was made for kids who can't read yet. The car steers itself and the player wins by default. For an older kid, one button on the menu hands over the wheel and makes losing possible."
+   "a": "It was made for kids who can't read yet. The car steers itself and the player wins by default. For an older kid, one switch on the title screen hands over the wheel and makes losing possible."
   },
   {
    "q": "Does it collect anything about my child?",
@@ -167,7 +167,7 @@
   },
   {
    "q": "Can I change the name in the logo?",
-   "a": "Yes. Open the gear in the garage and type a name. It appears on the logo and on signs around the tracks, and it stays on that device."
+   "a": "Yes. Open the gear on the title screen and type a name. It appears on the logo and on signs around the tracks, and it stays on that device."
   },
   {
    "q": "Does it work offline?",
@@ -175,7 +175,7 @@
   },
   {
    "q": "Can two people play together?",
-   "a": "Yes, on a computer. Pick the two-car button on the menu. You can use two controllers, a controller and the keyboard, or share one keyboard, with one player on W, A, S and D and the other on the arrow keys. They are on the same team, so they win together. In the fire and police games they can also share one car, with one driving and the other working the hose or the grabber. There is no online play."
+   "a": "Yes, on a computer. Press PLAY and choose 2 Players. You can use two controllers, a controller and the keyboard, or share one keyboard, with one player on W, A, S and D and the other on the arrow keys. They are on the same team, so they win together. In the fire and police games they can also share one car, with one driving and the other working the hose or the grabber. There is no online play."
   },
   {
    "q": "Which devices work?",
@@ -302,6 +302,10 @@
   "controllers": {
    "show": "grid",
    "why": "Couch play is what families ask for, and people search for it."
+  },
+  "same-again": {
+   "show": "grid",
+   "why": "The menu is the first thing a family meets, and one button skips it."
   }
  }
 }

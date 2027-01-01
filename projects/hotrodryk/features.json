@@ -20,7 +20,7 @@
    "Or an AI coding tool, pointed at `AGENTS.md`"
   ]
  },
- "updated": "2026-12-30",
+ "updated": "2026-12-31",
  "facts": [
   {
    "icon": "coins",
@@ -130,6 +130,15 @@
    "line": "Tap left or right twice to whirl around and knock everyone away.",
    "icon": "refresh-cw",
    "section": "play",
+   "size": "feature",
+   "status": "shipped"
+  },
+  {
+   "id": "same-again",
+   "title": "Same again, please",
+   "line": "One button races the last car on the last track. Changing your mind is one easy question at a time.",
+   "icon": "repeat",
+   "section": "parents",
    "size": "feature",
    "status": "shipped"
   },
@@ -271,8 +280,8 @@
   "garage": {
    "type": "image",
    "src": "assets/garage.jpg",
-   "alt": "The garage: an orange car, buttons for the four games, track photos and a big GO button",
-   "source": "Screenshot of the running game, tools/press.mjs, 2026-12-30"
+   "alt": "Choosing a vehicle: an orange hypercar in the garage, the kinds of vehicle above it, and Paint and NEXT buttons",
+   "source": "Screenshot of the running game, tools/press.mjs, 2026-12-31"
   },
   "dragon": {
    "type": "image",
